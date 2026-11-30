@@ -14,3 +14,4 @@ site/public/gallery/
 site/public/articles/
 site/public/updates/
 site/public/build.json
+worker/.dev.vars

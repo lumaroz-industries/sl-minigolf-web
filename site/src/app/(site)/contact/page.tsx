@@ -4,6 +4,9 @@ import { findNavItem } from "@/config/navigation";
 import { getActiveSocialLinks, getContactContent, getPeopleByIds, getPeopleInstagram, getSiteSettings } from "@/content/repository";
 import { InstagramHandle } from "@/components/ui/InstagramHandle";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactSwitch } from "@/components/contact/ContactSwitch";
+import { JoinForm } from "@/components/contact/JoinForm";
+import { dmLink } from "@/lib/admin/team-shared";
 import { MailOptions } from "@/components/contact/MailOptions";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import Link from "next/link";
@@ -97,13 +100,18 @@ export default async function ContactPage() {
         </div>
 
         <div className={styles.formCol}>
-        <ContactForm
-          heading={content.formHeading}
-          enabled
-          unavailableMessage={content.formUnavailable}
-          successHeading={content.successHeading}
-          successBody={content.successBody}
-          email={email}
+        <ContactSwitch
+          business={
+            <ContactForm
+              heading={content.formHeading}
+              enabled
+              unavailableMessage={content.formUnavailable}
+              successHeading={content.successHeading}
+              successBody={content.successBody}
+              email={email}
+            />
+          }
+          join={<JoinForm dmUrl={devInsta ? dmLink(devInsta.url) : undefined} />}
         />
         </div>
       </div>

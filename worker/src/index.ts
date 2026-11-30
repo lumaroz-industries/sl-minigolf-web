@@ -7,6 +7,7 @@ import { contentFile } from "./routes/files";
 import { analytics } from "./routes/analytics";
 import { adminContent } from "./admin/routes";
 import { contact } from "./routes/contact";
+import { join } from "./routes/join";
 
 export interface Env {
   DB: D1Database;
@@ -36,7 +37,7 @@ export default {
         const db = await env.DB.prepare("select 1 as ok").first<{ ok: number }>();
         return json({ ok: true, db: db?.ok === 1 });
       }
-      const res = (await account(req, env, path)) ?? (await adminContent(req, env, path, ctx)) ?? (await analytics(req, env, path)) ?? (await contact(req, env, path));
+      const res = (await account(req, env, path)) ?? (await adminContent(req, env, path, ctx)) ?? (await analytics(req, env, path)) ?? (await contact(req, env, path)) ?? (await join(req, env, path));
       return res ?? fail(404, "Not found.");
     } catch (err) {
       if (err instanceof HttpError) return fail(err.status, err.message);
