@@ -133,7 +133,14 @@ export function BallHero({
       try {
         const [{ BallScene }, { FallAudio }] = await Promise.all([import("./ballScene"), import("./fallSound")]);
         if (cancelled) return;
-        scene = new BallScene({ canvas: cv, light, onEvent: (e) => audio?.event(e) });
+        // Build between frames, and not at all while the opening intro plays (it gets every frame).
+        const pause = () =>
+          new Promise<void>((resolve) => {
+            const next = () => setTimeout(resolve, 0);
+            if (document.documentElement.dataset.siteIntro === "play") window.addEventListener("sl-intro-done", next, { once: true });
+            else requestAnimationFrame(next);
+          });
+        scene = new BallScene({ canvas: cv, light, onEvent: (e) => audio?.event(e), pause });
         if (location.search.includes("debug-ball")) (window as unknown as { __slBall: unknown }).__slBall = scene;
         await scene.prepare();
         if (cancelled) return;

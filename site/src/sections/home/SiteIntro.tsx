@@ -20,43 +20,32 @@ export interface IntroPerson {
   ghost?: string;
 }
 
-/** Full sequence: logo → founder → designer (see the CSS timeline). */
+/**
+ * Timeline (seconds from the tap): logo 0–1.4 · founder 1.4–4.9 · designer
+ * 4.9–8.4 · then the homepage. The slash from the SL logo sweeps across at
+ * 1.0 and 4.5 s. The sound cues (introSound.ts) follow the same times.
+ */
 const SEQUENCE_MS = 8400;
 /** With reduced motion only the logo shows, briefly. */
 const REDUCED_MS = 1300;
-/** After the sequence, wait at most this long for the 3D course, then open anyway. */
-const GRACE_MS = 1500;
 
-/** Sparkle positions for the diamond act (x %, y %, size px, delay s). */
+/** Sparkles for the diamond act: x %, y %, size px, delay s. */
 const SPARKLES: Array<[number, number, number, number]> = [
-  [12, 22, 14, 0.5], [28, 70, 10, 0.9], [44, 14, 18, 1.3], [58, 82, 12, 0.7], [71, 18, 16, 1.6], [86, 40, 12, 1.1],
-  [92, 76, 18, 0.4], [6, 52, 12, 1.9], [36, 40, 9, 2.2], [64, 58, 10, 2.0], [80, 88, 9, 1.4], [20, 88, 14, 2.4],
+  [14, 20, 10, 0.4], [30, 74, 7, 0.9], [47, 12, 12, 1.3], [62, 84, 8, 0.6], [74, 16, 11, 1.7], [90, 58, 9, 1.1],
 ];
 
-const letters = (word: string, from: number) =>
-  [...word].map((ch, i) => (
-    <span key={i} className={s.letter} style={{ "--k": from + i } as React.CSSProperties}>
-      {ch}
-    </span>
-  ));
-
 /**
- * Opening of the homepage. Three acts, cut together with the slash from the
- * SL logo sweeping across the screen:
- *   1. the SL logo on black, with a light sweep and the tagline,
- *   2. the founder, in gold,
- *   3. the website's designer, in diamond (as long as the founder's act),
- * then it opens up straight into the 3D course — on its own, no tap needed.
+ * The homepage opening, rebuilt for smoothness.
  *
- * Plays every time the homepage is opened (also coming back from another
- * page). Tap to skip. Sound is always on. Browsers mute a page until the
- * visitor has tapped or clicked on it, so a fresh visit first shows an
- * "Enter" screen (SL logo + gold Enter): that tap starts the intro with full
- * sound (and unlocks the falling-ball sound later). If the visitor has
- * already interacted with the site (e.g. coming back to the homepage), the
- * Enter screen is skipped and the intro plays with sound straight away.
- * Server-rendered and animated with transform and opacity only, so it stays
- * smooth while the 3D course is being built underneath.
+ * Every moving part only changes `transform` and `opacity` of layers that are
+ * painted once, so the graphics card animates them without the page
+ * redrawing anything (no animated filters, gradients, clip-paths or text
+ * effects). The portraits are decoded before the first act starts. While it
+ * plays, the 3D hero waits (see BallHero), so nothing competes for frames.
+ *
+ * Plays every time the homepage opens. A fresh visit first shows the Enter
+ * screen (the tap lets the browser play the sound); the 3D hero is built
+ * behind it while it waits.
  */
 export function SiteIntro({ tagline, people }: { tagline: string[]; people: IntroPerson[] }) {
   const path = usePathname();
@@ -64,10 +53,10 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
   const [run, setRun] = useState(0);
   const [gone, setGone] = useState(!home);
   const [leaving, setLeaving] = useState(false);
-  // False while the Enter screen shows; the acts (and their animations) only start once entered.
   const [entered, setEntered] = useState(false);
   const audio = useRef<IntroAudio | null>(null);
   const started = useRef(0);
+  const root = useRef<HTMLDivElement>(null);
 
   // Coming back to the homepage from another page plays it again.
   const [lastPath, setLastPath] = useState(path);
@@ -81,16 +70,23 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
     } else setGone(true);
   }
 
-  // Already interacted with the site (sound allowed), or reduced motion: no Enter screen.
+  /** Waits until the portraits are decoded (max. 700 ms), then starts the acts. */
+  async function begin() {
+    const imgs = Array.from(root.current?.querySelectorAll<HTMLImageElement>("img[data-intro-img]") ?? []);
+    await Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => undefined))), new Promise((r) => setTimeout(r, 700))]);
+    setEntered(true);
+  }
+
+  // Already interacted with the site (sound allowed), sound off, or reduced motion: no Enter screen.
   useLayoutEffect(() => {
     if (!home || gone || entered) return;
     const active = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- decided before first paint
-    // Sound turned off by the visitor: no tap needed, so no Enter screen either.
-    if (active || !isSoundOn() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) setEntered(true);
+    if (active || !isSoundOn() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) void begin();
+    else document.documentElement.dataset.siteIntro = "gate";
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [home, gone, entered, run]);
 
-  /** The visitor's tap on the Enter screen: start the sound inside the tap (so the browser allows it), then the intro. */
+  /** The tap on Enter: start the sound inside the tap (so the browser allows it), then the acts. */
   function enter() {
     if (isSoundOn())
       try {
@@ -98,7 +94,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
         void a.ctx.resume();
         audio.current = a;
       } catch {}
-    setEntered(true);
+    void begin();
   }
 
   /** Sound on/off from the button (inside the click, so the browser allows it). */
@@ -117,33 +113,23 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
     } catch {}
   }
 
+  // The acts: sound, then leave on time.
   useEffect(() => {
-    if (!home || gone) return;
+    if (!home || gone || !entered) return;
     document.documentElement.dataset.siteIntro = "play";
-    if (!entered) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const min = reduced ? REDUCED_MS : SEQUENCE_MS;
     started.current = performance.now();
-    // Decode the portraits now, so they are ready the moment their act begins.
-    document.querySelectorAll<HTMLImageElement>("[data-intro-img]").forEach((img) => void img.decode?.().catch(() => undefined));
 
-    // Sound: right away if the browser allows it, otherwise on the first tap or key press.
     let a: IntroAudio | null = null;
     const elapsed = () => (performance.now() - started.current) / 1000;
-    const begin = () => {
+    const start = () => {
       if (!a || a.ctx.state === "closed") return;
       a.ctx
         .resume()
-        .then(() => {
-          if (!a || !a.running) return;
-          if (elapsed() < min / 1000) a.schedule(elapsed());
-        })
-        .catch(() => undefined); // closed meanwhile (skipped)
+        .then(() => a && a.running && elapsed() < SEQUENCE_MS / 1000 && a.schedule(elapsed()))
+        .catch(() => undefined);
     };
-    const onGesture = () => {
-      begin();
-      removeGesture();
-    };
+    const onGesture = () => (start(), removeGesture());
     const removeGesture = () => {
       for (const ev of ["pointerdown", "keydown", "touchend"]) window.removeEventListener(ev, onGesture, true);
     };
@@ -153,43 +139,39 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
         audio.current = a;
         if (a.running) a.schedule(0);
         else {
-          begin(); // some browsers allow it after resume()
+          start();
           for (const ev of ["pointerdown", "keydown", "touchend"]) window.addEventListener(ev, onGesture, true);
         }
       } catch {
         a = null;
       }
     }
-
-    // The homepage's animated hero (3D) marks itself data-journey-root and sets data-ready.
-    const ready = () => {
-      const root = document.querySelector("[data-journey-root]");
-      return !root || root.hasAttribute("data-ready");
-    };
-    const timer = window.setInterval(() => {
-      const t = performance.now() - started.current;
-      if ((t >= min && ready()) || t >= min + GRACE_MS) {
-        window.clearInterval(timer);
-        setLeaving(true);
-      }
-    }, 100);
+    const t = window.setTimeout(() => setLeaving(true), reduced ? REDUCED_MS : SEQUENCE_MS);
     return () => {
-      window.clearInterval(timer);
+      window.clearTimeout(t);
       removeGesture();
     };
   }, [home, gone, run, entered]);
 
-  // Let the sound fade with the picture, and tell the 3D course it may use the graphics card fully.
+  // Leaving: the sound fades with the picture; the homepage may now use the graphics card.
   useEffect(() => {
     if (!leaving) return;
     document.documentElement.dataset.siteIntro = "done";
     window.dispatchEvent(new Event("sl-intro-done"));
-    audio.current?.fadeOut(1.4);
+    audio.current?.fadeOut(1.2);
     audio.current = null;
   }, [leaving]);
 
-  // The portraits load first, at top priority (the designer's before anything else).
-  if (home) for (const p of [...people].reverse()) if (p.photo) preload(p.photo, { as: "image", fetchPriority: "high" });
+  // Unmounting mid-intro (navigating away): release the 3D hero.
+  useEffect(() => {
+    if (gone && document.documentElement.dataset.siteIntro !== "skip") {
+      document.documentElement.dataset.siteIntro = "done";
+      window.dispatchEvent(new Event("sl-intro-done"));
+    }
+  }, [gone]);
+
+  // The portraits load first, at top priority.
+  if (home) for (const p of people) if (p.photo) preload(p.photo, { as: "image", fetchPriority: "high" });
 
   if (gone) return null;
   return (
@@ -198,23 +180,23 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
       <script dangerouslySetInnerHTML={{ __html: `if(location.pathname!=="/")document.documentElement.dataset.siteIntro="skip"` }} />
       <div
         key={run}
+        ref={root}
         className={s.intro}
-        data-leave={leaving || undefined}
         data-entered={entered || undefined}
+        data-leave={leaving || undefined}
         onClick={() => (entered ? setLeaving(true) : enter())}
         onAnimationEnd={(e) => {
-          if (e.target === e.currentTarget && /leave|late/.test(e.animationName)) setGone(true);
+          if (e.target === e.currentTarget && /introOut|late/.test(e.animationName)) setGone(true);
         }}
       >
         <SoundToggle className={s.soundBtn} onToggle={toggleSound} />
 
-        {/* Enter screen: the visitor's one tap lets the browser play the sound. */}
+        {/* Enter screen: the one tap lets the browser play the sound. */}
         <div className={s.gate} aria-hidden={entered || undefined}>
           <div className={s.gateGlow} />
           <div className={s.gateLogo}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/slmga-logo-dark.svg" alt="SL Mini Golf Association" width={520} height={120} />
-            <span className={s.gateShine} />
           </div>
           <p className={s.legend}>Super Legends · Mini Golf Association</p>
           <button type="button" className={s.enterBtn} autoFocus={!entered} tabIndex={entered ? -1 : 0} onClick={(e) => (e.stopPropagation(), enter())}>
@@ -232,102 +214,97 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
           </p>
         </div>
 
-        {entered && (
-          <div className={s.acts}>
-            {/* Act 1 — the brand */}
-            <section className={`${s.act} ${s.brandAct}`} aria-hidden="true">
-              <div className={s.glow} />
-              <div className={s.brand}>
-                <div className={s.logoWrap}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className={s.logo} src="/brand/slmga-logo-dark.svg" alt="" width={520} height={120} fetchPriority="high" />
-                  <span className={s.shine} />
-                </div>
-                <p className={`${s.legend} ${s.legendAct}`}>Super Legends</p>
-                <span className={s.rule} />
-                <p className={s.tagline}>
-                  {tagline.map((t, i) => (
-                    <span key={t} style={{ "--i": i } as React.CSSProperties}>
-                      {t}
-                    </span>
-                  ))}
-                </p>
+        {/* The portraits are in the page from the start (hidden) so they can be decoded before the acts. */}
+        <div className={s.acts} data-run={entered || undefined}>
+          {/* Act 1 — the brand */}
+          <section className={`${s.act} ${s.brandAct}`} aria-hidden="true">
+            <div className={s.brandGlow} />
+            <div className={s.brand}>
+              <div className={s.logoWrap}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={s.logo} src="/brand/slmga-logo-dark.svg" alt="" width={520} height={120} />
+                <span className={s.sweep} />
               </div>
-            </section>
-
-            {/* Acts 2 and 3 — the people behind it */}
-            {people.slice(0, 2).map((p, i) => {
-              const [first, ...restWords] = p.name.split(" ");
-              const rest = restWords.join(" ");
-              const diamond = p.finish === "diamond";
-              const roles = p.role.split(/\s*&\s*/);
-              return (
-                <section key={p.name} aria-hidden="true" className={`${s.act} ${s.person}`} data-finish={p.finish} data-act={i + 2}>
-                  <div className={s.personGlow} />
-                  {diamond && <div className={s.rays} />}
-                  <span className={s.ghost} aria-hidden="true">
-                    {p.ghost ?? p.name}
+              <p className={s.legendAct}>Super Legends</p>
+              <span className={s.rule} />
+              <p className={s.tagline}>
+                {tagline.map((t, i) => (
+                  <span key={t} style={{ "--i": i } as React.CSSProperties}>
+                    {t}
                   </span>
-                  {diamond &&
-                    SPARKLES.map(([x, y, size, d], k) => (
-                      <i key={k} className={s.sparkle} style={{ left: `${x}%`, top: `${y}%`, "--size": `${size}px`, "--d": `${d}s` } as React.CSSProperties} />
-                    ))}
-                  {p.photo && (
-                    <div className={s.portrait} style={{ "--photo": `url(${p.photo})` } as React.CSSProperties}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.photo} alt="" fetchPriority="high" loading="eager" decoding="sync" data-intro-img="" />
-                      {diamond && <span className={s.portraitSheen} />}
-                      <span className={s.flash} />
-                    </div>
-                  )}
-                  <div className={s.card}>
-                    <span className={s.kicker}>
-                      <i />
-                      {diamond && <b className={s.gem}>◆</b>}
-                      {i === 0 ? "Founded by" : "Designed & built by"}
-                    </span>
-                    <h2 className={s.name} data-shine={diamond || undefined}>
-                      <span className={s.line}>{diamond ? letters(first, 0) : first}</span>
-                      <span className={s.line}>{diamond ? letters(rest, first.length) : rest}</span>
-                    </h2>
-                    {diamond ? (
-                      <span className={s.chips}>
-                        {roles.map((r, k) => (
-                          <span key={r} className={s.chip} style={{ "--c": k } as React.CSSProperties}>
-                            {r}
-                          </span>
-                        ))}
-                      </span>
-                    ) : (
-                      <span className={s.role}>{p.role}</span>
-                    )}
-                    {p.handle && <span className={s.handle}>{p.handle}</span>}
-                    {diamond && <span className={s.enter}>Entering SL Mini Golf Association</span>}
-                  </div>
-                  {diamond && <span className={s.flare} />}
-                </section>
-              );
-            })}
+                ))}
+              </p>
+            </div>
+          </section>
 
-            {/* The slash from the SL logo, sweeping across between acts. */}
-            <span className={s.slash} data-n="1" aria-hidden="true" />
-            <span className={s.slash} data-n="2" aria-hidden="true" />
-            <span className={s.grain} />
-            <button
-              type="button"
-              className={`diamond-btn ${s.skipBtn}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                setLeaving(true);
-              }}
-            >
-              Skip intro
-              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
-                <path d="M5 5l7 7-7 7M13 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </div>
-        )}
+          {/* Acts 2 and 3 — the two people behind it, built the same way */}
+          {people.slice(0, 2).map((p, i) => {
+            const [first, ...restWords] = p.name.split(" ");
+            const roles = p.role.split(/\s*&\s*/);
+            const diamond = p.finish === "diamond";
+            return (
+              <section key={p.name} aria-hidden="true" className={`${s.act} ${s.person}`} data-finish={p.finish} data-act={i + 2}>
+                <div className={s.personGlow} />
+                {diamond && <div className={s.rays} />}
+                <span className={s.ghost}>{p.ghost ?? p.name}</span>
+                {diamond &&
+                  SPARKLES.map(([x, y, size, d], k) => (
+                    <i key={k} className={s.sparkle} style={{ left: `${x}%`, top: `${y}%`, "--size": `${size}px`, "--d": `${d}s` } as React.CSSProperties} />
+                  ))}
+                {p.photo && (
+                  <div className={s.portrait}>
+                    <div className={s.portraitPush}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.photo} alt="" fetchPriority="high" loading="eager" decoding="async" data-intro-img="" />
+                    </div>
+                  </div>
+                )}
+                <div className={s.card}>
+                  <span className={s.kicker}>
+                    <i />
+                    {i === 0 ? "Founded by" : "Designed & built by"}
+                  </span>
+                  <h2 className={s.name}>
+                    <span className={s.line}>
+                      <span>{first}</span>
+                    </span>
+                    <span className={s.line}>
+                      <span>{restWords.join(" ")}</span>
+                    </span>
+                  </h2>
+                  <span className={s.chips}>
+                    {roles.map((r, k) => (
+                      <span key={r} className={s.chip} style={{ "--c": k } as React.CSSProperties}>
+                        {r}
+                      </span>
+                    ))}
+                  </span>
+                  {p.handle && <span className={s.handle}>{p.handle}</span>}
+                  {diamond && <span className={s.entering}>Entering Super Legends Mini Golf Association</span>}
+                </div>
+              </section>
+            );
+          })}
+
+          {/* The slash from the SL logo, sweeping across between acts. */}
+          <span className={s.slash} data-n="1" aria-hidden="true" />
+          <span className={s.slash} data-n="2" aria-hidden="true" />
+        </div>
+
+        <button
+          type="button"
+          className={s.skipBtn}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (entered) setLeaving(true);
+            else setGone(true);
+          }}
+        >
+          Skip intro
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+            <path d="M6 5l7 7-7 7M14 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
     </>
   );

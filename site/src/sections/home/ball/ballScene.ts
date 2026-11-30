@@ -242,7 +242,19 @@ export interface BallSceneOptions {
   light: boolean;
   /** Moments for the sound to land on: smashing through a ring, starting to burn, the logo forming. */
   onEvent?: (e: "ring" | "burn" | "formed") => void;
+  /**
+   * Awaited between the heavy steps of prepare(): lets the page hold the
+   * build back (e.g. while the opening intro plays) so it never costs frames.
+   */
+  pause?: () => Promise<void>;
 }
+
+/* Built once per page visit and reused when the homepage is opened again
+   (they never change): the dimple texture, the carved logo and the logo points. */
+const cache: { bump: Map<number, Texture>; brand?: Texture | null; logo: Map<number, { pos: Float32Array; col: Float32Array }>; cloud?: Texture } = {
+  bump: new Map(),
+  logo: new Map(),
+};
 
 export class BallScene {
   private renderer: WebGLRenderer;
@@ -286,8 +298,23 @@ export class BallScene {
   async prepare() {
     const light = this.opts.light;
     const count = light ? 6000 : 12000;
-    const logo = await sampleLogo(count);
+    const pause = async () => {
+      await this.opts.pause?.();
+      if (this.disposed) throw new Error("disposed");
+    };
+    try {
+      await pause();
+    } catch {
+      return;
+    }
+    let logo = cache.logo.get(count);
+    if (!logo) cache.logo.set(count, (logo = await sampleLogo(count)));
     if (this.disposed) return;
+    try {
+      await pause();
+    } catch {
+      return;
+    }
     const pixel = this.renderer.getPixelRatio();
 
     /* ----- light */
@@ -301,7 +328,14 @@ export class BallScene {
     this.scene.add(key, rim, fill);
 
     /* ----- the ball: re-entry heat on its leading side, then a burning dissolve */
-    const bump = dimpleTexture(light ? 1024 : 2048);
+    const size = light ? 1024 : 2048;
+    let bump = cache.bump.get(size);
+    if (!bump) cache.bump.set(size, (bump = dimpleTexture(size)));
+    try {
+      await pause();
+    } catch {
+      return;
+    }
     const ballMat = new MeshStandardMaterial({ color: "#f2f4f3", roughness: 0.32, bumpMap: bump, bumpScale: 1.2 });
     // The SL mark, carved where the ball faces the camera once it stops spinning.
     {
@@ -310,8 +344,13 @@ export class BallScene {
       const face = new Vector3(0, 6, 12.5).normalize().applyQuaternion(toLocal);
       const camUp = new Vector3(0, 12.5, -4.2).normalize(); // "up" on screen for the downward-looking camera
       const up = camUp.applyQuaternion(toLocal);
-      const map = await carveBrand(bump, face, up).catch(() => undefined);
-      if (map) ballMat.map = map;
+      if (cache.brand === undefined) cache.brand = (await carveBrand(bump, face, up).catch(() => undefined)) ?? null;
+      if (cache.brand) ballMat.map = cache.brand;
+      try {
+        await pause();
+      } catch {
+        return;
+      }
     }
     ballMat.onBeforeCompile = (shader) => {
       shader.uniforms.uProg = this.ballU.uProg;
@@ -415,7 +454,7 @@ export class BallScene {
     this.cloudMat = new ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      uniforms: { uMap: { value: cloudTexture() }, uFall: { value: 0 }, uSpeed: { value: 0 }, uFade: { value: 1 }, uHeat: { value: 0 } },
+      uniforms: { uMap: { value: (cache.cloud ??= cloudTexture()) }, uFall: { value: 0 }, uSpeed: { value: 0 }, uFade: { value: 1 }, uHeat: { value: 0 } },
       vertexShader: /* glsl */ `
         uniform float uFall;
         uniform float uSpeed;
@@ -602,10 +641,14 @@ export class BallScene {
 
     this.resize();
     try {
+      await pause();
       await this.renderer.compileAsync(this.scene, this.camera);
+      await pause();
     } catch {
+      if (this.disposed) return;
       /* compiled on first frame instead */
     }
+    // The first frame uploads the textures to the graphics card.
     this.draw();
   }
 
