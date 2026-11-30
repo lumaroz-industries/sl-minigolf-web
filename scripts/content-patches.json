@@ -6,7 +6,19 @@
       "description": "SL (Super Legends) Mini Golf Association is an independent mini-golf community platform dedicated to connecting players, celebrating achievements, showcasing talent and promoting the growth of mini golf across India and beyond."
     },
     "addToList": {
-      "seo.keywords": ["Super Legends Mini Golf Association", "Super Legends Minigolf Association", "Super Legends mini golf"]
+      "seo.keywords": [
+        "Super Legends Mini Golf Association",
+        "Super Legends Minigolf Association",
+        "Super Legends mini golf"
+      ]
+    }
+  },
+  {
+    "why": "Players page cards no longer flip",
+    "path": "src/content/sources/local/players.json",
+    "set": {
+      "international.intro": "Maharashtra's players who compete at international level. Tap a card to see their profile.",
+      "national.intro": "Maharashtra's players who compete at national level. Tap a card to see their profile."
     }
   }
 ]

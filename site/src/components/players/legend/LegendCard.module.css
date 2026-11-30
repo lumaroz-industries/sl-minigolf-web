@@ -1,0 +1,244 @@
+/*
+ * Light player card. Only transform/opacity animate; no filters, blurs or
+ * big animated shadows. `contain` keeps each card's layout and painting to
+ * itself, so hundreds of cards scroll smoothly.
+ */
+.card {
+  --edge: rgb(0 168 107 / 0.55);
+  --tint: 0 168 107;
+  --ink: #9fe3c4;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, #0f1412, #0a0d0c) padding-box,
+    linear-gradient(160deg, var(--edge), rgb(242 239 232 / 0.06) 40%, rgb(242 239 232 / 0.04) 70%, var(--edge)) border-box;
+  contain: layout paint style;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.card[data-level="national"] {
+  --edge: rgb(255 153 51 / 0.6);
+  --tint: 255 153 51;
+  --ink: #ffcf9e;
+  background:
+    linear-gradient(180deg, #121310, #0b0c0a) padding-box,
+    linear-gradient(160deg, #ff9933, rgb(242 239 232 / 0.25) 30%, rgb(242 239 232 / 0.05) 55%, #138808) border-box;
+}
+
+.card[data-level="international"] {
+  --edge: rgb(185 225 255 / 0.65);
+  --tint: 185 225 255;
+  --ink: #cfe6f5;
+  background:
+    linear-gradient(180deg, #0e1217, #090b0f) padding-box,
+    linear-gradient(160deg, #f2faff, #5d7383 20%, rgb(242 239 232 / 0.05) 50%, #d9efff 80%, #7f9fb3) border-box;
+}
+
+.card[data-variant="top"] {
+  --ink: #f4dc9f;
+  border-width: 1.5px;
+  background:
+    linear-gradient(180deg, #15120b, #0c0a06) padding-box,
+    linear-gradient(150deg, #fbecc4, #e3c27a 25%, #8c6a2e 55%, #e3c27a 85%, #fbecc4) border-box;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+  }
+  .card:hover .photo img {
+    transform: scale(1.045);
+  }
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------- photo */
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, rgb(var(--tint) / 0.16), #08100c 70%);
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 50% 14%;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: rgb(242 239 232 / 0.25);
+}
+
+.shade {
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgb(8 10 9 / 0.85));
+}
+
+.level {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 999px;
+  background: rgb(8 10 9 / 0.82);
+  border: 1px solid rgb(var(--tint) / 0.45);
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.level small {
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: rgb(242 239 232 / 0.6);
+}
+
+.level small::before {
+  content: "· ";
+}
+
+.level i {
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgb(var(--tint));
+}
+
+.card[data-level="national"] .level i {
+  background: linear-gradient(180deg, #ff9933 0 33%, #fff 33% 66%, #138808 66%);
+}
+
+.card[data-level="international"] .level i {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #fff, #9fc3da);
+}
+
+.top {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1a1206;
+  background: linear-gradient(180deg, #fbecc4, #e3c27a);
+}
+
+/* --------------------------------------------------------------- body */
+.body {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 14px 16px;
+}
+
+.name {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.last {
+  color: var(--ink);
+}
+
+.card[data-variant="top"] .last {
+  background: linear-gradient(180deg, #fbecc4, #e3c27a 55%, #b38d45);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.meta {
+  font-size: var(--fs-xs);
+  color: var(--fg-subtle);
+}
+
+/* Medals as small coloured discs (CSS only). */
+.medals {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.medals span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.medals span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.medals [data-m="gold"]::before {
+  background: radial-gradient(circle at 35% 30%, #fff6dc, #e3c27a 45%, #8c6a2e);
+}
+
+.medals [data-m="silver"]::before {
+  background: radial-gradient(circle at 35% 30%, #fff, #c9d1d6 45%, #6f7a80);
+}
+
+.medals [data-m="bronze"]::before {
+  background: radial-gradient(circle at 35% 30%, #ffe0c2, #c98a52 45%, #6b3f1c);
+}
+
+.medals b {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: var(--fs-2xs);
+  color: var(--fg-muted);
+}
+
+/* The bigger Top 7 card. */
+.card[data-variant="top"] .body {
+  padding: 16px 16px 18px;
+}
+
+.card[data-variant="top"] .name {
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.45rem);
+}

@@ -1,0 +1,254 @@
+/*
+ * Players page sections. Each section has its own ground so they never blend:
+ * Top 7 on warm gold, International on deep night-blue, National on India's
+ * green, Districts on saffron-maroon, the directory on obsidian. Backgrounds
+ * are static gradients (painted once); sections off screen are skipped
+ * (content-visibility).
+ */
+.section {
+  --glow: 0 168 107;
+  --base: #070908;
+  --accent: #00a86b;
+  position: relative;
+  padding-block: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgb(var(--glow) / 0.16), transparent 70%),
+    var(--base);
+  border-top: 1px solid rgb(var(--glow) / 0.28);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
+.section[data-theme="top"] {
+  --glow: 227 194 122;
+  --base: #0b0905;
+  --accent: #e3c27a;
+  padding-top: calc(var(--nav-h) + clamp(56px, 7vw, 100px));
+  border-top: 0;
+  content-visibility: visible;
+}
+
+.section[data-theme="international"] {
+  --glow: 120 170 230;
+  --base: #070b12;
+  --accent: #cfe6f5;
+}
+
+.section[data-theme="national"] {
+  --glow: 255 153 51;
+  --base: #080b08;
+  --accent: #ffb366;
+}
+
+/* India's colours as a thin rule along the top of the National section. */
+.section[data-theme="national"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #ff9933 0 33.3%, #f2efe8 33.3% 66.6%, #138808 66.6%);
+}
+
+.section[data-theme="districts"] {
+  --glow: 200 90 60;
+  --base: #0e0807;
+  --accent: #f0a37a;
+}
+
+/* -------------------------------------------------------------- heads */
+.head {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kicker i {
+  width: 2px;
+  height: 1.15em;
+  border-radius: 1px;
+  background: currentColor;
+  transform: skewX(-22deg);
+}
+
+.kicker b {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--glow) / 0.45);
+  font-size: var(--fs-2xs);
+  color: var(--fg);
+}
+
+.title {
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 5rem);
+  text-transform: uppercase;
+}
+
+.title em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+.seven {
+  background: linear-gradient(180deg, #fbecc4, #e3c27a 55%, #8c6a2e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro {
+  max-width: 56ch;
+  font-size: var(--fs-md);
+  color: var(--fg-muted);
+}
+
+.note {
+  margin-top: 28px;
+  font-size: var(--fs-sm);
+  color: var(--fg-subtle);
+}
+
+/* ------------------------------------------------------------- top 7 */
+.lineup {
+  --w: clamp(130px, 10.6vw, 190px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(10px, 1.1vw, 18px);
+  margin: 0 auto;
+  padding: 8px var(--gutter) 20px;
+  list-style: none;
+}
+
+.lineup li {
+  flex: 0 0 var(--w);
+}
+
+.lineup li[data-center] {
+  flex-basis: calc(var(--w) * 1.3);
+}
+
+@media (max-width: 1100px) {
+  .lineup {
+    --w: clamp(150px, 42vw, 200px);
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lineup::-webkit-scrollbar {
+    display: none;
+  }
+  .lineup li {
+    scroll-snap-align: start;
+  }
+}
+
+/* --------------------------------------------------------------- grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--glow) / 0.45);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--fg);
+  transition: background var(--dur) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .all:hover {
+    background: rgb(var(--glow) / 0.12);
+  }
+}
+
+/* ---------------------------------------------------------- districts */
+.districts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.district {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid rgb(var(--glow) / 0.35);
+  background: linear-gradient(180deg, rgb(var(--glow) / 0.08), rgb(var(--glow) / 0.02));
+  transition: transform 0.3s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .district:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgb(var(--glow) / 0.16);
+  color: var(--accent);
+}
+
+.districtText {
+  display: grid;
+  gap: 2px;
+}
+
+.districtText b {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.districtText small {
+  font-size: var(--fs-xs);
+  color: var(--fg-subtle);
+}
+
+.arrow {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.grid > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}

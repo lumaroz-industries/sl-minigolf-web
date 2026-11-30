@@ -288,3 +288,35 @@
   background: rgb(255 255 255 / 0.08);
   opacity: 0.85;
 }
+
+/* ============================================================ redesign
+   Light cards in a grid, rendered in batches (see PlayerDirectory.tsx). */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 190px), 1fr));
+  gap: clamp(12px, 1.4vw, 18px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more {
+  display: grid;
+  place-items: center;
+  margin-top: 32px;
+}
+
+.more button {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--fg);
+}
+
+/* Cards far off screen are skipped by the browser until they come near. */
+.grid > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}

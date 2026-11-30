@@ -1,9 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
-import { MedalIcon, type MedalKind } from "./MedalDefs";
+import { LegendCard } from "./legend/LegendCard";
 import d from "./District.module.css";
 
 export interface DistrictPlayer {
@@ -22,7 +20,6 @@ const FILTERS = [
   { id: "state", label: "State" },
 ] as const;
 type Filter = (typeof FILTERS)[number]["id"];
-const KINDS: MedalKind[] = ["gold", "silver", "bronze"];
 
 /**
  * A district's players as small cards (photo, name, medals) with a level
@@ -48,40 +45,12 @@ export function DistrictPlayers({ players, district }: { players: DistrictPlayer
         <p className={d.empty}>{players.length === 0 ? `${district}'s players will be added here soon.` : "No players at this level yet."}</p>
       ) : (
         <ul className={d.grid}>
-          {shown.map((p, i) => {
-            const body = (
-              <>
-                <span className={d.photo}>
-                  {p.photo ? <Image src={p.photo} alt="" fill sizes="(max-width: 640px) 46vw, 220px" /> : <span className={d.initials}>{p.initials}</span>}
-                </span>
-                <span className={d.name}>{p.name}</span>
-                <span className={d.medals} aria-label="Medals">
-                  {KINDS.map((k) => (
-                    <span key={k} className={d.medal}>
-                      <MedalIcon kind={k} size={16} />
-                      <b>{p.medals[k] ?? "–"}</b>
-                    </span>
-                  ))}
-                </span>
-              </>
-            );
-            return (
-              <li key={p.slug} style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
-                {p.level === "state" ? (
-                  <div className={d.card} data-level={p.level}>
-                    {body}
-                  </div>
-                ) : (
-                  <Link href={`/players/${p.slug}`} className={d.card} data-level={p.level}>
-                    {body}
-                    <span className={d.go} aria-hidden="true">
-                      ↗
-                    </span>
-                  </Link>
-                )}
-              </li>
-            );
-          })}
+          {shown.map((p) => (
+            <li key={p.slug}>
+              {/* State players have no profile page, so their cards don't link anywhere. */}
+              <LegendCard p={{ slug: p.slug, name: p.name, photo: p.photo, district: district, level: p.level, medals: p.medals }} link={p.level !== "state"} sizes="(max-width: 640px) 46vw, 220px" />
+            </li>
+          ))}
         </ul>
       )}
     </div>

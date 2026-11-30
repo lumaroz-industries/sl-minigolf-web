@@ -3,3 +3,28 @@
   Content-Type: image/png
 /updates/*/opengraph-image*
   Content-Type: image/png
+
+# Caching. Scripts, styles and fonts have their content hash in the file name: keep for a year.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Resized photos and site images: use the saved copy right away for a week; after that, show it
+# instantly while a fresh copy is fetched in the background (so new photos still appear).
+/_img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=31536000
+/brand/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=31536000
+/social/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=31536000
+/people/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=31536000
+/players/*/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=31536000
+/officials/*/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=31536000
+/gallery/*/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=31536000
+/models/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
+/vendor/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000

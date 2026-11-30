@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useUrlState } from "@/components/ui/useUrlState";
 import b from "@/components/ui/Browse.module.css";
-import { MedalIcon, type MedalKind } from "./MedalDefs";
+import { LegendCard } from "./legend/LegendCard";
 import styles from "./Directory.module.css";
+
+/** Players shown at first, and added each time the end of the list comes near. */
+const BATCH = 40;
 
 export interface DirectoryPlayer {
   slug: string;
@@ -31,7 +32,6 @@ const LEVELS = [
 ];
 const SORTS = { name: "Name A–Z", medals: "Most medals", gold: "Most golds", recent: "Most recent result" } as const;
 type Sort = keyof typeof SORTS;
-const KINDS: MedalKind[] = ["gold", "silver", "bronze"];
 
 /**
  * The Maharashtra player directory: search, filters (level, gender) and sorting — all kept in the URL so a view can be shared.
@@ -62,6 +62,20 @@ export function PlayerDirectory({ players, heading, intro, kicker, emptyHeading,
   }, [players, q, level, gender, sort]);
 
   const filtered = q || level !== "all" || gender !== "all";
+
+  // Render in batches: the first 40, then 40 more whenever the end of the list is near.
+  // Hundreds of players stay as light as a few dozen; search and filters still cover everyone.
+  const [visible, setVisible] = useState(BATCH);
+  const more = useRef<HTMLDivElement>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- a new search or filter starts from the top
+  useEffect(() => setVisible(BATCH), [q, level, gender, sort]);
+  useEffect(() => {
+    const el = more.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setVisible((v) => v + BATCH), { rootMargin: "800px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [shown.length, visible]);
   const reset = () => {
     setQ("");
     setLevel("all");
@@ -145,43 +159,22 @@ export function PlayerDirectory({ players, heading, intro, kicker, emptyHeading,
           </button>
         </div>
       ) : (
-        <ul className={styles.grid}>
-          {shown.map((p, i) => {
-            const best = LEVELS.find((l) => l.id === p.level);
-            return (
-              <li key={p.slug} className={styles.cell} style={{ "--i": i % 12 } as React.CSSProperties}>
-                <Link href={`/players/${p.slug}`} className={styles.card}>
-                  <span className={styles.photo}>
-                    {p.photo ? <Image src={p.photo} alt="" width={240} height={300} sizes="120px" /> : <span className={styles.initials}>{p.initials}</span>}
-                  </span>
-                  <span className={styles.body}>
-                    <span className={styles.tags}>
-                      {p.topSeven && <span className={styles.top7}>Top 7</span>}
-                      {best && (
-                        <span className={styles.lvl} data-level={best.id}>
-                          {best.label}
-                        </span>
-                      )}
-                    </span>
-                    <span className={styles.name}>{p.name}</span>
-                    <span className={styles.meta}>{[p.district, p.gender === "female" ? "Women" : p.gender === "male" ? "Men" : undefined].filter(Boolean).join(" · ") || "Maharashtra"}</span>
-                    <span className={styles.medals} aria-label="Medals">
-                      {KINDS.map((k) => (
-                        <span key={k} className={styles.medal}>
-                          <MedalIcon kind={k} size={16} />
-                          <b>{p.medals[k] ?? "–"}</b>
-                        </span>
-                      ))}
-                    </span>
-                  </span>
-                  <span className={styles.arrow} aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
+        <>
+          <ul className={styles.grid}>
+            {shown.slice(0, visible).map((p) => (
+              <li key={p.slug}>
+                <LegendCard p={{ slug: p.slug, name: p.name, photo: p.photo, district: p.district, level: p.level, medals: p.medals, topSeven: p.topSeven }} sizes="(max-width: 640px) 46vw, 200px" />
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+          {visible < shown.length && (
+            <div ref={more} className={styles.more}>
+              <button type="button" onClick={() => setVisible((v) => v + BATCH)}>
+                Show more players ({shown.length - visible} more)
+              </button>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

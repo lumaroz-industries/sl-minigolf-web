@@ -1,6 +1,6 @@
 .page {
   position: relative;
-  padding-block: calc(var(--nav-h) + clamp(56px, 8vw, 104px)) var(--section-y);
+  padding-block: 0 var(--section-y);
   overflow: clip;
   isolation: isolate;
 }
