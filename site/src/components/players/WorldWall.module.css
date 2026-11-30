@@ -562,7 +562,7 @@
 }
 
 .total b {
-  color: var(--gold-hi);
+  color: #fbecc4;
 }
 
 .events {
@@ -599,7 +599,7 @@
 
 .year {
   font-weight: 800;
-  color: var(--gold-hi);
+  color: #fbecc4;
 }
 
 .event {
@@ -685,7 +685,7 @@
    that design (gold with the tricolour band; saffron and deep red with the
    MH monogram); the back follows its metal. */
 .wall {
-  --edge: #ffffff, #8fb0c4 8%, #1b2830 18%, #b9e6ff 30%, #ffffff 34%, #ffd6ef 40%, #1b2830 52%, var(--gold) 64%, #fff3c4 68%, #1b2830 80%, #7ff0c4 90%, #ffffff;
+  --edge: #ffffff, #8fb0c4 8%, #1b2830 18%, #b9e6ff 30%, #ffffff 34%, #ffd6ef 40%, #1b2830 52%, #e3c27a 64%, #fff3c4 68%, #1b2830 80%, #7ff0c4 90%, #ffffff;
   --ink-1: #07100c;
   --ink-2: #020403;
   --tone: 207 230 245;
@@ -697,14 +697,14 @@
 
 /* National: champagne gold, as the National player card. */
 .wall[data-theme="national"] {
-  --edge: var(--gold-hi), var(--gold) 14%, var(--gold-deep) 32%, #3b2c12 46%, var(--gold) 62%, var(--gold-hi) 72%, var(--gold-deep) 88%, #3b2c12;
+  --edge: #fbecc4, #e3c27a 14%, #8c6a2e 32%, #3b2c12 46%, #e3c27a 62%, #fbecc4 72%, #8c6a2e 88%, #3b2c12;
   --ink-1: #11120f;
   --ink-2: #050606;
   --tone: 227 194 122;
-  --tone-hi: var(--gold-hi);
+  --tone-hi: #fbecc4;
   --glow: 227 194 122;
   --name-grad: linear-gradient(180deg, #ffffff 25%, #c9cdd0 100%);
-  --ring: conic-gradient(from 210deg, var(--gold-hi), var(--gold), #6b5020, var(--gold), var(--gold-hi));
+  --ring: conic-gradient(from 210deg, #fbecc4, #e3c27a, #6b5020, #e3c27a, #fbecc4);
 }
 
 /* State: jade and platinum, as the State player card. */

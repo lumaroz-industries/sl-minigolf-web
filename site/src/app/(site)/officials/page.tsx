@@ -3,6 +3,7 @@ import { findNavItem } from "@/config/navigation";
 import { getOfficialsPageContent } from "@/content/repository";
 import { OutlinedTitle } from "@/components/hero/OutlinedTitle";
 import { OfficialCard } from "@/components/officials/OfficialCard";
+import { OfficialTile } from "@/components/officials/OfficialTile";
 import s from "@/components/officials/Officials.module.css";
 
 const item = findNavItem("/officials");
@@ -29,17 +30,26 @@ export default async function OfficialsPage() {
           <span className="kicker">{content.kicker}</span>
           <OutlinedTitle text={content.heading} className={s.title} />
           <p className={s.intro}>{content.intro}</p>
-          <nav className={s.jump} aria-label="Officials by level">
-            {levels.map((lv) => (
-              <a key={lv.id} href={`#level-${lv.id}`} className={s.jumpLink} data-accent={lv.accent}>
-                <i aria-hidden="true" />
-                {lv.title}
-                <b>{lv.count}</b>
-              </a>
-            ))}
-          </nav>
         </header>
-
+        {/* The levels at a glance: one panel per level, jumping to its section. */}
+        <nav className={s.levelsPanel} aria-label="Officials by level">
+          {levels.map((lv, li) => (
+            <a key={lv.id} href={`#level-${lv.id}`} className={s.levelLink} data-accent={lv.accent}>
+              <span className={s.levelLinkNo}>{String(li + 1).padStart(2, "0")}</span>
+              <span className={s.levelLinkText}>
+                <span className={s.levelLinkSub}>{lv.subtitle}</span>
+                <span className={s.levelLinkTitle}>
+                  <i aria-hidden="true" />
+                  {lv.title}
+                </span>
+              </span>
+              <span className={s.levelLinkCount}>
+                <b>{lv.count}</b>
+                {lv.count === 1 ? "official" : "officials"}
+              </span>
+            </a>
+          ))}
+        </nav>
       </div>
 
       {levels.map((lv, li) => (
@@ -71,11 +81,17 @@ export default async function OfficialsPage() {
               <span className={s.levelBand} aria-hidden="true" />
             </header>
 
-            <ul className={s.grid}>
+            {/* The lead official (first in the arranged order) on the full credential card, the rest as a committee grid. */}
+            {lv.list.length > 0 && (
+              <div className={s.lead}>
+                <OfficialCard official={lv.list[0]} revealLabel={content.revealLabel} levelName={lv.title} orgShort={lv.list[0].organisation && lv.list[0].organisation === lv.organisation?.name ? lv.organisation.short : undefined} />
+              </div>
+            )}
+            <ul className={lv.list.length > 0 ? s.committee : s.grid}>
               {lv.list.length > 0
-                ? lv.list.map((o, i) => (
+                ? lv.list.slice(1).map((o, i) => (
                     <li key={o.id} style={{ "--i": i } as React.CSSProperties}>
-                      <OfficialCard official={o} revealLabel={content.revealLabel} levelName={lv.title} orgShort={o.organisation && o.organisation === lv.organisation?.name ? lv.organisation.short : undefined} />
+                      <OfficialTile official={o} levelName={lv.title} accent={lv.accent} orgShort={o.organisation && o.organisation === lv.organisation?.name ? lv.organisation.short : undefined} />
                     </li>
                   ))
                 : // One full-width "to be announced" card is enough to hold the place.

@@ -41,7 +41,7 @@
   font-weight: 800;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--gold-soft);
+  color: #e9cf8a;
 }
 
 .kicker::before,
@@ -49,7 +49,7 @@
   content: "";
   width: 34px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-soft));
+  background: linear-gradient(90deg, transparent, #e9cf8a);
 }
 
 .kicker::after {
@@ -67,7 +67,7 @@
 .foilNumber {
   display: inline-block;
   margin-left: 0.08em;
-  background: linear-gradient(135deg, #fff3c4 0%, var(--gold-soft) 30%, #7ff0c4 60%, #00a86b 85%);
+  background: linear-gradient(135deg, #fff3c4 0%, #e9cf8a 30%, #7ff0c4 60%, #00a86b 85%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

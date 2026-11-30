@@ -53,7 +53,7 @@ export function PeopleSection({ content, people, instagram = {}, style = {}, cre
                     <span className={styles.facets} aria-hidden="true" />
                     <span className={styles.rays} aria-hidden="true" />
                     <span className={styles.halo} aria-hidden="true" />
-                    <span className={styles.ghost} aria-hidden="true">
+                    <span className={styles.ghost} aria-hidden="true" style={{ "--len": (person.nickname ?? first).length } as React.CSSProperties}>
                       {person.nickname ?? first}
                     </span>
                     {photo ? (

@@ -54,7 +54,7 @@
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold-soft);
+  color: #e9cf8a;
 }
 
 .back:hover {
@@ -116,7 +116,7 @@
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #e3c27a;
 }
 
 /* Total: a solid gold rim and the number in gold. */
@@ -125,11 +125,11 @@
   background:
     radial-gradient(120% 80% at 0% 0%, #1b1810 0%, transparent 60%) padding-box,
     linear-gradient(175deg, #0d0c09, #050505) padding-box,
-    linear-gradient(145deg, var(--gold-hi), var(--gold) 35%, var(--gold-deep) 65%, var(--gold)) border-box;
+    linear-gradient(145deg, #fbecc4, #e3c27a 35%, #8c6a2e 65%, #e3c27a) border-box;
 }
 
 .tally li[data-kind="total"] b {
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, var(--gold-lo));
+  background: linear-gradient(180deg, #fbecc4, #e3c27a 60%, #b38d45);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -205,12 +205,12 @@
 .topBadge {
   padding: 3px 9px;
   border-radius: 6px;
-  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
+  background: linear-gradient(135deg, #fbecc4, #e3c27a 45%, #b38d45);
   font-size: var(--fs-2xs);
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: #1a1206;
 }
 
 /* ---------------------------------------------------------------- results */
@@ -238,7 +238,7 @@
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--gold-soft);
+  color: #e9cf8a;
 }
 
 .resultList {
@@ -288,7 +288,7 @@
 
 .resultLevel[data-level="international"] {
   border-color: rgb(233 207 138 / 0.5);
-  color: var(--gold-soft);
+  color: #e9cf8a;
 }
 
 .resultLevel[data-level="national"] {

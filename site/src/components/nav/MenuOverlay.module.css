@@ -332,7 +332,7 @@
 }
 
 .tagline span {
-  background: linear-gradient(90deg, #00a86b, var(--gold));
+  background: linear-gradient(90deg, #00a86b, #e3c27a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

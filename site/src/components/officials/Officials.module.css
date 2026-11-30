@@ -71,7 +71,7 @@
 
 .groupNo {
   font-size: 0.8em;
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
+  background: linear-gradient(180deg, #fbecc4, #b38d45);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -166,7 +166,7 @@
   font-family: var(--font-display);
   font-size: 2.4rem;
   font-weight: 600;
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
+  background: linear-gradient(180deg, #fbecc4, #b38d45);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -197,7 +197,7 @@
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #e3c27a;
 }
 
 .name {
@@ -243,7 +243,7 @@
   border: 1px solid rgb(227 194 122 / 0.35);
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--gold-hi);
+  color: #fbecc4;
 }
 
 .links a:hover {
@@ -449,7 +449,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   padding: 3px;
-  background: conic-gradient(from 200deg, var(--a1, var(--gold)), var(--a2, var(--gold-hi)), var(--a3, var(--gold-deep)), var(--a1, var(--gold)));
+  background: conic-gradient(from 200deg, var(--a1, #e3c27a), var(--a2, #fbecc4), var(--a3, #8c6a2e), var(--a1, #e3c27a));
   box-shadow: 0 0 40px rgb(var(--glowc, 227 194 122) / 0.25);
 }
 
@@ -468,8 +468,8 @@
 
 /* (gradient text on the letters, drawn by a separate layer) */
 .monogram .initials {
-  color: var(--gold-hi);
-  -webkit-text-fill-color: var(--gold-hi);
+  color: #fbecc4;
+  -webkit-text-fill-color: #fbecc4;
   text-shadow: 0 0 18px rgb(227 194 122 / 0.35);
 }
 
@@ -572,4 +572,136 @@ a.orgBadge:hover {
   grid-column: auto;
   justify-self: stretch;
   width: auto;
+}
+
+/* ============================================================ redesign
+   Hero with a level panel; per level a lead credential then a committee grid. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.7fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+.levelsPanel {
+  display: grid;
+  gap: 0;
+  border-radius: 22px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--midnight-3), var(--midnight-2)) padding-box,
+    linear-gradient(140deg, var(--champagne), rgb(217 181 106 / 0.1) 35%, rgb(0 168 107 / 0.15) 70%, var(--champagne-soft)) border-box;
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+
+.levelLink {
+  --a1: #ff9933;
+  --a2: #138808;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  transition: background var(--dur) var(--ease-out);
+}
+
+.levelLink + .levelLink {
+  border-top: 1px solid var(--line);
+}
+
+.levelLink[data-accent="saffron"] {
+  --a2: #8a1c2b;
+}
+
+@media (hover: hover) {
+  .levelLink:hover {
+    background: rgb(244 240 230 / 0.035);
+  }
+}
+
+.levelLinkNo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--champagne);
+}
+
+.levelLinkText {
+  display: grid;
+  gap: 4px;
+}
+
+.levelLinkSub {
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.levelLinkTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.levelLinkTitle i {
+  width: 22px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--a1) 0 33%, #fff 33% 66%, var(--a2) 66%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4);
+}
+
+.levelLink[data-accent="saffron"] .levelLinkTitle i {
+  background: linear-gradient(180deg, var(--a1), var(--a2));
+}
+
+.levelLinkCount {
+  display: grid;
+  justify-items: end;
+  font-size: var(--fs-xs);
+  color: var(--fg-subtle);
+}
+
+.levelLinkCount b {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--fg);
+}
+
+.lead {
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+
+.committee {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+/* Long pages: let the browser skip drawing sections that are off screen. */
+.level {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
 }

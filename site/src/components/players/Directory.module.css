@@ -15,7 +15,7 @@
   font-weight: 800;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold-soft);
+  color: #e9cf8a;
 }
 
 .title {
@@ -62,8 +62,8 @@
 
 .level[aria-pressed="true"] {
   border-color: transparent;
-  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
-  color: var(--gold-ink);
+  background: linear-gradient(135deg, #fbecc4, #e3c27a 45%, #b38d45);
+  color: #1a1206;
 }
 
 .selects {
@@ -89,7 +89,7 @@
 .toggle input {
   width: 18px;
   height: 18px;
-  accent-color: var(--gold);
+  accent-color: #e3c27a;
 }
 
 .reset {
@@ -99,7 +99,7 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold-soft);
+  color: #e9cf8a;
 }
 
 .grid {
@@ -170,7 +170,7 @@
   font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 600;
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, var(--gold-lo));
+  background: linear-gradient(180deg, #fbecc4, #e3c27a 60%, #b38d45);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -201,8 +201,8 @@
 }
 
 .top7 {
-  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
-  color: var(--gold-ink);
+  background: linear-gradient(135deg, #fbecc4, #e3c27a 45%, #b38d45);
+  color: #1a1206;
 }
 
 .lvl {
@@ -212,7 +212,7 @@
 
 .lvl[data-level="international"] {
   border-color: rgb(233 207 138 / 0.5);
-  color: var(--gold-soft);
+  color: #e9cf8a;
 }
 
 .lvl[data-level="national"] {
@@ -256,7 +256,7 @@
   position: absolute;
   top: 12px;
   right: 14px;
-  color: var(--gold-soft);
+  color: #e9cf8a;
   opacity: 0.6;
   transition: opacity var(--dur-fast), transform var(--dur) var(--ease-out);
 }

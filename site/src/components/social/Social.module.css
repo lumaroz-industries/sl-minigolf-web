@@ -667,7 +667,7 @@
     radial-gradient(110% 90% at 100% 0%, rgb(227 194 122 / 0.16), transparent 55%),
     radial-gradient(90% 80% at 0% 100%, rgb(0 168 107 / 0.1), transparent 60%),
     linear-gradient(160deg, #101513, #070a09) padding-box,
-    linear-gradient(140deg, var(--gold-hi), rgb(227 194 122 / 0.35) 30%, rgb(255 255 255 / 0.06) 60%, var(--gold)) border-box;
+    linear-gradient(140deg, #fbecc4, rgb(227 194 122 / 0.35) 30%, rgb(255 255 255 / 0.06) 60%, #e3c27a) border-box;
   box-shadow: 0 30px 70px -36px rgb(227 194 122 / 0.35), 0 24px 50px -28px rgb(0 0 0 / 0.9);
 }
 
@@ -687,7 +687,7 @@
 
 .profile[data-spotlight="gold"] .avatar[data-ring]::before {
   padding: 3px;
-  background: conic-gradient(from 210deg, var(--gold-hi), var(--gold), #6b5020, var(--gold), var(--gold-hi));
+  background: conic-gradient(from 210deg, #fbecc4, #e3c27a, #6b5020, #e3c27a, #fbecc4);
 }
 
 .profile[data-spotlight="gold"] .avatarImg:not([data-whole]) {
@@ -917,7 +917,7 @@
 }
 
 .profile[data-spotlight="gold"] .profileName {
-  background: linear-gradient(180deg, #fff6dc 20%, var(--gold) 75%, var(--gold-lo));
+  background: linear-gradient(180deg, #fff6dc 20%, #e3c27a 75%, #b38d45);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1550,7 +1550,7 @@
 }
 
 .node[data-finish="gold"] {
-  --edge: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, var(--gold-deep));
+  --edge: linear-gradient(135deg, #fbecc4, #e3c27a 45%, #8c6a2e);
   --glow: 227 194 122;
 }
 
@@ -1586,7 +1586,7 @@
   inset: -6px;
   border-radius: 50%;
   padding: 2px;
-  background: conic-gradient(from 0deg, var(--gold), transparent 25%, #00a86b 50%, transparent 75%, var(--gold));
+  background: conic-gradient(from 0deg, #e3c27a, transparent 25%, #00a86b 50%, transparent 75%, #e3c27a);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -1613,7 +1613,7 @@
     radial-gradient(110% 90% at 100% 0%, rgb(0 168 107 / 0.2), transparent 55%),
     radial-gradient(90% 80% at 0% 100%, rgb(227 194 122 / 0.1), transparent 60%),
     linear-gradient(160deg, #0b1712, #050a08) padding-box,
-    linear-gradient(140deg, var(--gold-hi), rgb(0 168 107 / 0.6) 30%, rgb(255 255 255 / 0.06) 60%, var(--gold)) border-box;
+    linear-gradient(140deg, #fbecc4, rgb(0 168 107 / 0.6) 30%, rgb(255 255 255 / 0.06) 60%, #e3c27a) border-box;
   box-shadow: 0 30px 70px -36px rgb(0 168 107 / 0.45), 0 24px 50px -28px rgb(0 0 0 / 0.9);
 }
 
@@ -1634,7 +1634,7 @@
 
 .profile[data-spotlight="emerald"] .avatar[data-ring]::before {
   padding: 3px;
-  background: conic-gradient(from 210deg, var(--gold-hi), var(--gold), #00a86b, #6b5020, var(--gold), var(--gold-hi));
+  background: conic-gradient(from 210deg, #fbecc4, #e3c27a, #00a86b, #6b5020, #e3c27a, #fbecc4);
 }
 
 .profile[data-spotlight="emerald"] .avatar[data-size="xl"]::before {

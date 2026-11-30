@@ -17,8 +17,8 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--gold-ink);
-  background: linear-gradient(135deg, #fff6dc, var(--gold-soft) 30%, #c79a4e 65%, #f0d796);
+  color: #1a1206;
+  background: linear-gradient(135deg, #fff6dc, #e9cf8a 30%, #c79a4e 65%, #f0d796);
   box-shadow: 0 6px 18px -8px rgb(227 194 122 / 0.7);
   transition: transform var(--dur-fast, 0.2s), box-shadow var(--dur-fast, 0.2s);
 }
@@ -69,8 +69,8 @@
   height: 44px;
   border-radius: 12px;
   font-size: 1.35rem;
-  color: var(--gold-ink);
-  background: linear-gradient(135deg, #fff6dc, var(--gold-soft) 30%, #c79a4e 65%, #f0d796);
+  color: #1a1206;
+  background: linear-gradient(135deg, #fff6dc, #e9cf8a 30%, #c79a4e 65%, #f0d796);
 }
 
 .text {
@@ -92,13 +92,13 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #e3c27a;
 }
 
 .arrow {
   margin-left: 6px;
   font-weight: 800;
-  color: var(--gold);
+  color: #e3c27a;
   transition: transform var(--dur-fast, 0.2s);
 }
 

@@ -2,11 +2,13 @@
  * Homepage after the fall: numbers, Top 7, latest stories.
  * Hover effects only move/fade (transform, opacity); nothing resizes.
  */
+/* From the black of the sky into the site's midnight green, with the mowing stripes. */
 .atlas {
   position: relative;
   background:
-    radial-gradient(70% 40% at 50% 0%, rgb(255 180 107 / 0.07), transparent 70%),
-    linear-gradient(180deg, #000 0%, #030605 30%, #040807 100%);
+    radial-gradient(60% 50% at 50% 0%, rgb(255 180 107 / 0.08), transparent 70%),
+    var(--stripes),
+    linear-gradient(180deg, #000 0%, var(--midnight) 42%, var(--midnight) 100%);
 }
 
 .head {
@@ -28,7 +30,7 @@
 .title em {
   font-style: normal;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.85);
+  -webkit-text-stroke: 1.5px var(--champagne);
 }
 
 .more {
@@ -73,20 +75,35 @@
 
 /* ================================================================ numbers */
 .numbers {
-  padding-block: clamp(5rem, 3rem + 6vw, 8rem) clamp(3rem, 2rem + 4vw, 5rem);
+  padding-block: clamp(5rem, 3rem + 6vw, 8rem) clamp(4rem, 3rem + 4vw, 6rem);
 }
 
+/* A scoreboard: one framed panel with a champagne hairline, cells divided by fine rules. */
 .statGrid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line-strong);
+  border-radius: 24px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--midnight-3), var(--midnight-2)) padding-box,
+    linear-gradient(135deg, var(--champagne), rgb(217 181 106 / 0.12) 30%, rgb(0 168 107 / 0.15) 70%, var(--champagne-soft)) border-box;
+  box-shadow: var(--shadow-2), 0 40px 80px -50px rgb(0 0 0 / 0.9);
+  overflow: hidden;
 }
 
-.statGrid li {
-  border-bottom: 1px solid var(--line-strong);
+/* A thin light along the top edge. */
+.statGrid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(244 240 230 / 0.55), transparent);
 }
 
 .statGrid li + li {
@@ -97,7 +114,8 @@
   position: relative;
   display: grid;
   gap: 6px;
-  padding: clamp(22px, 2vw, 30px) clamp(16px, 1.6vw, 24px) clamp(22px, 2vw, 28px);
+  height: 100%;
+  padding: clamp(26px, 2.4vw, 38px) clamp(18px, 1.8vw, 28px) clamp(24px, 2.2vw, 32px);
   overflow: hidden;
 }
 
@@ -171,236 +189,8 @@
   .statGrid li:nth-child(even) {
     border-left: 1px solid var(--line);
   }
-}
-
-/* ================================================================== top 7 */
-.top {
-  padding-block: clamp(3rem, 2rem + 4vw, 5rem);
-}
-
-.lineup {
-  --w: clamp(150px, 12vw, 200px);
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: clamp(10px, 1.2vw, 18px);
-  margin: 0 auto;
-  padding: 10px var(--gutter) 24px;
-  max-width: calc(var(--max-w) + 2 * var(--gutter));
-  list-style: none;
-}
-
-.lineup li {
-  flex: 0 0 var(--w);
-}
-
-/* The centre card stands taller, in gold. */
-.lineup li[data-center] {
-  flex-basis: calc(var(--w) * 1.22);
-}
-
-.player {
-  display: grid;
-  gap: 12px;
-  transition: transform var(--dur) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .player:hover {
-    transform: translateY(-8px);
+  .statGrid li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
   }
 }
 
-.photo {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid var(--line-strong);
-  background: radial-gradient(120% 80% at 50% 0%, #12201b, #050807);
-  box-shadow: var(--shadow-2);
-}
-
-.lineup li[data-center] .photo {
-  border-color: transparent;
-  background:
-    radial-gradient(120% 80% at 50% 0%, #1d1a10, #050807) padding-box,
-    linear-gradient(150deg, var(--gold-hi), var(--gold) 35%, var(--gold-deep) 70%, var(--gold)) border-box;
-  border: 1.5px solid transparent;
-  box-shadow: var(--shadow-2), 0 20px 50px -24px rgb(227 194 122 / 0.45);
-}
-
-.photo img {
-  object-fit: cover;
-  object-position: 50% 15%;
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .player:hover .photo img {
-    transform: scale(1.05);
-  }
-}
-
-.initials {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  color: rgb(255 255 255 / 0.3);
-}
-
-.playerText {
-  display: grid;
-  gap: 3px;
-  padding-inline: 4px;
-}
-
-.playerName {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: 600;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-
-.playerMeta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-xs);
-  color: var(--fg-subtle);
-}
-
-.playerMeta b {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: var(--fs-2xs);
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold));
-}
-
-/* Narrower screens: a swipeable row. */
-@media (max-width: 1100px) {
-  .lineup {
-    --w: clamp(140px, 38vw, 180px);
-    justify-content: flex-start;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .lineup::-webkit-scrollbar {
-    display: none;
-  }
-  .lineup li {
-    scroll-snap-align: start;
-  }
-}
-
-/* ================================================================= latest */
-.latest {
-  padding-block: clamp(3rem, 2rem + 4vw, 5rem) clamp(5rem, 3rem + 6vw, 8rem);
-}
-
-.stories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: clamp(16px, 2vw, 26px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.story {
-  display: grid;
-  gap: 14px;
-  height: 100%;
-  padding: 12px 12px 22px;
-  border-radius: 22px;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--surface-2), var(--surface-1));
-  box-shadow: var(--shadow-1);
-  transition:
-    transform var(--dur) var(--ease-out),
-    border-color var(--dur) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .story:hover {
-    transform: translateY(-6px);
-    border-color: var(--line-accent);
-  }
-}
-
-.cover {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 14px;
-  background: radial-gradient(120% 90% at 30% 0%, #0f2a20, #050807);
-}
-
-.cover img {
-  object-fit: cover;
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .story:hover .cover img {
-    transform: scale(1.04);
-  }
-}
-
-.coverMark {
-  position: relative !important;
-  width: 46% !important;
-  height: auto !important;
-  opacity: 0.55;
-}
-
-.storyMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding-inline: 8px;
-  font-size: var(--fs-xs);
-  color: var(--fg-subtle);
-}
-
-.storyMeta b {
-  font-size: var(--fs-2xs);
-  font-weight: 800;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.storyTitle {
-  padding-inline: 8px;
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  line-height: 1.12;
-}
-
-.storyText {
-  display: -webkit-box;
-  padding-inline: 8px;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-  color: var(--fg-muted);
-}

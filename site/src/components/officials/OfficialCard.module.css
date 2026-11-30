@@ -6,9 +6,9 @@
    of microprint. */
 
 .card {
-  --gold: var(--gold);
-  --gold-hi: var(--gold-hi);
-  --gold-lo: var(--gold-deep);
+  --gold: #e3c27a;
+  --gold-hi: #fbecc4;
+  --gold-lo: #8c6a2e;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -71,7 +71,7 @@
   width: 46%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--a1, var(--gold)) 22%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--a1, #e3c27a) 22%, transparent), transparent);
   filter: blur(10px);
 }
 
@@ -190,12 +190,12 @@
 .badge b {
   padding: 5px 12px;
   border-radius: 6px;
-  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, #b38d45);
   font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: #1a1206;
   box-shadow: 0 6px 16px -8px rgb(227 194 122 / 0.7);
 }
 
@@ -224,7 +224,7 @@
   width: 16px;
   height: 11px;
   border-radius: 2px;
-  background: linear-gradient(var(--a1, var(--gold)) 0 33.3%, var(--a2, var(--gold-hi)) 33.3% 66.6%, var(--a3, var(--gold-deep)) 66.6%);
+  background: linear-gradient(var(--a1, #e3c27a) 0 33.3%, var(--a2, #fbecc4) 33.3% 66.6%, var(--a3, #8c6a2e) 66.6%);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4);
 }
 
@@ -246,7 +246,7 @@
 }
 
 .name .last {
-  background: linear-gradient(180deg, #fff6dc 10%, var(--gold) 60%, #a77d35);
+  background: linear-gradient(180deg, #fff6dc 10%, #e3c27a 60%, #a77d35);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -344,7 +344,7 @@
 
 .links a:not([aria-label*="Instagram"]):hover {
   background: var(--gold);
-  color: var(--gold-ink);
+  color: #1a1206;
 }
 
 .footNote {

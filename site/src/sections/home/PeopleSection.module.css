@@ -1,6 +1,23 @@
 .section {
   position: relative;
   padding-block: var(--section-y);
+  background:
+    radial-gradient(50% 40% at 25% 60%, rgb(217 181 106 / 0.06), transparent 70%),
+    radial-gradient(50% 40% at 75% 60%, rgb(185 225 255 / 0.05), transparent 70%),
+    var(--stripes),
+    var(--midnight);
+}
+
+/* A champagne hairline between the numbers and the credits. */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(1100px, 88vw);
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, transparent, var(--champagne-soft), transparent);
 }
 
 .head {
@@ -58,9 +75,9 @@
 }
 
 .card[data-finish="gold"] {
-  --hi: var(--gold-hi);
-  --mid: var(--gold);
-  --lo: var(--gold-deep);
+  --hi: #fbecc4;
+  --mid: #e3c27a;
+  --lo: #8c6a2e;
   --deep: #2e220d;
   --glow: 227 194 122;
 }
@@ -158,7 +175,8 @@
   translate: -50% -50%;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 32cqw;
+  /* Sized to the word so the whole name fits the card (≈0.74em per capital). */
+  font-size: min(32cqw, calc(90cqw / (var(--len, 6) * 0.74)));
   letter-spacing: -0.02em;
   line-height: 1;
   text-transform: uppercase;

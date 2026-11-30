@@ -376,14 +376,14 @@
   /* Gold, so it is easy to spot over the 3D scene. */
   border: 1px solid transparent;
   background:
-    linear-gradient(135deg, var(--gold-hi), var(--gold) 40%, var(--gold-lo) 75%, var(--gold-soft)) padding-box,
-    linear-gradient(135deg, #fff6dc, var(--gold-deep)) border-box;
+    linear-gradient(135deg, #fbecc4, #e3c27a 40%, #b38d45 75%, #e9cf8a) padding-box,
+    linear-gradient(135deg, #fff6dc, #8c6a2e) border-box;
   box-shadow: 0 10px 26px -10px rgb(227 194 122 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.5);
   font-size: var(--fs-2xs);
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: #1a1206;
   transition: transform var(--dur-fast), filter var(--dur-fast), opacity var(--dur), visibility var(--dur);
 }
 

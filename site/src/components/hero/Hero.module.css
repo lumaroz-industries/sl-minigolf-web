@@ -183,7 +183,7 @@
   right: 22px;
   width: 26px;
   height: 46px;
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, var(--gold-deep));
+  background: linear-gradient(180deg, #fbecc4, #e3c27a 50%, #8c6a2e);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
   filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.6));
 }
@@ -310,7 +310,7 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
+  background: linear-gradient(180deg, #fbecc4, #b38d45);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -376,7 +376,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #e3c27a;
   text-shadow: 0 0 8px rgb(227 194 122 / 0.5);
   animation: tick 22s linear infinite;
 }
