@@ -54,6 +54,8 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
   const [gone, setGone] = useState(!home);
   const [leaving, setLeaving] = useState(false);
   const [entered, setEntered] = useState(false);
+  /** True when the acts start from the Enter screen (the logo is already showing). */
+  const [fromGate, setFromGate] = useState(false);
   const audio = useRef<IntroAudio | null>(null);
   const started = useRef(0);
   const root = useRef<HTMLDivElement>(null);
@@ -67,21 +69,26 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
       setGone(false);
       setLeaving(false);
       setEntered(false);
+      setFromGate(false);
     } else setGone(true);
   }
 
-  /** Waits until the portraits are decoded (max. 700 ms), then starts the acts. */
-  async function begin() {
-    const imgs = Array.from(root.current?.querySelectorAll<HTMLImageElement>("img[data-intro-img]") ?? []);
-    await Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => undefined))), new Promise((r) => setTimeout(r, 700))]);
+  /** Starts the acts right away (the portraits were decoded while the page waited; their act begins at 1.4 s anyway). */
+  function begin() {
     setEntered(true);
   }
+
+  // Decode the portraits as soon as the overlay is up, so they are ready long before their acts.
+  useEffect(() => {
+    if (!home || gone) return;
+    root.current?.querySelectorAll<HTMLImageElement>("img[data-intro-img]").forEach((i) => void i.decode().catch(() => undefined));
+  }, [home, gone, run]);
 
   // Already interacted with the site (sound allowed), sound off, or reduced motion: no Enter screen.
   useLayoutEffect(() => {
     if (!home || gone || entered) return;
     const active = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive;
-    if (active || !isSoundOn() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) void begin();
+    if (active || !isSoundOn() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) begin();
     else document.documentElement.dataset.siteIntro = "gate";
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [home, gone, entered, run]);
@@ -94,7 +101,8 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
         void a.ctx.resume();
         audio.current = a;
       } catch {}
-    void begin();
+    setFromGate(true);
+    begin();
   }
 
   /** Sound on/off from the button (inside the click, so the browser allows it). */
@@ -191,49 +199,62 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
       >
         <SoundToggle className={s.soundBtn} onToggle={toggleSound} />
 
-        {/* Enter screen: the one tap lets the browser play the sound. */}
+        {/* Enter screen: the one tap lets the browser play the sound. Same layout as act 1, so the logo stays put on the tap. */}
         <div className={s.gate} aria-hidden={entered || undefined}>
-          <div className={s.gateGlow} />
-          <div className={s.gateLogo}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/slmga-logo-dark.svg" alt="SL Mini Golf Association" width={520} height={120} />
+          <span className={s.rings} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <div className={s.stack}>
+            <div className={s.logoWrap}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={s.logo} src="/brand/slmga-logo-dark.svg" alt="SL Mini Golf Association" width={520} height={120} />
+              <span className={s.sweep} />
+            </div>
+            <p className={s.legend}>Super Legends · Mini Golf Association</p>
+            <div className={s.slot}>
+              <button type="button" className={s.enterBtn} autoFocus={!entered} tabIndex={entered ? -1 : 0} onClick={(e) => (e.stopPropagation(), enter())}>
+                <span>Enter</span>
+                <span className={s.enterIcon}>
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </button>
+              <p className={s.gateNote}>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+                  <path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+                Sound on for the full experience
+              </p>
+            </div>
           </div>
-          <p className={s.legend}>Super Legends · Mini Golf Association</p>
-          <button type="button" className={s.enterBtn} autoFocus={!entered} tabIndex={entered ? -1 : 0} onClick={(e) => (e.stopPropagation(), enter())}>
-            <span>Enter</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <p className={s.gateNote}>
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-              <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
-              <path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-            Sound on for the full experience
-          </p>
         </div>
 
         {/* The portraits are in the page from the start (hidden) so they can be decoded before the acts. */}
-        <div className={s.acts} data-run={entered || undefined}>
+        <div className={s.acts} data-run={entered || undefined} data-from-gate={fromGate || undefined}>
           {/* Act 1 — the brand */}
           <section className={`${s.act} ${s.brandAct}`} aria-hidden="true">
             <div className={s.brandGlow} />
-            <div className={s.brand}>
+            <div className={s.stack}>
               <div className={s.logoWrap}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className={s.logo} src="/brand/slmga-logo-dark.svg" alt="" width={520} height={120} />
                 <span className={s.sweep} />
               </div>
-              <p className={s.legendAct}>Super Legends</p>
-              <span className={s.rule} />
-              <p className={s.tagline}>
-                {tagline.map((t, i) => (
-                  <span key={t} style={{ "--i": i } as React.CSSProperties}>
-                    {t}
-                  </span>
-                ))}
-              </p>
+              <p className={s.legend}>Super Legends · Mini Golf Association</p>
+              <div className={s.slot}>
+                <span className={s.rule} />
+                <p className={s.tagline}>
+                  {tagline.map((t, i) => (
+                    <span key={t} style={{ "--i": i } as React.CSSProperties}>
+                      {t}
+                    </span>
+                  ))}
+                </p>
+              </div>
             </div>
           </section>
 
