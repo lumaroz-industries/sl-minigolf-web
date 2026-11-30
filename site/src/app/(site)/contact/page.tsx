@@ -33,8 +33,10 @@ export default async function ContactPage() {
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.grid} aria-hidden="true" />
 
-      <div className={`container ${styles.layout}`}>
-        <div className={styles.info}>
+      <div className="container">
+        <ContactSwitch
+          header={
+            <div className={styles.head}>
           <span className="kicker">{content.kicker}</span>
           <h1 id="contact-title" className={styles.title}>
             {(() => {
@@ -49,6 +51,21 @@ export default async function ContactPage() {
           </h1>
           <p className={styles.intro}>{content.intro}</p>
 
+            </div>
+          }
+            business={
+              <ContactForm
+                heading={content.formHeading}
+                enabled
+                unavailableMessage={content.formUnavailable}
+                successHeading={content.successHeading}
+                successBody={content.successBody}
+                email={email}
+              />
+            }
+            join={<JoinForm dmUrl={devInsta ? dmLink(devInsta.url) : undefined} />}
+        />
+        <div className={styles.infoRow}>
           {/* The person who built the site — for website design and development enquiries. */}
           <div className={styles.dev}>
             <span className={styles.devGlow} aria-hidden="true" />
@@ -97,22 +114,6 @@ export default async function ContactPage() {
           )}
 
           <p className={styles.independent}>{site.name} is an independent mini-golf community platform.</p>
-        </div>
-
-        <div className={styles.formCol}>
-        <ContactSwitch
-          business={
-            <ContactForm
-              heading={content.formHeading}
-              enabled
-              unavailableMessage={content.formUnavailable}
-              successHeading={content.successHeading}
-              successBody={content.successBody}
-              email={email}
-            />
-          }
-          join={<JoinForm dmUrl={devInsta ? dmLink(devInsta.url) : undefined} />}
-        />
         </div>
       </div>
     </section>

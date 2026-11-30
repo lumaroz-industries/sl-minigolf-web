@@ -300,3 +300,43 @@
     animation: none;
   }
 }
+
+/* ============================================================ redesign
+   The title and the two choices on top, the chosen form below, then the
+   other ways to reach us in a row. */
+.head {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+
+.infoRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.6fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 36px);
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-top: clamp(28px, 3vw, 40px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.infoRow > .independent {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1100px) {
+  .infoRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .infoRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.infoRow .email {
+  font-size: clamp(0.95rem, 0.82rem + 0.3vw, 1.08rem);
+  overflow-wrap: anywhere;
+}
