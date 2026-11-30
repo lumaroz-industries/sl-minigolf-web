@@ -7,7 +7,6 @@ import { PLAYER_LEVEL_LABELS } from "@/content/schema";
 import { medalTotals, ordinal, totalMedals } from "@/lib/players";
 import { getBaseUrl } from "@/lib/site-url";
 import Image from "next/image";
-import { MorePlayers } from "@/components/players/legend/MorePlayers";
 import styles from "./page.module.css";
 
 interface Params {
@@ -38,7 +37,7 @@ const LEVEL_ORDER = ["international", "national", "state", "district"];
 
 export default async function PlayerPage({ params }: Params) {
   const { slug } = await params;
-  const [player, content, base, top, everyone] = await Promise.all([getPlayer(slug), getPlayersPageContent(), getBaseUrl(), getTopSeven(), getPlayers()]);
+  const [player, content, base, top] = await Promise.all([getPlayer(slug), getPlayersPageContent(), getBaseUrl(), getTopSeven()]);
   if (!player) notFound();
   const inTop = top.some((t) => t.slug === player.slug);
   const level = player.card ?? "state";
@@ -49,18 +48,6 @@ export default async function PlayerPage({ params }: Params) {
   const paragraphs = player.bio?.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) ?? [];
   const words = player.name.trim().split(/\s+/);
   const last = words.length > 1 ? words.pop() : "";
-  const topSlugs = new Set(top.map((t) => t.slug));
-
-  // More players: any level. The page ships a starting four (different on
-  // each profile), then MorePlayers swaps in a fresh random four per visit.
-  let seed = [...player.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const more = everyone
-    .filter((p) => p.slug !== player.slug)
-    .sort((a, b) => a.slug.localeCompare(b.slug))
-    .map((p) => ((seed = (Math.imul(seed, 1103515245) + 12345) >>> 0), [seed, p] as const))
-    .sort((a, b) => a[0] - b[0])
-    .slice(0, 4)
-    .map(([, p]) => ({ slug: p.slug, name: p.name, photo: p.photo?.src, district: p.district, level: p.card ?? "state", medals: medalTotals(p), topSeven: topSlugs.has(p.slug) }));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -194,20 +181,6 @@ export default async function PlayerPage({ params }: Params) {
         </section>
       )}
 
-      {/* --------------------------------------------------- more players */}
-      {more.length > 0 && (
-        <section className={`container ${styles.more}`} aria-labelledby="more-title">
-          <div className={styles.moreHead}>
-            <h2 id="more-title" className={styles.h2}>
-              More players
-            </h2>
-            <Link href="/players#directory-title" className={styles.moreLink}>
-              See all <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <MorePlayers initial={more} exclude={player.slug} className={styles.moreGrid} />
-        </section>
-      )}
     </div>
   );
 }
