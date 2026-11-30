@@ -2,6 +2,7 @@ import { getHomeContent, getPeopleByIds, getPeopleInstagram, getPeopleStyle, get
 import { Journey } from "@/sections/home/journey/Journey";
 import { PeopleSection } from "@/sections/home/PeopleSection";
 import { BallHero } from "@/sections/home/ball/BallHero";
+import { Atlas } from "@/sections/home/Atlas";
 
 /**
  * Which homepage experience runs:
@@ -29,6 +30,7 @@ export default async function HomePage() {
     return (
       <>
         <BallHero hero={home.hero} intro={home.intro} visionMission={home.visionMission} community={home.community} />
+        <Atlas />
         {peopleSection}
       </>
     );

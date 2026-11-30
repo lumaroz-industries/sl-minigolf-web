@@ -20,6 +20,8 @@ import s from "./BallHero.module.css";
  */
 interface Note {
   kicker: string;
+  /** Short name on the chapter rail. */
+  label: string;
   title?: string;
   /** "01 / 04" for the community points. */
   index?: string;
@@ -34,11 +36,11 @@ interface Note {
 function buildNotes(intro: HomeContent["intro"], vm: HomeContent["visionMission"], community: HomeContent["community"]): Note[] {
   const items = community.items.slice(0, 4);
   const list: Array<Omit<Note, "side" | "from" | "to">> = [
-    { kicker: "Beyond the game", body: intro.short },
-    { kicker: intro.kicker, title: intro.heading, body: intro.body },
-    { kicker: vm.kicker, title: "Vision", body: vm.vision },
-    { kicker: vm.kicker, title: "Mission", body: vm.mission },
-    ...items.map((it, i) => ({ kicker: community.kicker, index: `${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`, title: it.title, body: it.body })),
+    { kicker: "Beyond the game", label: "The game", body: intro.short },
+    { kicker: intro.kicker, label: "Who we are", title: intro.heading, body: intro.body },
+    { kicker: vm.kicker, label: "Vision", title: "Vision", body: vm.vision },
+    { kicker: vm.kicker, label: "Mission", title: "Mission", body: vm.mission },
+    ...items.map((it, i) => ({ kicker: community.kicker, label: it.title, index: `${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`, title: it.title, body: it.body })),
   ];
   const start = 0.07;
   const end = P.dissolveStart - 0.02;
@@ -117,13 +119,22 @@ export function BallHero({
         st.toggleAttribute("data-started", scene.progress > 0.015);
         // The story notes beside the ball fade in and out with the scroll.
         const p = scene.progress;
+        let active = -1;
         noteEls.forEach((n, i) => {
           const { from, to } = notes[i];
           const w = Math.min(0.02, (to - from) / 4);
           const o = fade(from, from + w, p) * (1 - fade(to - w, to, p));
           n.style.setProperty("--o", o.toFixed(3));
           n.style.visibility = o > 0.001 ? "visible" : "hidden";
+          if (p >= from && p < to) active = i;
+          // The chapter rail: each segment fills while its chapter is on screen.
+          const seg = segEls[i];
+          if (seg) seg.style.setProperty("--f", Math.min(1, Math.max(0, (p - from) / (to - from))).toFixed(3));
         });
+        if (String(active) !== st.dataset.chapter) {
+          st.dataset.chapter = String(active);
+          segEls.forEach((el, i) => el.toggleAttribute("data-on", i === active));
+        }
         audio?.update(scene.audio, onScreen);
       }
       raf = requestAnimationFrame(sync);
@@ -185,6 +196,7 @@ export function BallHero({
     };
     window.addEventListener("resize", onResize);
     const noteEls = Array.from(st.querySelectorAll<HTMLElement>("[data-note]"));
+    const segEls = Array.from(st.querySelectorAll<HTMLElement>("[data-seg]"));
     let removeUnlock = () => {};
     // The Sound on/off choice (from either button on the page), remembered for next time.
     const offSound = onSoundChange((on) => {
@@ -229,17 +241,31 @@ export function BallHero({
         {/* The story, beside the falling ball (plain stacked text without the animation). */}
         <div className={s.notes}>
           {notes.map((n, i) => (
-            <article key={i} data-note="" data-side={n.side} className={s.note}>
-              <span className={s.pointer} aria-hidden="true" />
-              <span className={s.kicker}>
-                {n.kicker}
-                {n.index && <b>{n.index}</b>}
+            <article key={i} data-note="" className={s.note}>
+              <span className={s.num} aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              {n.title && <h2 className={s.noteTitle}>{n.title}</h2>}
-              <p className={s.noteBody}>{n.body}</p>
+              <div className={s.noteText}>
+                <span className={s.kicker}>
+                  {n.kicker}
+                  {n.index && <b>{n.index}</b>}
+                </span>
+                {n.title && <h2 className={s.noteTitle}>{n.title}</h2>}
+                <p className={s.noteBody}>{n.body}</p>
+              </div>
             </article>
           ))}
         </div>
+        {/* Chapter rail: where you are in the story (a column on the right; bars along the top on phones). */}
+        <ol className={s.rail} aria-hidden="true">
+          {notes.map((n, i) => (
+            <li key={i} data-seg="" data-i={i} className={s.seg}>
+              <i className={s.segFill} />
+              <span className={s.segNum}>{String(i + 1).padStart(2, "0")}</span>
+              <span className={s.segLabel}>{n.label}</span>
+            </li>
+          ))}
+        </ol>
 
         <div className={s.controls}>
           <SoundToggle />
