@@ -10,6 +10,10 @@ on:
       reason:
         description: "Why (filled in by the admin)"
         required: false
+      reimport:
+        description: "Copy the content again from the old website (replaces all content and photos in the new one!)"
+        type: boolean
+        default: false
 
 # One deploy at a time; a newer request waits and builds the latest content.
 concurrency:
@@ -45,7 +49,14 @@ jobs:
       - run: npx wrangler d1 migrations apply DB --remote
         working-directory: worker
 
-      # First run only: copy the old website's content into the database.
+      # Only when started by hand with "reimport" ticked: clear the content store,
+      # so the next step copies the old website's content again.
+      - name: Clear content for a fresh copy
+        if: ${{ inputs.reimport == true }}
+        working-directory: worker
+        run: npx wrangler d1 execute DB --remote --yes --command "delete from file_chunks where path like 'src/%' or path like 'public/%'; delete from files where path like 'src/%' or path like 'public/%';"
+
+      # First run (or after the step above): copy the old website's content into the database.
       - name: Import content (when the store is empty)
         working-directory: worker
         run: |
