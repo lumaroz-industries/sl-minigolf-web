@@ -6,9 +6,8 @@
 .atlas {
   position: relative;
   background:
-    radial-gradient(60% 50% at 50% 0%, rgb(255 180 107 / 0.08), transparent 70%),
-    var(--stripes),
-    linear-gradient(180deg, #000 0%, var(--midnight) 42%, var(--midnight) 100%);
+    radial-gradient(60% 50% at 50% 0%, rgb(255 180 107 / 0.05), transparent 70%),
+    linear-gradient(180deg, #000 0%, var(--midnight) 40%, var(--midnight) 100%);
 }
 
 .head {
@@ -90,7 +89,7 @@
   border: 1px solid transparent;
   background:
     linear-gradient(180deg, var(--midnight-3), var(--midnight-2)) padding-box,
-    linear-gradient(135deg, var(--champagne), rgb(217 181 106 / 0.12) 30%, rgb(0 168 107 / 0.15) 70%, var(--champagne-soft)) border-box;
+    linear-gradient(135deg, var(--champagne), rgb(205 176 122 / 0.1) 30%, rgb(242 239 232 / 0.06) 70%, var(--champagne-soft)) border-box;
   box-shadow: var(--shadow-2), 0 40px 80px -50px rgb(0 0 0 / 0.9);
   overflow: hidden;
 }

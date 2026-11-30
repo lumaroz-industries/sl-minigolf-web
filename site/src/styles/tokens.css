@@ -23,36 +23,32 @@
   --gold-deep: #8c6a2e;
   --gold-ink: #1a1206;
 
-  /* Palette: midnight green, ivory and champagne.
-     A deep green-black (a putting green at night) instead of flat black,
-     warm ivory text instead of pure white, champagne gold for lines and
-     honours, emerald for actions. */
-  --midnight: #06110d;
-  --midnight-2: #0a1914;
-  --midnight-3: #0f221b;
-  --ivory: #f4f0e6;
-  --champagne: #d9b56a;
-  --champagne-soft: rgb(217 181 106 / 0.35);
-
+  /* Palette: obsidian, ivory and champagne — minimal and quiet.
+     A near-black with only a breath of green, graphite surfaces, warm
+     ivory text, champagne for honours and hairlines, emerald only for
+     actions. Colour is the exception, not the background. */
+  --midnight: #070908;
+  --midnight-2: #0d100f;
+  --midnight-3: #131715;
+  --ivory: #f2efe8;
+  --champagne: #cdb07a;
+  --champagne-soft: rgb(205 176 122 / 0.3);
   /* Semantic */
   --bg: var(--midnight);
   --bg-raised: var(--midnight-2);
   --surface-1: var(--midnight-2);
   --surface-2: var(--midnight-3);
-  --surface-3: #142a22;
+  --surface-3: #191e1b;
   --fg: var(--ivory);
-  --fg-muted: #acb7b0;
+  --fg-muted: #a6aca8;
   /* Small print and metadata (≥ 5:1 on the background). */
-  --fg-subtle: #83918a;
+  --fg-subtle: #858c88;
   --accent: var(--c-emerald);
-  --line: rgb(244 240 230 / 0.08);
-  --line-strong: rgb(244 240 230 / 0.14);
+  --line: rgb(242 239 232 / 0.07);
+  --line-strong: rgb(242 239 232 / 0.13);
   --line-gold: rgb(227 194 122 / 0.35);
   --line-accent: rgb(0 168 107 / 0.35);
   --focus: var(--c-emerald-bright);
-
-  /* Putting-green mowing stripes: the site's background pattern (static). */
-  --stripes: repeating-linear-gradient(90deg, rgb(244 240 230 / 0.018) 0 72px, transparent 72px 144px);
 
   /* Glass */
   --glass-bg: rgb(8 14 12 / 0.42);

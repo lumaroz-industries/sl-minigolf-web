@@ -3,9 +3,8 @@
   z-index: 2;
   padding-top: clamp(64px, 8vw, 112px);
   background:
-    radial-gradient(120% 80% at 50% 0%, rgb(0 168 107 / 0.1), transparent 60%),
-    var(--stripes),
-    linear-gradient(180deg, var(--midnight), #040b08);
+    radial-gradient(120% 70% at 50% 0%, rgb(205 176 122 / 0.05), transparent 60%),
+    linear-gradient(180deg, var(--midnight), #040505);
   overflow: hidden;
   isolation: isolate;
 }
