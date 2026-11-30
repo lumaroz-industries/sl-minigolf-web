@@ -22,7 +22,7 @@
   border: 1px solid transparent;
   background:
     linear-gradient(var(--glass-bg), var(--glass-bg)) padding-box,
-    linear-gradient(100deg, rgb(0 168 107 / 0.6), rgb(255 255 255 / 0.06) 35%, rgb(255 255 255 / 0.04) 65%, rgb(227 194 122 / 0.5)) border-box;
+    linear-gradient(100deg, rgb(205 176 122 / 0.55), rgb(242 239 232 / 0.06) 35%, rgb(242 239 232 / 0.04) 65%, rgb(205 176 122 / 0.45)) border-box;
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   box-shadow:
@@ -38,7 +38,7 @@
 .header[data-scrolled] .bar {
   background:
     linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)) padding-box,
-    linear-gradient(100deg, rgb(0 168 107 / 0.7), rgb(255 255 255 / 0.06) 35%, rgb(255 255 255 / 0.04) 65%, rgb(227 194 122 / 0.6)) border-box;
+    linear-gradient(100deg, rgb(205 176 122 / 0.65), rgb(242 239 232 / 0.06) 35%, rgb(242 239 232 / 0.04) 65%, rgb(205 176 122 / 0.55)) border-box;
   backdrop-filter: blur(var(--glass-blur-strong)) saturate(150%);
   -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(150%);
   box-shadow:
@@ -112,7 +112,7 @@
 
 @media (hover: hover) {
   .toggle:hover {
-    background: rgb(0 168 107 / 0.12);
+    background: rgb(205 176 122 / 0.1);
   }
 
   .toggle:hover .toggleIcon span:last-child {
@@ -226,11 +226,11 @@
   background: rgb(255 255 255 / 0.05);
 }
 
-/* Current page: emerald text with a small glowing golf ball under it. */
+/* Current page: a champagne outline with a small glowing golf ball under it. */
 .quick[aria-current="page"] {
   color: var(--fg);
-  background: rgb(0 168 107 / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(0 168 107 / 0.35);
+  background: rgb(205 176 122 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(205 176 122 / 0.4);
 }
 
 .quick[aria-current="page"]::after {
@@ -243,7 +243,7 @@
   translate: -50% 0;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, #cfd6d3);
-  box-shadow: 0 0 8px rgb(0 168 107 / 0.9);
+  box-shadow: 0 0 8px rgb(205 176 122 / 0.9);
 }
 
 .quick:focus-visible {

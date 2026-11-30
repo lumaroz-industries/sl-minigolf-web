@@ -1,22 +1,31 @@
+/* Opens with a fade and a slight drop (opacity/transform only: no repainting while it moves).
+   Champagne is the menu's accent, emerald stays for actions. */
 .overlay {
+  --accent: var(--champagne);
   position: fixed;
   inset: 0;
   z-index: 90;
   overflow-y: auto;
   overflow-x: hidden;
-  background: var(--c-black);
+  background:
+    radial-gradient(60% 50% at 80% 10%, rgb(205 176 122 / 0.08), transparent 70%),
+    var(--midnight);
   visibility: hidden;
-  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translateY(-12px);
   transition:
-    clip-path var(--dur-slow) var(--ease-in-out),
-    visibility 0s linear var(--dur-slow);
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out),
+    visibility 0s linear 0.45s;
 }
 
 .overlay[data-open] {
   visibility: visible;
-  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: none;
   transition:
-    clip-path var(--dur-slow) var(--ease-in-out),
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out),
     visibility 0s;
 }
 
@@ -27,7 +36,7 @@
   width: min(900px, 120vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 168 107 / 0.22), transparent 70%);
+  background: radial-gradient(closest-side, rgb(205 176 122 / 0.12), transparent 70%);
   pointer-events: none;
   opacity: 0;
   transform: translateY(-8%);
@@ -315,9 +324,9 @@
   border-radius: var(--radius-lg);
   border: 1px solid transparent;
   background:
-    radial-gradient(70% 90% at 0% 0%, rgb(0 168 107 / 0.12), transparent 60%) padding-box,
+    radial-gradient(70% 90% at 0% 0%, rgb(205 176 122 / 0.08), transparent 60%) padding-box,
     linear-gradient(170deg, rgb(13 20 17 / 0.9), rgb(6 9 8 / 0.9)) padding-box,
-    linear-gradient(140deg, rgb(0 168 107 / 0.7), rgb(255 255 255 / 0.06) 40%, rgb(227 194 122 / 0.55)) border-box;
+    linear-gradient(140deg, var(--champagne), rgb(205 176 122 / 0.08) 40%, rgb(242 239 232 / 0.05) 70%, var(--champagne-soft)) border-box;
   box-shadow: 0 30px 70px -40px #000;
 }
 
@@ -332,7 +341,7 @@
 }
 
 .tagline span {
-  background: linear-gradient(90deg, #00a86b, #e3c27a);
+  background: linear-gradient(90deg, var(--champagne), #e3c27a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

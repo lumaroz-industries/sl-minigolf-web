@@ -51,8 +51,8 @@
   --focus: var(--c-emerald-bright);
 
   /* Glass */
-  --glass-bg: rgb(8 14 12 / 0.42);
-  --glass-bg-strong: rgb(5 9 8 / 0.72);
+  --glass-bg: rgb(9 11 10 / 0.5);
+  --glass-bg-strong: rgb(7 9 8 / 0.8);
   --glass-blur: 14px;
   --glass-blur-strong: 22px;
 

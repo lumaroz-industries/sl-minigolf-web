@@ -71,7 +71,7 @@ export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, so
             <br />
             <span>{tagline[1]}</span>
           </p>
-          <p className={styles.note}>An independent mini-golf community platform.</p>
+          <p className={styles.note}>Super Legends Mini Golf Association: an independent mini-golf community platform.</p>
           {email && (
             <a className={styles.email} href={`mailto:${email}`}>
               {email}
