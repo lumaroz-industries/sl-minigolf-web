@@ -25,6 +25,7 @@ export default async function GalleryPage() {
     <div className={styles.page}>
       <div className={styles.glow} aria-hidden="true" />
       <div className="container">
+        <div className={styles.top}>
         <header className={styles.header}>
           <span className="kicker">{content.kicker}</span>
           <h1 className={styles.title}>{content.heading}</h1>
@@ -40,6 +41,22 @@ export default async function GalleryPage() {
             </p>
           )}
         </header>
+        {/* The newest album at a glance: its first photos as a mosaic. */}
+        {albums[0] && albums[0].photos.length >= 3 && (
+          <Link href={`/gallery/${albums[0].slug}`} className={styles.mosaic} aria-label={`Open the album ${albums[0].title}`}>
+            {albums[0].photos.slice(0, 5).map((p, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p.id} src={p.src} srcSet={p.srcSet} sizes={i === 0 ? "(max-width: 900px) 92vw, 420px" : "(max-width: 900px) 46vw, 210px"} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" style={{ backgroundImage: `url(${p.blur})` }} />
+            ))}
+            <span className={styles.mosaicLabel}>
+              <b>{albums[0].title}</b>
+              <span>
+                {albums[0].photos.length} photos <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </Link>
+        )}
+        </div>
 
         {photos.length > 0 ? (
           <GalleryBrowser photos={photos} albums={metas} categories={GALLERY_CATEGORIES} allLabel={content.allLabel} />

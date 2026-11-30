@@ -474,25 +474,14 @@ a.lbAlbum:hover {
   gap: 28px;
 }
 
+/* Bigger album cards: up to ~520px each, filling the row. */
 .albumGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 520px));
   gap: 18px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-@media (max-width: 1080px) {
-  .albumGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .albumGrid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .albumCell {
