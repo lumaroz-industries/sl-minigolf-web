@@ -85,6 +85,20 @@ the switch. Copy what is worth keeping from it into this repo.
 7. **Event video (4 minutes, landscape, for an LED screen)**: rebuilt later. See
    "Video notes" below.
 
+## Speed findings (old site, measured 2026-11-30)
+
+- Lighthouse home: desktop 100; **mobile 68** (FCP 1.1 s, LCP 3.6 s, total blocking
+  time 960 ms, interactive 4.4 s). Page weight is small (~0.8 MB incl. scroll), so
+  downloads are not the problem.
+- three.js (148 KB gzip chunk) is downloaded and parsed on first load, before Enter.
+- After Enter on a 4x-slowed phone: 60 long tasks (3.8 s) in 12 s; the intro
+  sequence itself holds content back for 5.4 s.
+- Rules for the new build: content (text + first image) visible in the first
+  paint with no gate; the intro must never block reading; load the 3D only
+  after first paint and idle, only on capable devices (and never with
+  save-data / reduced motion), with a lighter 2D/CSS version otherwise;
+  responsive images with width/height; at most 2 font files preloaded.
+
 ## What the old site has (to carry over)
 
 - Pages: Home (intro with Enter screen, 3D ball dive, story notes, people),
