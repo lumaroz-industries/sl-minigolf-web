@@ -41,10 +41,10 @@ the switch. Copy what is worth keeping from it into this repo.
 | Public website | Cloudflare (static assets) | Pre-built pages: static asset requests are free and unlimited |
 | Backend API | Cloudflare Workers | Free: 100,000 requests/day (visitors' analytics pings + admin + downloads) |
 | Database | Cloudflare D1 | Players, officials, districts, articles, updates, gallery, locks, analytics counts |
-| Files | Cloudflare R2 | Photos, cut-outs, APKs |
+| Files | D1 + static assets | No R2: enabling it needs a card. Photos are stored in D1 and copied into the static assets on every rebuild |
 | Admin | Same site, behind login | Real accounts with roles (owner/admin/editor) and an audit log; keep the position locks |
 
-- Public pages are pre-built; publishing in the admin saves to D1/R2 instantly
+- Public pages are pre-built; publishing in the admin saves to D1 instantly
   and triggers a rebuild (live in ~1–2 minutes). Keep requests per visitor low
   (batched/light analytics) so the free 100k/day covers far more visitors.
 - Free tier worker size limit: 3 MiB (gzip). Admin image work (resize, WebP,
@@ -52,7 +52,7 @@ the switch. Copy what is worth keeping from it into this repo.
   Workers.
 - Analytics moves from Upstash into D1 (the old site uses Upstash via
   `KV_REST_API_URL`/`KV_REST_API_TOKEN`).
-- APK downloads: serve from R2 behind `/download`, counting each download; old
+- APK downloads: keep the APK on GitHub Releases (free); `/download` counts each download and redirects there; old
   counts come from GitHub release download counts.
 - Domain: free Cloudflare subdomain (`*.pages.dev` / `*.workers.dev`), plus a
   free eu.org domain if obtained. At the end, the Vercel site becomes a fast
@@ -73,10 +73,10 @@ the switch. Copy what is worth keeping from it into this repo.
    the 3D ball scene (three.js), the intro, large images, fonts loading at once.
    Load the 3D scene after the page is visible, offer a light version on slow
    phones, lazy-load and size images, preload only what the first screen needs.
-2. **Backend**: Workers API, D1 schema, R2 buckets, admin auth (hashed passwords,
+2. **Backend**: Workers API, D1 schema, file storage in D1, admin auth (hashed passwords,
    sessions, roles, audit log, locks).
 3. **Migrate content** from the old repo (JSON/Markdown + `public/` images) into
-   D1 and R2 with a script, then verify every page.
+   D1 with a script, then verify every page.
 4. **Frontend + admin** on the new backend; test publishing, background removal,
    arranging, districts, analytics, downloads.
 5. **Restyle**: more professional look for an official association site;
