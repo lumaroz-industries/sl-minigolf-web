@@ -12,8 +12,8 @@ export function json(data: unknown, status = 200, headers: HeadersInit = {}): Re
   return Response.json(data, { status, headers: { ...NO_STORE, ...headers } });
 }
 
-export function fail(status: number, message: string): Response {
-  return json({ error: message }, status);
+export function fail(status: number, message: string, extra: Record<string, unknown> = {}): Response {
+  return json({ ok: false, error: message, message, ...extra }, status);
 }
 
 /** Reads a JSON body, refusing bodies over `max` bytes. */

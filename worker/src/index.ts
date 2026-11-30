@@ -3,24 +3,34 @@
 
 import { HttpError, fail, json } from "./http";
 import { account } from "./routes/account";
-import { content } from "./routes/content";
+import { contentFile } from "./routes/files";
 import { analytics } from "./routes/analytics";
+import { adminContent } from "./admin/routes";
+import { contact } from "./routes/contact";
 
 export interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
+  /** Optional: a GitHub token that may start the deploy workflow (rebuild on publish). */
+  GITHUB_TOKEN?: string;
+  GITHUB_REPO?: string;
+  /** Optional: contact form email (Resend). */
+  RESEND_API_KEY?: string;
+  CONTACT_TO_EMAIL?: string;
+  CONTACT_FROM_EMAIL?: string;
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const path = new URL(req.url).pathname;
-    if (!path.startsWith("/api/") && !path.startsWith("/download")) return env.ASSETS.fetch(req);
+    // The Worker only sees other paths when no static file matched them.
+    if (!path.startsWith("/api/") && !path.startsWith("/download")) return (await contentFile(req, env, path)) ?? env.ASSETS.fetch(req);
     try {
       if (path === "/api/health") {
         const db = await env.DB.prepare("select 1 as ok").first<{ ok: number }>();
         return json({ ok: true, db: db?.ok === 1 });
       }
-      const res = (await account(req, env, path)) ?? (await content(req, env, path)) ?? (await analytics(req, env, path));
+      const res = (await account(req, env, path)) ?? (await adminContent(req, env, path, ctx)) ?? (await analytics(req, env, path)) ?? (await contact(req, env, path));
       return res ?? fail(404, "Not found.");
     } catch (err) {
       if (err instanceof HttpError) return fail(err.status, err.message);

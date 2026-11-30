@@ -1,3 +1,16 @@
-node_modules
+node_modules/
 worker/wrangler.json
-.wrangler
+.wrangler/
+site/.next/
+site/out/
+site/.image-cache/
+site/next-env.d.ts
+site/*.tsbuildinfo
+# Content is pulled from the database at build time (scripts/pull-content.mjs).
+site/src/content/sources/local/
+site/public/players/
+site/public/officials/
+site/public/gallery/
+site/public/articles/
+site/public/updates/
+site/public/build.json

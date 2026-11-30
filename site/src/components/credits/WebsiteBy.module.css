@@ -1,0 +1,71 @@
+.card {
+  /* Always its own row, under the share buttons. */
+  flex: 1 0 100%;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  margin-top: 22px;
+  padding: 14px 18px 14px 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  background: var(--dmd-facets), var(--dmd-base) padding-box, var(--dmd-edge) border-box;
+  box-shadow: var(--dmd-shadow);
+}
+
+.photo {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--dmd-ring);
+  box-shadow: 0 0 14px rgb(185 225 255 / 0.35);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 2px solid #040506;
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.kicker {
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dmd-ice);
+}
+
+.kicker::before {
+  content: "◆ ";
+}
+
+.name {
+  background: var(--dmd-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  word-spacing: 0.2em;
+  line-height: 1.1;
+}
+
+.role {
+  font-size: var(--fs-xs);
+  color: var(--fg-muted);
+}

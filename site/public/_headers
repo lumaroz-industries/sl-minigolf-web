@@ -1,0 +1,5 @@
+# Link-preview images are written without a file extension.
+/articles/*/opengraph-image*
+  Content-Type: image/png
+/updates/*/opengraph-image*
+  Content-Type: image/png

@@ -3,11 +3,30 @@
     "target": "es2022",
     "module": "es2022",
     "moduleResolution": "bundler",
-    "lib": ["es2023"],
-    "types": ["@cloudflare/workers-types"],
+    "lib": [
+      "es2023"
+    ],
+    "types": [
+      "@cloudflare/workers-types",
+      "node"
+    ],
     "strict": true,
     "noEmit": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "../site/src/*"
+      ],
+      "zod": [
+        "../site/node_modules/zod"
+      ],
+      "yaml": [
+        "../site/node_modules/yaml"
+      ]
+    }
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }

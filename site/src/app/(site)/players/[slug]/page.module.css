@@ -1,0 +1,275 @@
+.page {
+  position: relative;
+  padding-block: calc(var(--nav-h) + clamp(48px, 7vw, 96px)) var(--section-y);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.glow {
+  position: absolute;
+  z-index: -1;
+  left: 25%;
+  top: 0;
+  width: min(1000px, 150vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(227 194 122 / 0.08), rgb(227 194 122 / 0.02) 55%, transparent 72%);
+  pointer-events: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+
+.cardCol {
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+}
+
+.tilt {
+  -webkit-box-reflect: below 16px linear-gradient(transparent 78%, rgb(255 255 255 / 0.1));
+}
+
+.info {
+  display: grid;
+  gap: 24px;
+  align-content: center;
+}
+
+.back {
+  justify-self: start;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e9cf8a;
+}
+
+.back:hover {
+  color: #fff3c4;
+}
+
+.name {
+  font-size: clamp(2.5rem, 1.4rem + 4.6vw, 6rem);
+  text-transform: uppercase;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 520px) {
+  .tally {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Black-and-gold medal boxes, matching the card: a near-black body inside a
+   brushed-gold rim, with a thin gold rule above the label. */
+.tally li {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 18px 16px 16px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 80% at 0% 0%, #17181a 0%, transparent 60%) padding-box,
+    linear-gradient(175deg, #0c0d0e, #050505) padding-box,
+    linear-gradient(145deg, rgb(251 236 196 / 0.7), rgb(227 194 122 / 0.35) 30%, rgb(140 106 46 / 0.25) 60%, rgb(227 194 122 / 0.55)) border-box;
+  box-shadow: 0 18px 34px -18px rgb(0 0 0 / 0.9);
+}
+
+.tally b {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  color: #f4efe4;
+}
+
+.tally span {
+  justify-self: stretch;
+  padding-top: 8px;
+  border-top: 1px solid rgb(227 194 122 / 0.2);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e3c27a;
+}
+
+/* Total: a solid gold rim and the number in gold. */
+.tally li[data-kind="total"] {
+  align-content: end;
+  background:
+    radial-gradient(120% 80% at 0% 0%, #1b1810 0%, transparent 60%) padding-box,
+    linear-gradient(175deg, #0d0c09, #050505) padding-box,
+    linear-gradient(145deg, #fbecc4, #e3c27a 35%, #8c6a2e 65%, #e3c27a) border-box;
+}
+
+.tally li[data-kind="total"] b {
+  background: linear-gradient(180deg, #fbecc4, #e3c27a 60%, #b38d45);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bio {
+  display: grid;
+  gap: 1em;
+  max-width: 60ch;
+  font-size: var(--fs-md);
+  line-height: 1.7;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: -12px;
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+}
+
+.topBadge {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fbecc4, #e3c27a 45%, #b38d45);
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1a1206;
+}
+
+/* ---------------------------------------------------------------- results */
+.results {
+  display: grid;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.resultsTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.year {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.yearLabel {
+  padding-top: 14px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #e9cf8a;
+}
+
+.resultList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgb(233 207 138 / 0.16);
+  background: linear-gradient(175deg, #0c0d0e, #060707);
+}
+
+.resultMain {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.resultEvent {
+  font-weight: 700;
+}
+
+.resultMeta {
+  font-size: var(--fs-xs);
+  color: var(--fg-muted);
+}
+
+.resultLevel {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.resultLevel[data-level="international"] {
+  border-color: rgb(233 207 138 / 0.5);
+  color: #e9cf8a;
+}
+
+.resultLevel[data-level="national"] {
+  border-color: rgb(255 153 51 / 0.5);
+  color: #ffc58a;
+}
+
+.resultOutcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 96px;
+  justify-content: flex-end;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 560px) {
+  .year {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .yearLabel {
+    padding-top: 0;
+  }
+  .result {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .resultLevel {
+    grid-row: 2;
+    justify-self: start;
+  }
+}

@@ -9,7 +9,7 @@ import { body, istDay, json } from "../http";
 
 export const APK_URL = "https://github.com/lumaroz-industries/sl-mini-golf-association/releases/download/sl-app-v2/SL-Mini-Golf.apk";
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp|python|curl|wget|httpclient/i;
-const LIVE_MS = 2 * 60_000;
+const LIVE_MS = 3 * 60_000; // pages ping every 90 s while visible
 
 export async function analytics(req: Request, env: Env, path: string): Promise<Response | null> {
   const m = req.method;
@@ -17,12 +17,17 @@ export async function analytics(req: Request, env: Env, path: string): Promise<R
   if (path === "/api/track" && m === "POST") {
     if (BOT.test(req.headers.get("user-agent") ?? "")) return new Response(null, { status: 204 });
     const b = await body(req, 2048).catch(() => null);
-    const vid = typeof b?.vid === "string" && /^[a-z0-9-]{8,40}$/i.test(b.vid) ? b.vid : null;
-    const page = typeof b?.path === "string" && /^\/[\w\-/.]{0,120}$/.test(b.path) ? b.path.replace(/\/+$/, "") || "/" : null;
+    // Body from the site's Tracker: { v: visitor id, p: path, a: in the app, k: "view" | "ping" }
+    const vid = typeof b?.v === "string" && /^[a-z0-9-]{8,40}$/i.test(b.v) ? b.v : null;
+    const page = typeof b?.p === "string" && /^\/[\w\-/.]{0,120}$/.test(b.p) ? b.p.replace(/\/+$/, "") || "/" : null;
     if (!vid || !page || page.startsWith("/admin")) return new Response(null, { status: 204 });
-    const app = b?.app ? 1 : 0;
-    const day = istDay();
+    const app = b?.a === true ? 1 : 0;
     const now = Date.now();
+    if (b?.k === "ping") {
+      await env.DB.prepare("insert into live (vid, seen_at, app) values (?, ?, ?) on conflict(vid) do update set seen_at = excluded.seen_at, app = excluded.app").bind(vid, now, app).run();
+      return new Response(null, { status: 204 });
+    }
+    const day = istDay();
     await env.DB.batch([
       env.DB.prepare("insert into visits (day, vid, app) values (?, ?, ?) on conflict(day, vid) do update set app = max(app, excluded.app)").bind(day, vid, app),
       env.DB.prepare("insert into page_views (day, path, views) values (?, ?, 1) on conflict(day, path) do update set views = views + 1").bind(day, page),

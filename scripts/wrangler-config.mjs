@@ -1,7 +1,7 @@
 // Writes worker/wrangler.json, creating the D1 database on the
 // first deploy (and reusing them afterwards). Runs in GitHub Actions.
 import { execSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { appendFileSync, writeFileSync } from "node:fs";
 const sh = (c) => execSync(c, { cwd: "worker", encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
 const DB = "sl-minigolf-db", NAME = "sl-minigolf";
 let dbs = JSON.parse(sh("npx wrangler d1 list --json"));
@@ -20,10 +20,15 @@ const config = {
   name: NAME,
   main: "src/index.ts",
   compatibility_date: "2026-11-01",
-  assets: { directory: process.env.ASSETS_DIR || "./public", binding: "ASSETS", run_worker_first: ["/api/*", "/download", "/download/*"] },
+  compatibility_flags: ["nodejs_compat"],
+  // The built site (site/out). The Worker runs first only for the API and downloads;
+  // other paths reach it only when no static file matched.
+  assets: { directory: process.env.ASSETS_DIR || "../site/out", binding: "ASSETS", run_worker_first: ["/api/*", "/download", "/download/*"] },
+  vars: { GITHUB_REPO: process.env.GITHUB_REPOSITORY || "lumaroz-industries/sl-minigolf-web" },
   d1_databases: [{ binding: "DB", database_name: DB, database_id: db.uuid, migrations_dir: "migrations" }],
   workers_dev: true,
   observability: { enabled: true },
 };
 writeFileSync("worker/wrangler.json", JSON.stringify(config, null, 2));
+if (process.env.GITHUB_ENV) appendFileSync(process.env.GITHUB_ENV, `D1_ID=${db.uuid}\n`);
 console.log("wrangler.json ready; D1", db.uuid);
