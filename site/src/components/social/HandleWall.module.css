@@ -1,0 +1,118 @@
+.wall {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 28px 0 54px;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgb(205 176 122 / 0.07), transparent 70%) padding-box,
+    linear-gradient(180deg, var(--midnight-3), var(--midnight-2)) padding-box,
+    linear-gradient(140deg, var(--champagne), rgb(205 176 122 / 0.08) 35%, rgb(242 239 232 / 0.05) 70%, var(--champagne-soft)) border-box;
+  box-shadow: var(--shadow-2);
+  /* Fade the rows out at both edges. */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.row {
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: glide var(--dur, 30s) linear infinite;
+}
+
+.row[data-dir="right"] .strip {
+  animation-direction: reverse;
+}
+
+@media (hover: hover) {
+  .wall:hover .strip {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes glide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.set {
+  display: flex;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px 10px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgb(242 239 232 / 0.03);
+  white-space: nowrap;
+}
+
+.chip[data-finish="gold"] {
+  border-color: rgb(227 194 122 / 0.45);
+}
+
+.chip[data-finish="diamond"] {
+  border-color: rgb(185 225 255 / 0.45);
+}
+
+.chip[data-finish="emerald"] {
+  border-color: rgb(0 168 107 / 0.5);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgb(242 239 232 / 0.06);
+  color: var(--fg);
+}
+
+.text {
+  display: grid;
+  line-height: 1.2;
+}
+
+.text b {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.text span {
+  font-size: var(--fs-xs);
+  color: var(--fg-subtle);
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--champagne);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    animation: none;
+  }
+}

@@ -1,0 +1,223 @@
+/*
+ * Articles, editorial layout: a feature story and a numbered index.
+ * Covers are always shown whole (16:10, the shape they are made in).
+ * Hover: transform/opacity only.
+ */
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-xs);
+  color: var(--fg-subtle);
+}
+
+.meta b {
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* ================================================================ feature */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  padding: clamp(14px, 1.4vw, 18px);
+  border-radius: 28px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--midnight-3), var(--midnight-2)) padding-box,
+    linear-gradient(140deg, var(--champagne), rgb(205 176 122 / 0.08) 32%, rgb(242 239 232 / 0.05) 70%, var(--champagne-soft)) border-box;
+  box-shadow: var(--shadow-2);
+}
+
+@media (max-width: 900px) {
+  .feature {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featureCover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #000;
+}
+
+.featureCover > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* same 16:10 shape as the cover: nothing is cut */
+  transition: transform 0.9s var(--ease-out);
+}
+
+.featureText {
+  display: grid;
+  gap: 18px;
+  padding: clamp(4px, 1vw, 12px) clamp(8px, 2vw, 28px) clamp(14px, 1.6vw, 20px) 0;
+}
+
+@media (max-width: 900px) {
+  .featureText {
+    padding: 6px 10px 14px;
+  }
+}
+
+.featureTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.featureExcerpt {
+  max-width: 52ch;
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: var(--fs-xs);
+  color: var(--fg-subtle);
+}
+
+.byline span:first-child {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  margin-top: 4px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: #04120c;
+  background: var(--c-emerald);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.read svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .feature:hover .featureCover > * {
+    transform: scale(1.025);
+  }
+  .feature:hover .read svg {
+    transform: translateX(3px);
+  }
+}
+
+/* ================================================================== index */
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 240px;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 36px);
+  padding-block: clamp(22px, 2.4vw, 30px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.rowNo::before {
+  content: counter(story, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--champagne);
+}
+
+.rowText {
+  display: grid;
+  gap: 10px;
+}
+
+.rowTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.rowExcerpt {
+  display: -webkit-box;
+  max-width: 70ch;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+.rowCover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.rowCover > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .row:hover .rowTitle {
+    color: var(--champagne);
+  }
+  .row:hover .rowCover > * {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .rowNo::before {
+    font-size: 1.5rem;
+  }
+  .rowCover {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}

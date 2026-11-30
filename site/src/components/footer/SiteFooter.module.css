@@ -281,10 +281,9 @@
   border-radius: var(--radius-lg);
   border: 1px solid transparent;
   background:
-    radial-gradient(60% 140% at 0% 0%, rgb(0 168 107 / 0.16), transparent 60%) padding-box,
-    radial-gradient(40% 100% at 100% 100%, rgb(227 194 122 / 0.08), transparent 70%) padding-box,
-    linear-gradient(170deg, #0d1411, #060908) padding-box,
-    linear-gradient(140deg, rgb(0 168 107 / 0.75), rgb(255 255 255 / 0.06) 40%, rgb(227 194 122 / 0.6)) border-box;
+    radial-gradient(60% 140% at 0% 0%, rgb(205 176 122 / 0.07), transparent 60%) padding-box,
+    linear-gradient(170deg, var(--midnight-3), var(--midnight-2)) padding-box,
+    linear-gradient(140deg, var(--champagne), rgb(205 176 122 / 0.08) 35%, rgb(242 239 232 / 0.05) 70%, var(--champagne-soft)) border-box;
   box-shadow: 0 40px 90px -50px #000;
   overflow: hidden;
 }
@@ -323,7 +322,7 @@
   font-weight: 800;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--champagne);
 }
 
 .ctaTitle {

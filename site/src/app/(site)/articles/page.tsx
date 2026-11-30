@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OutlinedTitle } from "@/components/hero/OutlinedTitle";
-import { MagazineStack } from "@/components/hero/MagazineStack";
 import hero from "@/components/hero/Hero.module.css";
 import { findNavItem } from "@/config/navigation";
 import { getArticleCategories, getArticles, getArticlesPageContent } from "@/content/repository";
 import { ArticleBrowser } from "@/components/articles/ArticleBrowser";
-import { ArticleCard } from "@/components/articles/ArticleCard";
+import { ArticleFeature, ArticleRow } from "@/components/articles/Editorial";
 import a from "@/components/articles/Articles.module.css";
 import styles from "./page.module.css";
 
@@ -26,10 +25,13 @@ export default async function ArticlesPage() {
     <div className={styles.page}>
       <div className={styles.glow} aria-hidden="true" />
       <div className="container">
-        <div className={`${hero.split} ${styles.hero}`}>
+        {/* Masthead: the title on the left, what the section is about on the right. */}
+        <div className={styles.masthead}>
           <header className={styles.header}>
             <span className="kicker">{content.kicker}</span>
             <OutlinedTitle text={content.heading} className={styles.title} />
+          </header>
+          <div className={styles.mastSide}>
             <p className={styles.intro}>{content.intro}</p>
             <p className={hero.stats}>
               <span className={hero.stat}>
@@ -39,16 +41,20 @@ export default async function ArticlesPage() {
                 <b>{categories.length}</b> topics
               </span>
             </p>
-          </header>
-          <MagazineStack lead={lead} />
+          </div>
         </div>
+        {lead && (
+          <div className={styles.featureWrap}>
+            <ArticleFeature article={lead} />
+          </div>
+        )}
 
         {lead ? (
           <div className={styles.body}>
             <ArticleBrowser
               allLabel={content.allLabel}
               categories={categories.map((c) => ({ id: c.id, label: c.label, description: c.description }))}
-              lead={{ slug: lead.slug, card: <ArticleCard article={lead} lead /> }}
+              lead={{ slug: lead.slug, card: null }}
               items={articles.map((x) => ({
                 slug: x.slug,
                 category: x.category.id,
@@ -56,7 +62,7 @@ export default async function ArticlesPage() {
                 publishedAt: x.publishedAt,
                 minutes: x.readingMinutes,
                 text: [x.title, x.excerpt, x.category.label, x.author.name, ...x.tags].join(" ").toLowerCase(),
-                card: <ArticleCard article={x} />,
+                card: <ArticleRow article={x} />,
               }))}
             />
           </div>

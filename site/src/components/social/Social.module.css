@@ -596,6 +596,12 @@
   font-weight: 600;
   line-height: 0.95;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Half-width (beside our official page): a smaller title so it fits. */
+.cell[data-span="half"] .channelName {
+  font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem);
 }
 
 .channelOwner {
@@ -1694,4 +1700,9 @@
     bottom: auto;
     height: 300px;
   }
+}
+
+/* The YouTube card at half width: the player screen above its details. */
+.cell[data-span="half"] .channel {
+  grid-template-columns: 1fr;
 }

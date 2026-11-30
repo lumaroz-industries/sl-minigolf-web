@@ -68,3 +68,30 @@
 .emptyLinks a:hover {
   color: var(--accent);
 }
+
+/* ============================================================ editorial
+   Masthead (title | intro), the feature story, then the numbered index. */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 80px);
+  padding-bottom: clamp(28px, 3vw, 40px);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.mastSide {
+  display: grid;
+  gap: 18px;
+  padding-bottom: 8px;
+}
+
+@media (max-width: 900px) {
+  .masthead {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featureWrap {
+  margin-block: clamp(32px, 4vw, 56px) clamp(40px, 5vw, 72px);
+}

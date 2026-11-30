@@ -8,7 +8,7 @@ import { AssociationCard } from "@/components/social/AssociationCard";
 import assoc from "@/components/social/AssociationCard.module.css";
 import type { SocialPlatform } from "@/content/schema";
 import { ChannelFeature } from "@/components/social/ChannelFeature";
-import { Orbit } from "@/components/social/Orbit";
+import { HandleWall } from "@/components/social/HandleWall";
 import { ProfileCard } from "@/components/social/ProfileCard";
 import { Spotlight } from "@/components/social/Spotlight";
 import styles from "./page.module.css";
@@ -43,7 +43,7 @@ type Card = { group: "official" | "organisation" | "person" | "channel" } & (
   | {
       kind: "channel";
       id: string;
-      span: "full";
+      span: "half" | "full";
       url: string;
       name: string;
       handle?: string;
@@ -61,8 +61,7 @@ const TYPE_TAG = { organisation: "Organisation", person: "Person", channel: "Cha
 const GROUPS = [
   { id: "organisation", title: "Federation & associations", note: "The bodies running mini golf in India and Maharashtra." },
   { id: "person", title: "The people", note: "The founder, and the designer behind this website." },
-  { id: "official", title: "Our official page", note: "Follow SL Mini Golf Association on Instagram." },
-  { id: "channel", title: "Watch", note: "Mini golf on video." },
+  { id: "official", title: "Our channels", note: "Follow Super Legends Mini Golf Association, and watch mini golf on video." },
 ] as const;
 
 export default async function SocialMediaPage() {
@@ -87,7 +86,7 @@ export default async function SocialMediaPage() {
       kind: "profile",
       group: "official",
       id: `official-${link.platform}`,
-      span: "full",
+      span: "half",
       platform: link.platform,
       url: link.url,
       name: site.name,
@@ -103,7 +102,8 @@ export default async function SocialMediaPage() {
       const name = a.name ?? p!.name;
       const handle = a.handle ?? deriveHandle(a.platform, a.url);
       if (a.type === "channel" && a.platform === "youtube") {
-        return { kind: "channel", group: "channel", id: a.id, span: "full", url: a.url, name, handle, owner: p && { name: p.name }, description: a.description };
+        // Videos sit with our official page ("Our channels"), side by side.
+        return { kind: "channel", group: "official", id: a.id, span: "half", url: a.url, name, handle, owner: p && { name: p.name }, description: a.description };
       }
       return {
         kind: "profile",
@@ -125,11 +125,7 @@ export default async function SocialMediaPage() {
   ];
 
   const platforms = [...new Set(cards.map((c) => (c.kind === "channel" ? "youtube" : c.platform)))].map((p) => PLATFORMS[p].label);
-  const orbitMembers = cards.map((c) =>
-    c.kind === "channel"
-      ? { id: c.id, name: c.name, youtube: true }
-      : { id: c.id, name: c.name, finish: c.spotlight, portrait: c.spotlight === "gold" || c.spotlight === "diamond" || c.spotlight === "emerald" ? c.portrait : undefined },
-  );
+  const wall = cards.map((c) => ({ id: c.id, name: c.name, handle: c.handle, platform: c.kind === "channel" ? ("youtube" as const) : c.platform, finish: c.kind === "profile" ? c.spotlight : undefined }));
 
   return (
     <div className={styles.page}>
@@ -159,7 +155,7 @@ export default async function SocialMediaPage() {
             </p>
           )}
         </div>
-        <Orbit members={orbitMembers} />
+        <HandleWall items={wall} />
       </section>
 
       <div className={`container ${styles.cards}`}>
