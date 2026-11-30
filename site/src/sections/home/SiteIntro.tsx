@@ -25,7 +25,16 @@ const SEQUENCE_MS = 5400;
 /** With reduced motion only the logo shows, briefly. */
 const REDUCED_MS = 1300;
 /** After the sequence, wait at most this long for the 3D course, then open anyway. */
-const GRACE_MS = 1500;
+const GRACE_MS = 600;
+/** The intro plays once per visit (browser tab session); after that the homepage opens straight away. */
+const SEEN_KEY = "sl-intro-seen";
+const seen = () => {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
 
 /** Sparkle positions for the diamond act (x %, y %, size px, delay s). */
 const SPARKLES: Array<[number, number, number, number]> = [
@@ -69,17 +78,23 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
   const audio = useRef<IntroAudio | null>(null);
   const started = useRef(0);
 
-  // Coming back to the homepage from another page plays it again.
+  // Coming back to the homepage from another page: only if the intro hasn't played in this visit yet.
   const [lastPath, setLastPath] = useState(path);
   if (path !== lastPath) {
     setLastPath(path);
-    if (home) {
+    if (home && !seen()) {
       setRun((n) => n + 1);
       setGone(false);
       setLeaving(false);
       setEntered(false);
     } else setGone(true);
   }
+
+  // Already played in this visit: open the homepage straight away.
+  useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- decided before first paint
+    if (home && seen()) setGone(true);
+  }, [home]);
 
   // Already interacted with the site (sound allowed), or reduced motion: no Enter screen.
   useLayoutEffect(() => {
@@ -182,6 +197,9 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
   // Let the sound fade with the picture, and tell the 3D course it may use the graphics card fully.
   useEffect(() => {
     if (!leaving) return;
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {}
     document.documentElement.dataset.siteIntro = "done";
     window.dispatchEvent(new Event("sl-intro-done"));
     audio.current?.fadeOut(1.4);
@@ -195,7 +213,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
   return (
     <>
       {/* Hides the overlay before first paint on every page except the homepage. */}
-      <script dangerouslySetInnerHTML={{ __html: `if(location.pathname!=="/")document.documentElement.dataset.siteIntro="skip"` }} />
+      <script dangerouslySetInnerHTML={{ __html: `try{if(location.pathname!=="/"||sessionStorage.getItem("${SEEN_KEY}")==="1")document.documentElement.dataset.siteIntro="skip"}catch(e){}` }} />
       <div
         key={run}
         className={s.intro}

@@ -6,7 +6,7 @@ Cloudflare. The **old** site keeps running untouched until the switch:
 - Old code: `lumaroz-industries/sl-mini-golf-association` (Next.js 16 on Vercel,
   content as JSON/Markdown in `src/content/sources/local`, admin commits to
   GitHub). Live at https://sl-mini-golf-association.vercel.app
-- New code: this repo, private. Nothing here is live yet.
+- New code: this repo, private. Live (not public yet) at https://sl-minigolf.sl-minigolf-association.workers.dev
 
 **Never change the old repo's `main` in ways that break the live site** until
 the switch. Copy what is worth keeping from it into this repo.
@@ -85,7 +85,35 @@ the switch. Copy what is worth keeping from it into this repo.
 7. **Event video (4 minutes, landscape, for an LED screen)**: rebuilt later. See
    "Video notes" below.
 
+## How it works now (built)
+
+- `site/`: the website + admin (Next.js 16 **static export**). `next build` writes `site/out`.
+- `worker/`: the backend (Cloudflare Worker + D1). `/api/*` and `/download` run the Worker;
+  every other path is a static file; when no file matches, the Worker serves a
+  just-published photo from D1 (until the rebuild) or the 404 page.
+- **Content store**: D1 tables `files`/`file_chunks` hold the old repository's content
+  files at the same paths (`src/content/sources/local/...`, `public/...`). Every admin
+  save is one commit (`commits` table; previous text versions under `.history/<n>/`).
+  The admin logic (`worker/src/admin/content.ts`) is the old site's, unchanged in spirit.
+- **Build** (`.github/workflows/deploy.yml`): migrations → (first run: import the old
+  site) → `scripts/pull-content.mjs` (D1 → files) → `next build` → `scripts/images.mjs`
+  (WebP sizes in `/_img/<w>/`, cached) → `wrangler deploy`. `public/build.json` holds the
+  content commit the build is from (admin's "live" check).
+- **Publish → live**: the Worker starts the workflow through the GitHub API when the
+  `DISPATCH_TOKEN` repo secret is set (fine-grained token, this repo, Actions: write).
+- **Accounts**: `users`/`sessions`; roles owner/admin/editor; audit log. Passwords are
+  stretched in the browser (PBKDF2 600k); the server stores SHA-256 of that. First owner
+  via the one-time setup code (hash in migration 0003). Lock password: same scheme,
+  set by an owner on the Accounts page.
+- **Optional secrets** (GitHub → Actions secrets): `DISPATCH_TOKEN`, `RESEND_API_KEY`,
+  `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (contact form).
+- Images: no R2 (needs a card). Photos are made in the browser (WebP) and stored in D1.
+
 ## Speed findings (old site, measured 2026-11-30)
+
+Done in the new build: three.js no longer in the first download (constant moved to
+`ball/phases.ts`; scene loads when idle; still version with data saver / ≤2 GB memory);
+intro plays once per visit; mobile Lighthouse 68 → 82 (local).
 
 - Lighthouse home: desktop 100; **mobile 68** (FCP 1.1 s, LCP 3.6 s, total blocking
   time 960 ms, interactive 4.4 s). Page weight is small (~0.8 MB incl. scroll), so

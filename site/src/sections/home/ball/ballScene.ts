@@ -45,7 +45,8 @@ import { dimpleTexture } from "@/experience/materials/textures";
  * pushes the speed up. No post-processing; instanced geometry throughout.
  */
 
-export const P = { dissolveStart: 0.68, dissolveEnd: 0.83, formEnd: 0.95 } as const;
+import { P } from "./phases";
+export { P };
 
 /* Story time (seconds) used by the ember shader, mapped from scroll progress. */
 const T = { dissolveStart: 2.2, dissolveEnd: 4.8, formStart: 4.8, formEnd: 7.4 } as const;

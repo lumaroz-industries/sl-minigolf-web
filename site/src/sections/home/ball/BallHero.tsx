@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { HomeContent } from "@/content/schema";
-import { P } from "./ballScene";
+import { P } from "./phases";
 import { SoundToggle } from "@/components/sound/SoundToggle";
 import { isSoundOn, onSoundChange } from "@/components/sound/soundPref";
 import s from "./BallHero.module.css";
@@ -78,7 +78,10 @@ export function BallHero({
     try {
       gl = !!document.createElement("canvas").getContext("webgl2");
     } catch {}
-    if (!gl || reduced) {
+    // Data saver on, or a phone with very little memory: the still version (no 3D download).
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    const modest = nav.connection?.saveData === true || (nav.deviceMemory ?? 8) <= 2 || (navigator.hardwareConcurrency ?? 8) <= 2;
+    if (!gl || reduced || modest) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- capability check after mount
       setMode("static");
       el.setAttribute("data-ready", "");
@@ -126,8 +129,19 @@ export function BallHero({
       raf = requestAnimationFrame(sync);
     };
 
+    // The 3D engine downloads once the page has painted and the browser is idle
+    // (still well inside the intro), so it never delays the first screen.
+    const whenIdle = () =>
+      new Promise<void>((resolve) => {
+        const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+        if (w.requestIdleCallback) w.requestIdleCallback(() => resolve(), { timeout: 1200 });
+        else setTimeout(resolve, 300);
+      });
+
     (async () => {
       try {
+        await whenIdle();
+        if (cancelled) return;
         const [{ BallScene }, { FallAudio }] = await Promise.all([import("./ballScene"), import("./fallSound")]);
         if (cancelled) return;
         scene = new BallScene({ canvas: cv, light, onEvent: (e) => audio?.event(e) });
