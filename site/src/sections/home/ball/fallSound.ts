@@ -14,6 +14,8 @@
  * site (scrolling alone doesn't count); after that it plays by itself.
  */
 
+import { hallImpulse, limiter, sharedAudio, unlockAudio } from "@/components/sound/audioContext";
+
 export interface FallAudioState {
   speed: number;
   heat: number;
@@ -40,28 +42,20 @@ export class FallAudio {
   private sizzleGain!: GainNode;
   private glitterGain!: GainNode;
   private started = false;
+  /** Endless sources, stopped on dispose (the audio engine itself is shared). */
+  private sources: AudioScheduledSourceNode[] = [];
   private lastRing = 0;
   private lastBurn = -10;
   /** The visitor's Sound on/off choice. */
   enabled = true;
 
   constructor() {
-    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    this.ctx = new Ctx();
-    const comp = this.ctx.createDynamicsCompressor();
-    comp.threshold.value = -16;
-    comp.ratio.value = 3.5;
+    this.ctx = sharedAudio();
     this.master = this.ctx.createGain();
     this.master.gain.value = 0;
-    this.master.connect(comp).connect(this.ctx.destination);
+    this.master.connect(limiter(this.ctx)).connect(this.ctx.destination);
     const verb = this.ctx.createConvolver();
-    const len = Math.round(this.ctx.sampleRate * 2.2);
-    const ir = this.ctx.createBuffer(2, len, this.ctx.sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
-      const d = ir.getChannelData(ch);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3;
-    }
-    verb.buffer = ir;
+    verb.buffer = hallImpulse(this.ctx);
     this.dry = this.ctx.createGain();
     this.wet = this.ctx.createGain();
     this.wet.gain.value = 0.35;
@@ -92,6 +86,7 @@ export class FallAudio {
     s.buffer = buffer;
     s.loop = true;
     s.start(0, Math.random() * 2);
+    this.sources.push(s);
     return s;
   }
 
@@ -110,6 +105,7 @@ export class FallAudio {
     g.gain.value = depth;
     o.connect(g).connect(target);
     o.start();
+    this.sources.push(o);
   }
 
   /** Builds the continuous layers (once the browser allows sound). */
@@ -179,17 +175,14 @@ export class FallAudio {
       this.lfo(v.gain, 3 + Math.random() * 4, 0.5);
       o.connect(v).connect(this.glitterGain);
       o.start();
+      this.sources.push(o);
     }
     this.send(this.glitterGain, 0.9);
   }
 
   /** Tries to start; returns whether sound is now playing. */
   async unlock() {
-    try {
-      await this.ctx.resume();
-    } catch {
-      /* closed */
-    }
+    await unlockAudio();
     if (this.running) this.build();
     return this.running;
   }
@@ -283,6 +276,12 @@ export class FallAudio {
   }
 
   dispose() {
-    void this.ctx.close().catch(() => undefined);
+    // The engine is shared with the rest of the page: unplug this sound and stop its loops.
+    this.master.disconnect();
+    this.sources.forEach((s) => {
+      try {
+        s.stop();
+      } catch {}
+    });
   }
 }

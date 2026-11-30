@@ -12,6 +12,8 @@
  */
 
 /** When each sound plays, in seconds from the start of the intro (matches the CSS timeline). */
+import { hallImpulse, limiter, sharedAudio } from "@/components/sound/audioContext";
+
 export type Cue = { at: number; play: (a: IntroAudio, t: number) => void };
 
 export const CUES: Cue[] = [
@@ -43,26 +45,17 @@ export class IntroAudio {
   private master: GainNode;
   private noise: AudioBuffer;
   private scheduled = false;
+  private faded = false;
 
   constructor() {
-    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    this.ctx = new Ctx();
-    const comp = this.ctx.createDynamicsCompressor();
-    comp.threshold.value = -18;
-    comp.ratio.value = 3;
+    this.ctx = sharedAudio();
     this.master = this.ctx.createGain();
-    this.master.gain.value = 0.7;
-    this.master.connect(comp).connect(this.ctx.destination);
+    this.master.gain.value = 0.55;
+    this.master.connect(limiter(this.ctx)).connect(this.ctx.destination);
 
-    // Soft hall reverb from a generated impulse response.
+    // Soft hall reverb.
     const verb = this.ctx.createConvolver();
-    const len = Math.round(this.ctx.sampleRate * 2.4);
-    const ir = this.ctx.createBuffer(2, len, this.ctx.sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
-      const d = ir.getChannelData(ch);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3;
-    }
-    verb.buffer = ir;
+    verb.buffer = hallImpulse(this.ctx);
     this.dry = this.ctx.createGain();
     this.wet = this.ctx.createGain();
     this.wet.gain.value = 0.45;
@@ -88,13 +81,15 @@ export class IntroAudio {
 
   /** Lets everything ring out softly with the picture. */
   fadeOut(seconds = 1.2) {
-    if (this.ctx.state === "closed") return;
+    if (this.ctx.state === "closed" || this.faded) return;
+    this.faded = true;
     const g = this.master.gain;
     const now = this.ctx.currentTime;
     g.cancelScheduledValues(now);
     g.setValueAtTime(g.value, now);
     g.linearRampToValueAtTime(0, now + seconds);
-    window.setTimeout(() => void this.ctx.close().catch(() => undefined), seconds * 1000 + 300);
+    // The engine is shared with the falling ball: just unplug this sound.
+    window.setTimeout(() => this.master.disconnect(), seconds * 1000 + 300);
   }
 
   /** Sends a voice to the dry and reverb buses. */

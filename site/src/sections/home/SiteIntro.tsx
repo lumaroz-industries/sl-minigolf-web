@@ -6,6 +6,7 @@ import { preload } from "react-dom";
 import { IntroAudio } from "./introSound";
 import { SoundToggle } from "@/components/sound/SoundToggle";
 import { isSoundOn } from "@/components/sound/soundPref";
+import { unlockAudio } from "@/components/sound/audioContext";
 import s from "./SiteIntro.module.css";
 
 export interface IntroPerson {
@@ -108,9 +109,9 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
     (window as Window & { __slEnter?: boolean }).__slEnter = false;
     if (isSoundOn())
       try {
-        const a = new IntroAudio();
-        void a.ctx.resume();
-        audio.current = a;
+        // Unlocks sound for the whole page (the falling ball's sound too).
+        void unlockAudio();
+        audio.current = new IntroAudio();
       } catch {}
     setFromGate(true);
     begin();
@@ -128,7 +129,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
       const a = new IntroAudio();
       audio.current = a;
       const at = (performance.now() - started.current) / 1000;
-      void a.ctx.resume().then(() => a.schedule(at));
+      void unlockAudio().then(() => a.schedule(at));
     } catch {}
   }
 
@@ -143,8 +144,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
     const elapsed = () => (performance.now() - started.current) / 1000;
     const start = () => {
       if (!a || a.ctx.state === "closed") return;
-      a.ctx
-        .resume()
+      unlockAudio()
         .then(() => a && a.running && elapsed() < SEQUENCE_MS / 1000 && a.schedule(elapsed()))
         .catch(() => undefined);
     };
