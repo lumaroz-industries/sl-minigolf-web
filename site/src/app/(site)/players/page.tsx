@@ -7,7 +7,11 @@ import { playerSections, type PlayerSection } from "@/content/schema";
 const SHOWN: readonly PlayerSection[] = playerSections;
 import { PlayerDirectory } from "@/components/players/PlayerDirectory";
 import { initialsOf, medalTotals, totalMedals } from "@/lib/players";
-import { DistrictSection, LevelSection, TopSevenLineup } from "@/components/players/legend/Sections";
+import { DistrictSection, LevelSection } from "@/components/players/legend/Sections";
+import ls from "@/components/players/legend/Sections.module.css";
+import { MedalDefs } from "@/components/players/MedalDefs";
+import { TopSeven } from "@/components/players/TopSeven";
+import { buildSlots } from "@/components/players/slots";
 import type { LegendPlayer } from "@/components/players/legend/LegendCard";
 import styles from "./page.module.css";
 
@@ -18,6 +22,18 @@ export const metadata: Metadata = {
   description: item.summary,
   alternates: { canonical: "/players" },
 };
+
+/** Wraps a trailing number in the heading (e.g. "Top 7") for the foil treatment. */
+function Heading({ text }: { text: string }) {
+  const m = text.match(/^(.*?)(\d+)$/);
+  if (!m) return <>{text}</>;
+  return (
+    <>
+      {m[1]}
+      <span className={styles.foilNumber}>{m[2]}</span>
+    </>
+  );
+}
 
 export default async function PlayersPage() {
   const [content, top, players, districts, ...sectionLists] = await Promise.all([getPlayersPageContent(), getTopSeven(), getPlayers(), getDistrictsContent(), ...SHOWN.map((s) => getSectionPlayers(s))]);
@@ -32,10 +48,7 @@ export default async function PlayersPage() {
     topSeven: topSlugs.has(p.slug),
   });
 
-  // Top 7 in screen order: left (outer → inner), the centre, right (inner → outer).
-  const left = top.filter((t) => t.side === "left").sort((a, b) => (b.place ?? 0) - (a.place ?? 0));
-  const right = top.filter((t) => t.side === "right").sort((a, b) => (a.place ?? 9) - (b.place ?? 9));
-  const lineup = [...left, ...top.filter((t) => t.side === "center"), ...right].map((t) => ({ ...card(t.player), center: t.side === "center" }));
+  const slots = buildSlots(top);
 
   const directory = players.map((p) => {
     const medals = medalTotals(p);
@@ -56,7 +69,21 @@ export default async function PlayersPage() {
 
   return (
     <div className={styles.page}>
-      <TopSevenLineup players={lineup} kicker={content.kicker} heading={content.heading} intro={content.intro} note={content.note} />
+      {/* Maharashtra's Top 7: the original line-up and its animation, on the gold section. */}
+      <section className={`${ls.section} ${styles.featured}`} data-theme="top" aria-labelledby="top-title">
+        <header className={`container ${styles.header}`}>
+          <span className={styles.kicker}>{content.kicker}</span>
+          <h1 id="top-title" className={styles.title}>
+            <Heading text={content.heading} />
+          </h1>
+          <p className={styles.intro}>{content.intro}</p>
+        </header>
+        <div className={styles.stageWrap}>
+          <TopSeven slots={slots} revealLabel={content.revealLabel} />
+        </div>
+        <p className={`container ${styles.note}`}>{content.note}</p>
+      </section>
+      <MedalDefs />
       {SHOWN.map((section, i) => (
         <LevelSection
           key={section}

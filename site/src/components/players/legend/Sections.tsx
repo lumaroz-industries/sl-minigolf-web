@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LegendCard, type LegendPlayer } from "./LegendCard";
+import { SeeAll } from "./SeeAll";
 import s from "./Sections.module.css";
 
 /** How many players a level section shows before "See all" (the directory holds everyone). */
@@ -69,10 +70,10 @@ export function LevelSection({ id, theme, kicker, heading, intro, players }: { i
           ))}
         </ul>
         {players.length > shown.length && (
-          <Link className={s.all} href={`/players?level=${theme}#directory-title`}>
+          <SeeAll className={s.all} level={theme}>
             See all {players.length} {theme} players
             <span aria-hidden="true">→</span>
-          </Link>
+          </SeeAll>
         )}
       </div>
     </section>

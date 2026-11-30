@@ -315,8 +315,11 @@
   color: var(--fg);
 }
 
-/* Cards far off screen are skipped by the browser until they come near. */
+/* Cards far off screen are skipped by the browser until they come near.
+   (The top padding leaves room for a card lifting on hover: skipped
+   areas crop anything that sticks out of them.) */
 .grid > li {
+  padding-top: 8px;
   content-visibility: auto;
-  contain-intrinsic-size: auto 360px;
+  contain-intrinsic-size: auto 370px;
 }
