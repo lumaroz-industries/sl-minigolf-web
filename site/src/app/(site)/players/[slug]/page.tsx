@@ -7,7 +7,7 @@ import { PLAYER_LEVEL_LABELS } from "@/content/schema";
 import { medalTotals, ordinal, totalMedals } from "@/lib/players";
 import { getBaseUrl } from "@/lib/site-url";
 import Image from "next/image";
-import { LegendCard } from "@/components/players/legend/LegendCard";
+import { MorePlayers } from "@/components/players/legend/MorePlayers";
 import styles from "./page.module.css";
 
 interface Params {
@@ -51,11 +51,16 @@ export default async function PlayerPage({ params }: Params) {
   const last = words.length > 1 ? words.pop() : "";
   const topSlugs = new Set(top.map((t) => t.slug));
 
-  // More players at the same level: same district first, then the rest by medals.
+  // More players: any level. The page ships a starting four (different on
+  // each profile), then MorePlayers swaps in a fresh random four per visit.
+  let seed = [...player.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   const more = everyone
-    .filter((p) => p.slug !== player.slug && (p.card ?? "state") === level)
-    .sort((a, b) => Number(b.district === player.district) - Number(a.district === player.district) || totalMedals(medalTotals(b)) - totalMedals(medalTotals(a)))
-    .slice(0, 4);
+    .filter((p) => p.slug !== player.slug)
+    .sort((a, b) => a.slug.localeCompare(b.slug))
+    .map((p) => ((seed = (Math.imul(seed, 1103515245) + 12345) >>> 0), [seed, p] as const))
+    .sort((a, b) => a[0] - b[0])
+    .slice(0, 4)
+    .map(([, p]) => ({ slug: p.slug, name: p.name, photo: p.photo?.src, district: p.district, level: p.card ?? "state", medals: medalTotals(p), topSeven: topSlugs.has(p.slug) }));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -194,19 +199,13 @@ export default async function PlayerPage({ params }: Params) {
         <section className={`container ${styles.more}`} aria-labelledby="more-title">
           <div className={styles.moreHead}>
             <h2 id="more-title" className={styles.h2}>
-              More {LEVEL_TEXT[level].split(" ·")[0].toLowerCase()} players
+              More players
             </h2>
-            <Link href={`/players?level=${level}#directory-title`} className={styles.moreLink}>
+            <Link href="/players#directory-title" className={styles.moreLink}>
               See all <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ul className={styles.moreGrid}>
-            {more.map((p) => (
-              <li key={p.slug}>
-                <LegendCard p={{ slug: p.slug, name: p.name, photo: p.photo?.src, district: p.district, level: p.card ?? "state", medals: medalTotals(p), topSeven: topSlugs.has(p.slug) }} />
-              </li>
-            ))}
-          </ul>
+          <MorePlayers initial={more} exclude={player.slug} className={styles.moreGrid} />
         </section>
       )}
     </div>
