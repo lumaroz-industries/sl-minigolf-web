@@ -84,11 +84,14 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
     root.current?.querySelectorAll<HTMLImageElement>("img[data-intro-img]").forEach((i) => void i.decode().catch(() => undefined));
   }, [home, gone, run]);
 
-  // Already interacted with the site (sound allowed), sound off, or reduced motion: no Enter screen.
+  // No Enter screen when coming back to the homepage from another page of the site
+  // (the browser already allows sound), with sound off, or with reduced motion.
+  // A fresh page load always shows it: a tap that lands while the page is still
+  // starting up must not count as "already interacted" and skip the screen.
   useLayoutEffect(() => {
     if (!home || gone || entered) return;
     const active = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive;
-    if (active || !isSoundOn() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) begin();
+    if ((run > 0 && active) || !isSoundOn() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) begin();
     else document.documentElement.dataset.siteIntro = "gate";
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [home, gone, entered, run]);
@@ -192,7 +195,11 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
         className={s.intro}
         data-entered={entered || undefined}
         data-leave={leaving || undefined}
-        onClick={() => (entered ? setLeaving(true) : enter())}
+        onClick={() => {
+          if (!entered) return enter();
+          // Tap to skip — but not in the first moments, so the tap that pressed Enter can't also skip the intro.
+          if (performance.now() - started.current > 1200) setLeaving(true);
+        }}
         onAnimationEnd={(e) => {
           if (e.target === e.currentTarget && /introOut|late/.test(e.animationName)) setGone(true);
         }}
