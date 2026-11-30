@@ -29,7 +29,7 @@ export async function SiteFooter() {
       <div className="container">
         <div className={styles.cta}>
           <div>
-            <span className={styles.ctaKicker}>SL Mini Golf Association</span>
+            <span className={styles.ctaKicker}>Super Legends · Mini Golf Association</span>
             <p className={styles.ctaTitle}>
               {site.tagline[0]} <span>{site.tagline[1]}</span>
             </p>
@@ -90,7 +90,11 @@ export async function SiteFooter() {
           <div key={person.id} className={styles.credit} data-finish={person.id === developer.id ? "diamond" : "gold"}>
             <span className={styles.creditRole}>{person.role}</span>
             <span className={styles.creditName}>{person.name}</span>
-            {instagram[person.id] && <InstagramHandle {...instagram[person.id]} name={person.name} size="sm" />}
+            {instagram[person.id] && (
+              <span className={styles.creditHandle}>
+                <InstagramHandle {...instagram[person.id]} name={person.name} size="sm" />
+              </span>
+            )}
           </div>
         ))}
       </div>

@@ -7,7 +7,8 @@ import { SiteIntro, type IntroPerson } from "@/sections/home/SiteIntro";
 import { Tracker } from "@/components/analytics/Tracker";
 
 /** Other ways people write the name, so searches for them still find the site. */
-const ALTERNATE_NAMES = ["SL Minigolf Association", "SLMGA", "SL Mini Golf"];
+/** "SL" stands for Super Legends. */
+const ALTERNATE_NAMES = ["Super Legends Mini Golf Association", "SL Minigolf Association", "Super Legends Minigolf Association", "SLMGA", "SL Mini Golf"];
 
 /** The public website: header, footer and organisation structured data. */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {

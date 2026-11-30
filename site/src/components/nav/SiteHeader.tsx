@@ -71,9 +71,8 @@ export function SiteHeader({ siteName, tagline, email, social }: SiteHeaderProps
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/slmga-icon-dark.svg" alt="" width={84} height={28} className={styles.mark} />
             <span className={styles.brandText} aria-hidden="true">
-              Mini Golf
-              <br />
-              Association
+              <b>Super Legends</b>
+              Mini Golf Association
             </span>
           </Link>
 

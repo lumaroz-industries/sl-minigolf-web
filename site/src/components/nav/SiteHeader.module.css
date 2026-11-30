@@ -74,14 +74,20 @@
 }
 
 .brandText {
+  display: grid;
   padding-left: 14px;
   border-left: 1px solid var(--line);
-  font-size: 0.625rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--fg-muted);
+}
+
+.brandText b {
+  font-weight: 800;
+  color: var(--gold);
 }
 
 @media (max-width: 480px) {

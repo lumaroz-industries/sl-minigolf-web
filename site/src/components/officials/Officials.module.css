@@ -71,7 +71,7 @@
 
 .groupNo {
   font-size: 0.8em;
-  background: linear-gradient(180deg, #fbecc4, #b38d45);
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -166,7 +166,7 @@
   font-family: var(--font-display);
   font-size: 2.4rem;
   font-weight: 600;
-  background: linear-gradient(180deg, #fbecc4, #b38d45);
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -193,11 +193,11 @@
 }
 
 .role {
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #e3c27a;
+  color: var(--gold);
 }
 
 .name {
@@ -243,7 +243,7 @@
   border: 1px solid rgb(227 194 122 / 0.35);
   font-size: 0.75rem;
   font-weight: 600;
-  color: #fbecc4;
+  color: var(--gold-hi);
 }
 
 .links a:hover {
@@ -449,7 +449,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   padding: 3px;
-  background: conic-gradient(from 200deg, var(--a1, #e3c27a), var(--a2, #fbecc4), var(--a3, #8c6a2e), var(--a1, #e3c27a));
+  background: conic-gradient(from 200deg, var(--a1, var(--gold)), var(--a2, var(--gold-hi)), var(--a3, var(--gold-deep)), var(--a1, var(--gold)));
   box-shadow: 0 0 40px rgb(var(--glowc, 227 194 122) / 0.25);
 }
 
@@ -468,8 +468,8 @@
 
 /* (gradient text on the letters, drawn by a separate layer) */
 .monogram .initials {
-  color: #fbecc4;
-  -webkit-text-fill-color: #fbecc4;
+  color: var(--gold-hi);
+  -webkit-text-fill-color: var(--gold-hi);
   text-shadow: 0 0 18px rgb(227 194 122 / 0.35);
 }
 

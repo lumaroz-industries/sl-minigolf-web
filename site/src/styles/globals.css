@@ -9,6 +9,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Slim, dark scrollbars that belong to the site. */
+  scrollbar-color: rgb(255 255 255 / 0.16) transparent;
   /* Keep focused/anchored content clear of the fixed navigation bar. */
   scroll-padding-top: calc(var(--nav-h) + 40px);
 }
@@ -20,10 +22,25 @@ body {
   color: var(--fg);
   font-family: var(--font-body);
   font-size: var(--fs-base);
-  line-height: 1.6;
+  line-height: var(--leading-body);
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+/* A faint emerald light from above and gold from below, behind every page,
+   so no page is ever flat black. Fixed and painted once (no repaint on scroll). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 55% at 50% -12%, rgb(0 168 107 / 0.075), transparent 62%),
+    radial-gradient(60% 45% at 100% 105%, rgb(227 194 122 / 0.04), transparent 60%),
+    radial-gradient(50% 40% at 0% 100%, rgb(0 168 107 / 0.035), transparent 60%);
 }
 
 body[data-scroll-locked] {
@@ -35,10 +52,16 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 600;
   line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
 }
 
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+li { text-wrap: pretty; }
+
+/* Numbers line up (medal tallies, stats, dates). */
+.num,
+time { font-variant-numeric: tabular-nums; }
 
 a {
   color: inherit;
@@ -117,11 +140,16 @@ button {
   text-transform: uppercase;
   color: var(--accent);
 }
+/* The SL logo's slash, as the mark before every section label. */
 .kicker::before {
   content: "";
-  width: 28px;
-  height: 1px;
+  width: 2px;
+  height: 1.15em;
+  border-radius: 1px;
   background: currentColor;
+  transform: skewX(-22deg);
+  box-shadow: 5px 0 0 -0.5px color-mix(in srgb, currentColor 45%, transparent);
+  margin-right: 6px;
 }
 
 /* Route transition — every page eases in on navigation. */

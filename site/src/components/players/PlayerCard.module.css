@@ -15,9 +15,9 @@
   --w: 280px;
   --radius: 22px;
   /* metal (defaults: national gold) */
-  --gold: #e3c27a;
-  --gold-hi: #fbecc4;
-  --gold-lo: #8c6a2e;
+  --gold: var(--gold);
+  --gold-hi: var(--gold-hi);
+  --gold-lo: var(--gold-deep);
   --gold-deep: #3b2c12;
   --m: 227 194 122;
   --acc: 227 194 122;

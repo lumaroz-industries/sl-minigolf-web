@@ -1,0 +1,12 @@
+[
+  {
+    "why": "SL officially stands for Super Legends",
+    "path": "src/content/sources/local/site.json",
+    "set": {
+      "description": "SL (Super Legends) Mini Golf Association is an independent mini-golf community platform dedicated to connecting players, celebrating achievements, showcasing talent and promoting the growth of mini golf across India and beyond."
+    },
+    "addToList": {
+      "seo.keywords": ["Super Legends Mini Golf Association", "Super Legends Minigolf Association", "Super Legends mini golf"]
+    }
+  }
+]

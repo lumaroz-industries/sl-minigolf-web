@@ -12,7 +12,7 @@
     linear-gradient(135deg, #ffffff, #9fc3da 35%, #ffffff 55%, #7f9fb3 80%, #e8f6ff) border-box;
   color: #f2f9ff;
   font-family: inherit;
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;

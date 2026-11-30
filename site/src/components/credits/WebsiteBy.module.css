@@ -41,7 +41,7 @@
 }
 
 .kicker {
-  font-size: 0.625rem;
+  font-size: var(--fs-2xs);
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;

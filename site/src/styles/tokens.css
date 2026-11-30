@@ -1,6 +1,8 @@
 /*
- * Design tokens — SL Mini Golf Association.
- * The site is dark-only by design (cinematic, emerald on near-black).
+ * Design tokens — SL (Super Legends) Mini Golf Association.
+ * The site is dark-only by design (cinematic, emerald on near-black, with
+ * gold for honours and diamond for the website's own credits).
+ * Use these instead of raw values: one palette, one type scale, one spacing scale.
  */
 :root {
   /* Brand palette */
@@ -13,14 +15,28 @@
   --c-white: #ffffff;
   --c-gray: #a7b0ac;
 
+  /* Gold — medals, honours, the founder's finish */
+  --gold-hi: #fbecc4;
+  --gold-soft: #e9cf8a;
+  --gold: #e3c27a;
+  --gold-lo: #b38d45;
+  --gold-deep: #8c6a2e;
+  --gold-ink: #1a1206;
+
   /* Semantic */
   --bg: var(--c-black);
   --bg-raised: #0a120f;
+  --surface-1: #0a120f;
+  --surface-2: #0d1411;
+  --surface-3: #121c18;
   --fg: var(--c-white);
   --fg-muted: var(--c-gray);
-  --fg-subtle: #6f7a75;
+  /* Small print and metadata: brighter than before so it stays readable (≥ 5:1 on black). */
+  --fg-subtle: #808b86;
   --accent: var(--c-emerald);
   --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --line-gold: rgb(227 194 122 / 0.35);
   --line-accent: rgb(0 168 107 / 0.35);
   --focus: var(--c-emerald-bright);
 
@@ -34,6 +50,8 @@
   --font-display: var(--font-clash), "Arial Narrow", system-ui, sans-serif;
   --font-body: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  /* Smallest text on the site (labels, tags). Card faces may go smaller by design. */
+  --fs-2xs: 0.6875rem;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
@@ -43,8 +61,11 @@
   --fs-2xl: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
   --fs-3xl: clamp(2.75rem, 1.2rem + 6.4vw, 8rem);
 
-  --tracking-caps: 0.18em;
+  --tracking-caps: 0.16em;
+  --tracking-wide: 0.28em;
   --leading-tight: 0.95;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
 
   /* Space & layout */
   --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
@@ -54,6 +75,23 @@
   --radius: 14px;
   --radius-lg: 24px;
   --nav-h: 64px;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Elevation */
+  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 10px 30px -18px rgb(0 0 0 / 0.9);
+  --shadow-2: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 24px 60px -28px rgb(0 0 0 / 0.95);
+  --glow-emerald: 0 0 0 1px rgb(0 168 107 / 0.35), 0 12px 40px -16px rgb(0 168 107 / 0.45);
+  --glow-gold: 0 0 0 1px rgb(227 194 122 / 0.35), 0 12px 40px -16px rgb(227 194 122 / 0.35);
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

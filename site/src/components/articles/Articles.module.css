@@ -57,7 +57,7 @@
   padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--line-accent);
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -65,7 +65,7 @@
 }
 
 .leadTag {
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -111,8 +111,10 @@
   color: var(--c-black);
 }
 
+/* Topics with nothing in them yet: readable, but clearly not clickable. */
 .filter:disabled {
-  opacity: 0.4;
+  opacity: 0.62;
+  border-style: dashed;
   cursor: default;
 }
 
@@ -124,7 +126,7 @@
   padding: 0 6px;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.07);
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0;
 }
 

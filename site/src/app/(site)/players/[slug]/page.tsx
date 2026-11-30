@@ -100,6 +100,30 @@ export default async function PlayerPage({ params }: Params) {
             )}
           </ul>
 
+          {/* Player facts, all from their profile (nothing shown that isn't recorded). */}
+          <dl className={styles.facts}>
+            <div>
+              <dt>Level</dt>
+              <dd>{player.card === "international" ? "International" : player.card === "national" ? "National · India" : "State · Maharashtra"}</dd>
+            </div>
+            {player.gender && (
+              <div>
+                <dt>Category</dt>
+                <dd>{player.gender === "female" ? "Women" : "Men"}</dd>
+              </div>
+            )}
+            <div>
+              <dt>{player.district ? "District" : "State"}</dt>
+              <dd>{player.district ?? "Maharashtra"}</dd>
+            </div>
+            {player.results.length > 0 && (
+              <div>
+                <dt>Results</dt>
+                <dd className="num">{player.results.length}</dd>
+              </div>
+            )}
+          </dl>
+
           {paragraphs.length > 0 && (
             <div className={styles.bio}>
               {paragraphs.map((p, i) => (

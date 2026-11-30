@@ -21,7 +21,7 @@ export interface IntroPerson {
 }
 
 /** Full sequence: logo → founder → designer (see the CSS timeline). */
-const SEQUENCE_MS = 5400;
+const SEQUENCE_MS = 8400;
 /** With reduced motion only the logo shows, briefly. */
 const REDUCED_MS = 1300;
 /** After the sequence, wait at most this long for the 3D course, then open anyway. */
@@ -234,6 +234,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
             <img src="/brand/slmga-logo-dark.svg" alt="SL Mini Golf Association" width={520} height={120} />
             <span className={s.gateShine} />
           </div>
+          <p className={s.legend}>Super Legends · Mini Golf Association</p>
           <button type="button" className={s.enterBtn} autoFocus={!entered} tabIndex={entered ? -1 : 0} onClick={(e) => (e.stopPropagation(), enter())}>
             <span>Enter</span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -260,6 +261,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
                   <img className={s.logo} src="/brand/slmga-logo-dark.svg" alt="" width={520} height={120} fetchPriority="high" />
                   <span className={s.shine} />
                 </div>
+                <p className={`${s.legend} ${s.legendAct}`}>Super Legends</p>
                 <span className={s.rule} />
                 <p className={s.tagline}>
                   {tagline.map((t, i) => (

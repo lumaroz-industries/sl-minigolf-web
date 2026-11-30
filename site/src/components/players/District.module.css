@@ -250,7 +250,7 @@
 .card[data-level="national"] {
   background:
     linear-gradient(180deg, #13110d, #0a0908) padding-box,
-    linear-gradient(150deg, #fbecc4, rgb(227 194 122 / 0.2) 40%, rgb(255 255 255 / 0.05) 65%, rgb(227 194 122 / 0.55)) border-box;
+    linear-gradient(150deg, var(--gold-hi), rgb(227 194 122 / 0.2) 40%, rgb(255 255 255 / 0.05) 65%, rgb(227 194 122 / 0.55)) border-box;
 }
 
 a.card:hover {

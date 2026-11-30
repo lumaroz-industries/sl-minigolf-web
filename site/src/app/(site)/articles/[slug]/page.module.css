@@ -179,7 +179,7 @@
   position: absolute;
   right: var(--gutter);
   bottom: 14px;
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
   color: var(--fg-subtle);
 }
 
@@ -347,7 +347,7 @@
   font-size: 3.4em;
   font-weight: 700;
   line-height: 0.82;
-  background: linear-gradient(160deg, #2fd49a, #00a86b 45%, #e3c27a);
+  background: linear-gradient(160deg, #2fd49a, #00a86b 45%, var(--gold));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -361,7 +361,7 @@
   height: 3px;
   margin-bottom: 16px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #00a86b, #e3c27a);
+  background: linear-gradient(90deg, #00a86b, var(--gold));
 }
 
 /* Photos framed like the site's cards. */
@@ -390,7 +390,7 @@
   top: 0.18em;
   font-size: 1.45em;
   line-height: 1;
-  background: linear-gradient(180deg, #e3c27a, #8c6a2e);
+  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -58,9 +58,9 @@
 }
 
 .card[data-finish="gold"] {
-  --hi: #fbecc4;
-  --mid: #e3c27a;
-  --lo: #8c6a2e;
+  --hi: var(--gold-hi);
+  --mid: var(--gold);
+  --lo: var(--gold-deep);
   --deep: #2e220d;
   --glow: 227 194 122;
 }
@@ -408,7 +408,7 @@
 }
 
 .reservedText {
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
