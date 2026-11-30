@@ -129,19 +129,8 @@ export function BallHero({
       raf = requestAnimationFrame(sync);
     };
 
-    // The 3D engine downloads once the page has painted and the browser is idle
-    // (still well inside the intro), so it never delays the first screen.
-    const whenIdle = () =>
-      new Promise<void>((resolve) => {
-        const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-        if (w.requestIdleCallback) w.requestIdleCallback(() => resolve(), { timeout: 1200 });
-        else setTimeout(resolve, 300);
-      });
-
     (async () => {
       try {
-        await whenIdle();
-        if (cancelled) return;
         const [{ BallScene }, { FallAudio }] = await Promise.all([import("./ballScene"), import("./fallSound")]);
         if (cancelled) return;
         scene = new BallScene({ canvas: cv, light, onEvent: (e) => audio?.event(e) });

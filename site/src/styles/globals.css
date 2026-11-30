@@ -29,20 +29,6 @@ body {
   overflow-x: clip;
 }
 
-/* A faint emerald light from above and gold from below, behind every page,
-   so no page is ever flat black. Fixed and painted once (no repaint on scroll). */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(90% 55% at 50% -12%, rgb(0 168 107 / 0.075), transparent 62%),
-    radial-gradient(60% 45% at 100% 105%, rgb(227 194 122 / 0.04), transparent 60%),
-    radial-gradient(50% 40% at 0% 100%, rgb(0 168 107 / 0.035), transparent 60%);
-}
-
 body[data-scroll-locked] {
   overflow: hidden;
 }
@@ -56,8 +42,7 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-p { margin: 0; text-wrap: pretty; }
-li { text-wrap: pretty; }
+p { margin: 0; }
 
 /* Numbers line up (medal tallies, stats, dates). */
 .num,
