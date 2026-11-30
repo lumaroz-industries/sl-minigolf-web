@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FRAME, STUDIO_HANDOFF, type StudioHandoff } from "@/lib/admin/studio";
 import { PlayerCard } from "@/components/players/PlayerCard";
-import { api } from "./client";
+import { uploadCanvas } from "./client";
 import { BACKDROPS, compose, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
 import { Choice, Field, Section, Toggle } from "./fields";
 import s from "./admin.module.css";
@@ -82,9 +82,7 @@ export function CardMaker({ players, initialSlug }: { players: MakerPlayer[]; in
     if (!out.current || !player) return;
     setSaving("Uploading…");
     setError("");
-    const blob = await toWebp(out.current);
-    const q = new URLSearchParams({ collection: "players", slug: player.slug, name: `${player.slug}-card.webp` });
-    const r = await api("POST", `/api/admin/upload?${q}`, blob);
+    const r = await uploadCanvas("players", player.slug, out.current, `${player.slug}-card.webp`);
     if (!r.ok) {
       setSaving("");
       setError(r.message ?? "Upload failed.");
@@ -103,7 +101,7 @@ export function CardMaker({ players, initialSlug }: { players: MakerPlayer[]; in
       setError("Your browser blocked saving the photo for the next page. Use Download instead and add it in the player's editor.");
       return;
     }
-    router.push(`/admin/players/${player.slug}?photo=studio`);
+    router.push(`/admin/players/edit?slug=${player.slug}&photo=studio`);
   }
 
   const slider = (key: "zoom" | "x" | "y", label: string, min: number, max: number, step: number) => (

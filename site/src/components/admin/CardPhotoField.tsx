@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BACKDROPS, compose, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
-import { api, uploadPhoto } from "./client";
+import { api, uploadCanvas, uploadPhoto } from "./client";
 import { TextInput, type ImageValue, type Upload } from "./fields";
 import s from "./admin.module.css";
 
@@ -109,9 +109,7 @@ export function CardPhotoField({
           compose(c, cut, backdrop, { zoom: 1, x: 0, y: 0 });
           setPreview(c.toDataURL("image/webp", 0.85));
           setStatus("Uploading the card photo…");
-          const blob = await toWebp(c);
-          const q = new URLSearchParams({ collection: "players", slug, name: `${slug}-card.webp` });
-          r = await api("POST", `/api/admin/upload?${q}`, blob);
+          r = await uploadCanvas("players", slug, c, `${slug}-card.webp`);
         }
         if (id !== run.current) return;
         if (!r.ok) throw new Error(r.message ?? "Upload failed.");

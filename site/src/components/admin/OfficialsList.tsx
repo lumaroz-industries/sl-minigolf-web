@@ -76,7 +76,7 @@ export function OfficialsList({ levels, initial }: { levels: Array<{ id: string;
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {o.photo ? <img className={s.rowThumb} src={o.photo} alt="" style={{ width: 48, height: 60 }} /> : <span className={s.rowThumb} style={{ width: 48, height: 60, display: "grid", placeItems: "center", fontWeight: 700, color: "var(--gold)" }}>{initials(o.name)}</span>}
                     <div className={s.rowMain}>
-                      <Link href={`/admin/officials/${o.id}`} className={s.rowTitle}>
+                      <Link href={`/admin/officials/edit?id=${o.id}`} className={s.rowTitle}>
                         {o.name}
                       </Link>
                       <div className={s.rowMeta}>
@@ -91,7 +91,7 @@ export function OfficialsList({ levels, initial }: { levels: Array<{ id: string;
                       <button type="button" className={`${s.btn} ${s.small}`} onClick={() => move(o.id, 1)} disabled={k === rows.length - 1} aria-label={`Move ${o.name} down`}>
                         ↓
                       </button>
-                      <Link href={`/admin/officials/${o.id}`} className={`${s.btn} ${s.small}`}>
+                      <Link href={`/admin/officials/edit?id=${o.id}`} className={`${s.btn} ${s.small}`}>
                         Edit
                       </Link>
                       <DeleteButton collection="officials" slug={o.id} title={o.name} />

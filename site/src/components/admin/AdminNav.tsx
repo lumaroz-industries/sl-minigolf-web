@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { api } from "./client";
+import { can, useUser } from "./data";
 import s from "./admin.module.css";
 import c from "./credits.module.css";
 
-const LINKS = [
+const BASE_LINKS = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/updates", label: "Updates" },
   { href: "/admin/articles", label: "Articles" },
@@ -18,12 +19,16 @@ const LINKS = [
   { href: "/admin/analytics", label: "Analytics" },
   { href: "/admin/help", label: "Help" },
 ];
+const ADMIN_LINKS = [{ href: "/admin/activity", label: "Activity" }];
+const ACCOUNT_LINKS = [{ href: "/admin/accounts", label: "Accounts" }];
 
 export function AdminNav({ signature }: { signature?: { name: string; url?: string } }) {
   const path = usePathname();
+  const user = useUser();
+  const LINKS = [...BASE_LINKS, ...(can(user, "admin") ? ADMIN_LINKS : []), ...ACCOUNT_LINKS];
   const [open, setOpen] = useState(false);
   const signOut = async () => {
-    await api("DELETE", "/api/admin/session");
+    await api("POST", "/api/auth/logout");
     window.location.href = "/admin/login";
   };
   const isCurrent = (href: string) => (href === "/admin" ? path === href : path.startsWith(href));

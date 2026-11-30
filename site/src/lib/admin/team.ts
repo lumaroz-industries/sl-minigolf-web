@@ -1,14 +1,6 @@
 import "server-only";
+import type { TeamMember } from "./team-shared";
 import { getPeopleByIds, getPeopleInstagram, getSiteSettings, getSocialPageContent } from "@/content/repository";
-
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  instagram?: { url: string; handle: string };
-  /** Cut-out photo (from the Social Media page) or the portrait. */
-  photo?: { src: string; width: number; height: number; cutout: boolean };
-}
 
 /** The founder and the website's designer, for credits around the admin. */
 export async function getTeam(): Promise<{ owner: TeamMember; dev: TeamMember }> {
@@ -28,10 +20,5 @@ export async function getTeam(): Promise<{ owner: TeamMember; dev: TeamMember }>
   return { owner: member(owner), dev: member(dev) };
 }
 
-/** Instagram direct-message link for a profile URL. */
-export const dmLink = (url: string) => {
-  const user = new URL(url).pathname.split("/").filter(Boolean)[0];
-  return user ? `https://ig.me/m/${user}` : url;
-};
 
-export const ADMIN_VERSION = "1.0";
+export { dmLink, ADMIN_VERSION, type TeamMember } from "./team-shared";

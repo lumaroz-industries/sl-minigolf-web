@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { slugify } from "@/lib/admin/shared";
-import { previewMarkdown } from "@/app/admin/actions";
+import { previewMarkdown } from "./preview";
 import { todayInIndia } from "./client";
 import { Choice, Field, ImageField, MarkdownField, Section, SlugField, TextArea, TextInput, Toggle, type ImageValue, type Upload } from "./fields";
 import { PublishBar } from "./PublishBar";
@@ -162,7 +162,7 @@ export function UpdateEditor({ initial, body: initialBody, isNew: startsNew, art
         wasDraft={isDraft}
         onSaved={(_slug, draft) => (setIsNew(false), setSlugTouched(true), setSlug(effectiveSlug), setIsDraft(draft))}
         publicPath={(sl) => `/updates/${sl}`}
-        editPath={(sl) => `/admin/updates/${sl}`}
+        editPath={(sl) => `/admin/updates/edit?slug=${sl}`}
       />
     </div>
   );

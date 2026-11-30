@@ -20,7 +20,7 @@ export function DeleteButton({ collection, slug, title, after }: { collection: "
     if (!r.ok) return setError(r.message ?? "Could not delete.");
     ref.current?.close();
     if (after) router.push(after);
-    router.refresh();
+    else window.location.reload();
   }
 
   return (

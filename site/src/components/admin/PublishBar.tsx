@@ -20,7 +20,7 @@ export function PublishBar({
 }: {
   collection: "updates" | "articles" | "gallery" | "players" | "officials";
   /** Returns the request body for the given draft state, or an error message. */
-  build: (draft: boolean) => unknown | string;
+  build: (draft: boolean) => unknown | string | Promise<unknown | string>;
   isNew: boolean;
   wasDraft: boolean;
   publicPath: (slug: string) => string;
@@ -34,9 +34,9 @@ export function PublishBar({
 
   async function save(draft: boolean) {
     setIssues(undefined);
-    const body = build(draft);
-    if (typeof body === "string") return setMsg({ tone: "err", text: body });
     setBusy(true);
+    const body = await build(draft);
+    if (typeof body === "string") return setBusy(false), setMsg({ tone: "err", text: body });
     setMsg({ tone: "info", text: draft ? "Saving draft…" : "Publishing…" });
     const r = await api("PUT", `/api/admin/content/${collection}`, body);
     setBusy(false);

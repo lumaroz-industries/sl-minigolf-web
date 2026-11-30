@@ -1,13 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Stats } from "@/lib/analytics/store";
+/** Numbers from GET /api/admin/analytics. */
+export interface Stats {
+  live: number;
+  liveApp: number;
+  visitors: { day: number; week: number; month: number };
+  views: { day: number; week: number; month: number };
+  app: { users: number; downloads: number; button: number };
+  daily: Array<{ day: string; visitors: number; views: number }>;
+  pages: Array<{ path: string; views: number }>;
+  at: number;
+}
 import { api } from "./client";
 import a from "./analytics.module.css";
 
 type Range = "day" | "week" | "month";
 const RANGES: Array<{ id: Range; label: string }> = [
-  { id: "day", label: "Last 24 hours" },
+  { id: "day", label: "Today" },
   { id: "week", label: "Last 7 days" },
   { id: "month", label: "Last 30 days" },
 ];
@@ -48,7 +58,7 @@ export function AnalyticsBoard({ initial }: { initial: Stats }) {
           <p className={a.label}>Live now</p>
           <p className={a.big}>{fmt(s.live)}</p>
           <p className={a.sub}>
-            {s.live === 1 ? "person" : "people"} on the website in the last 2 minutes{s.liveApp ? ` · ${fmt(s.liveApp)} in the app` : ""}
+            {s.live === 1 ? "person" : "people"} on the website in the last few minutes{s.liveApp ? ` · ${fmt(s.liveApp)} in the app` : ""}
           </p>
         </div>
       </section>
@@ -123,11 +133,7 @@ export function AnalyticsBoard({ initial }: { initial: Stats }) {
         {stale ? " · couldn't refresh, retrying" : ""}. Counts are anonymous: no names or IP addresses are stored.
       </p>
       <p className={a.foot}>
-        Visits are counted here from 30 November 2026. Visits before that are in Vercel Web Analytics:{" "}
-        <a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer" style={{ color: "#e3c27a", textDecoration: "underline" }}>
-          Vercel → the project → Analytics
-        </a>
-        .
+        Visits are counted here since the website moved to Cloudflare. Earlier visits were counted on the old website.
       </p>
     </div>
   );

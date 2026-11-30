@@ -156,7 +156,7 @@ export function PlayerEditor({ initial, isNew: startsNew, districts = [], existi
               <div key={p.slug} className={s.notice} role="status">
                 <b>{p.name} is already added</b> as {CARD_NAMES[p.card ?? "state"]}
                 {p.district ? ` (District: ${p.district})` : ""}. Don&apos;t add them twice: open their profile and set their District instead. Their photo and card stay as they are.{" "}
-                <Link href={`/admin/players/${p.slug}${district ? `?district=${encodeURIComponent(district)}` : ""}`} style={{ color: "var(--gold)", textDecoration: "underline" }}>
+                <Link href={`/admin/players/edit?slug=${p.slug}${district ? `&district=${encodeURIComponent(district)}` : ""}`} style={{ color: "var(--gold)", textDecoration: "underline" }}>
                   {district ? `Add ${p.name.split(" ")[0]} to ${district}` : `Open ${p.name.split(" ")[0]}'s profile`}
                 </Link>
               </div>
@@ -288,7 +288,7 @@ export function PlayerEditor({ initial, isNew: startsNew, districts = [], existi
         wasDraft={isDraft}
         onSaved={(_slug, draft) => (setIsNew(false), setSlugTouched(true), setSlug(effectiveSlug), setIsDraft(draft))}
         publicPath={(sl) => `/players/${sl}`}
-        editPath={(sl) => `/admin/players/${sl}`}
+        editPath={(sl) => `/admin/players/edit?slug=${sl}`}
       />
     </div>
   );

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { cutOut, cutoutImage, toWebp } from "./cutout";
-import { api, uploadPhoto } from "./client";
+import { cutOut, cutoutImage } from "./cutout";
+import { uploadCanvas, uploadPhoto } from "./client";
 import { TextInput, type ImageValue, type Upload } from "./fields";
 import s from "./admin.module.css";
 
@@ -43,9 +43,7 @@ export function CutoutPhotoField({
         const c = cutoutImage(cut);
         setPreview(c.toDataURL("image/webp", 0.85));
         setStatus("Uploading the cut-out…");
-        const blob = await toWebp(c);
-        const q = new URLSearchParams({ collection, slug, name: `${slug}-cutout.webp` });
-        r = await api("POST", `/api/admin/upload?${q}`, blob);
+        r = await uploadCanvas(collection, slug, c, `${slug}-cutout.webp`);
       } catch {
         setError("Couldn't remove the background automatically, so the original photo is used.");
         setPreview(URL.createObjectURL(file));

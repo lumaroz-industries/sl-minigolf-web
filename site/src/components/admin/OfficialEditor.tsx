@@ -106,7 +106,7 @@ export function OfficialEditor({ initial, isNew: startsNew, levels }: { initial:
         wasDraft={isDraft}
         onSaved={(_id, draft) => (setIsNew(false), setIdTouched(true), setId(effectiveId), setIsDraft(draft))}
         publicPath={(sl) => `/officials#official-${sl}`}
-        editPath={(sl) => `/admin/officials/${sl}`}
+        editPath={(sl) => `/admin/officials/edit?id=${sl}`}
       />
     </div>
   );

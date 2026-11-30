@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { api, waitUntilLive } from "./client";
+import { lockProof } from "./data";
 import { LockDialog } from "./LockDialog";
 import s from "./admin.module.css";
 import t from "./international.module.css";
@@ -79,7 +80,7 @@ export function SectionEditor({ section, initial, players, pins: initialPins }: 
 
   async function toggleLock(password: string) {
     const slug = lockFor!;
-    const r = await api("PUT", "/api/admin/locks", { section, key: slug, locked: !isPinned(slug), password });
+    const r = await api("PUT", "/api/admin/locks", { section, key: slug, locked: !isPinned(slug), password: await lockProof(password) });
     if (!r.ok) return r.message ?? "Could not change the lock.";
     setPins((r.pins as Record<string, Record<string, number>>)[section]);
     setLockFor(undefined);

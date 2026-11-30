@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { api, waitUntilLive } from "./client";
+import { lockProof } from "./data";
 import { LockDialog } from "./LockDialog";
 import s from "./admin.module.css";
 import t from "./topSeven.module.css";
@@ -58,7 +59,7 @@ export function TopSevenEditor({ initial, players, pins: initialPins }: { initia
 
   async function toggleLock(password: string) {
     const slot = lockFor!;
-    const r = await api("PUT", "/api/admin/locks", { section: "top-seven", key: slot, locked: !(slot in pins), password });
+    const r = await api("PUT", "/api/admin/locks", { section: "top-seven", key: slot, locked: !(slot in pins), password: await lockProof(password) });
     if (!r.ok) return r.message ?? "Could not change the lock.";
     setPins((r.pins as { "top-seven": Record<string, string> })["top-seven"]);
     setLockFor(undefined);

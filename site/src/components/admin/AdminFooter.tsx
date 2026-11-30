@@ -1,5 +1,5 @@
 import { InstagramHandle } from "@/components/ui/InstagramHandle";
-import { ADMIN_VERSION, type TeamMember } from "@/lib/admin/team";
+import { ADMIN_VERSION, type TeamMember } from "@/lib/admin/team-shared";
 import c from "./credits.module.css";
 
 /** The admin's footer: the same credits as the website footer, plus the admin's own line. */

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { nameFrom, slugify } from "@/lib/admin/shared";
-import { todayInIndia, uploadPhoto } from "./client";
+import { todayInIndia, uploadAlbumPreview, uploadPhoto } from "./client";
 import { Choice, Section, SlugField, TextArea, TextInput, Toggle } from "./fields";
 import { PublishBar } from "./PublishBar";
 import s from "./admin.module.css";
@@ -100,7 +100,7 @@ export function AlbumEditor({ initial, isNew: startsNew, categories }: { initial
   const uploading = photos.some((p) => p.state === "uploading");
   const missingAlt = photos.filter((p) => p.state === "ready" && !p.alt.trim()).length;
 
-  function build(draft: boolean) {
+  async function build(draft: boolean) {
     if (!title.trim()) return "Add the album title.";
     if (!effectiveSlug) return "Add a web address.";
     if (uploading) return "Wait for the photos to finish uploading.";
@@ -108,7 +108,12 @@ export function AlbumEditor({ initial, isNew: startsNew, categories }: { initial
     if (!ready.length) return "Add at least one photo.";
     if (missingAlt) return `Describe every photo before saving (${missingAlt} still empty). Tip: use “Fill empty descriptions”.`;
     const newPhotos = Object.fromEntries(Object.entries(fresh).filter(([k]) => ready.some((p) => p.file === k)));
+    // Link preview: the cover first, then the next three (a larger size of saved photos).
+    const coverFirst = [...ready].sort((a, b) => (a.file === cover ? -1 : b.file === cover ? 1 : 0)).slice(0, 4);
+    const og = await uploadAlbumPreview(coverFirst.map((p) => [(p.thumb ?? "").replace(/-480\.webp$/, "-960.webp"), p.thumb ?? ""]));
+    if (!og.ok) return og.message ?? "Could not build the link preview.";
     return {
+      og: og.blob as string,
       mode: isNew ? "create" : "edit",
       slug: effectiveSlug,
       album: {
@@ -199,7 +204,7 @@ export function AlbumEditor({ initial, isNew: startsNew, categories }: { initial
       </Section>
 
       <PublishBar collection="gallery" build={build} isNew={isNew} wasDraft={isDraft}
-        onSaved={(_slug, draft) => (setIsNew(false), setSlugTouched(true), setSlug(effectiveSlug), setIsDraft(draft))} publicPath={(sl) => `/gallery/${sl}`} editPath={(sl) => `/admin/gallery/${sl}`} />
+        onSaved={(_slug, draft) => (setIsNew(false), setSlugTouched(true), setSlug(effectiveSlug), setIsDraft(draft))} publicPath={(sl) => `/gallery/${sl}`} editPath={(sl) => `/admin/gallery/edit?slug=${sl}`} />
     </div>
   );
 }

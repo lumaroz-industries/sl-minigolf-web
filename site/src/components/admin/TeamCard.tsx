@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { dmLink, type TeamMember } from "@/lib/admin/team";
+import { dmLink, type TeamMember } from "@/lib/admin/team-shared";
 import sc from "@/components/social/Social.module.css";
 import c from "./credits.module.css";
 

@@ -18,16 +18,6 @@ export function PageHead({ kicker, title, lede, action }: { kicker: string; titl
   );
 }
 
-/** Runs a content read and turns setup problems into a readable notice. */
-export async function attempt<T>(fn: () => Promise<T>): Promise<{ data: T; error?: undefined } | { data?: undefined; error: string }> {
-  try {
-    return { data: await fn() };
-  } catch (e) {
-    const m = (e as Error).message;
-    return { error: m === "not-found" ? "The repository or branch was not found — check ADMIN_GITHUB_REPO and ADMIN_GITHUB_BRANCH in Vercel." : m };
-  }
-}
-
 export function SetupNotice({ children }: { children: React.ReactNode }) {
   return <div className={s.notice}>{children}</div>;
 }

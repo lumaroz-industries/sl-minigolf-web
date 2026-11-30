@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { slugify } from "@/lib/admin/shared";
-import { previewMarkdown } from "@/app/admin/actions";
+import { previewMarkdown } from "./preview";
 import { todayInIndia } from "./client";
 import { Choice, Field, ImageField, MarkdownField, Section, SlugField, TextArea, TextInput, Toggle, type ImageValue, type Upload } from "./fields";
 import { PublishBar } from "./PublishBar";
@@ -149,7 +149,7 @@ export function ArticleEditor({
       </Section>
 
       <PublishBar collection="articles" build={build} isNew={isNew} wasDraft={isDraft}
-        onSaved={(_slug, draft) => (setIsNew(false), setSlugTouched(true), setSlug(effectiveSlug), setIsDraft(draft))} publicPath={(sl) => `/articles/${sl}`} editPath={(sl) => `/admin/articles/${sl}`} />
+        onSaved={(_slug, draft) => (setIsNew(false), setSlugTouched(true), setSlug(effectiveSlug), setIsDraft(draft))} publicPath={(sl) => `/articles/${sl}`} editPath={(sl) => `/admin/articles/edit?slug=${sl}`} />
     </div>
   );
 }
