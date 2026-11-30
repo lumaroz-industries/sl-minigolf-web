@@ -90,6 +90,13 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
   // starting up must not count as "already interacted" and skip the screen.
   useLayoutEffect(() => {
     if (!home || gone || entered) return;
+    // Enter was tapped while the page was still starting up (remembered by the inline script below): start now.
+    const w = window as Window & { __slEnter?: boolean };
+    if (w.__slEnter) {
+      w.__slEnter = false;
+      enter();
+      return;
+    }
     const active = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive;
     if ((run > 0 && active) || !isSoundOn() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) begin();
     else document.documentElement.dataset.siteIntro = "gate";
@@ -98,6 +105,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
 
   /** The tap on Enter: start the sound inside the tap (so the browser allows it), then the acts. */
   function enter() {
+    (window as Window & { __slEnter?: boolean }).__slEnter = false;
     if (isSoundOn())
       try {
         const a = new IntroAudio();
@@ -188,7 +196,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
   return (
     <>
       {/* Hides the overlay before first paint on every page except the homepage. */}
-      <script dangerouslySetInnerHTML={{ __html: `if(location.pathname!=="/")document.documentElement.dataset.siteIntro="skip"` }} />
+      <script dangerouslySetInnerHTML={{ __html: `if(location.pathname!=="/")document.documentElement.dataset.siteIntro="skip";else document.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest("[data-enter]")&&!document.querySelector("[data-entered]"))window.__slEnter=true},true)` }} />
       <div
         key={run}
         ref={root}
@@ -221,7 +229,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
             </div>
             <p className={s.legend}>Super Legends · Mini Golf Association</p>
             <div className={s.slot}>
-              <button type="button" className={s.enterBtn} autoFocus={!entered} tabIndex={entered ? -1 : 0} onClick={(e) => (e.stopPropagation(), enter())}>
+              <button type="button" data-enter="" className={s.enterBtn} autoFocus={!entered} tabIndex={entered ? -1 : 0} onClick={(e) => (e.stopPropagation(), enter())}>
                 <span>Enter</span>
                 <span className={s.enterIcon}>
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
