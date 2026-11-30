@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { AdminIntro } from "@/components/admin/AdminIntro";
+import { AppUpdateBanner } from "@/components/app/AppUpdateBanner";
 import { getPeopleByIds, getPeopleStyle, getSiteSettings } from "@/content/repository";
 import s from "@/components/admin/admin.module.css";
 
@@ -27,6 +28,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className={s.shell}>
       <AdminIntro people={people} />
       {children}
+      <AppUpdateBanner />
     </div>
   );
 }

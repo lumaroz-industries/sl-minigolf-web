@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/nav/SiteHeader";
 import { SiteFooter } from "@/components/footer/SiteFooter";
+import { AppUpdateBanner } from "@/components/app/AppUpdateBanner";
 import { getActiveSocialLinks, getPeopleByIds, getPeopleInstagram, getPeopleStyle, getSiteSettings } from "@/content/repository";
 import { getBaseUrl } from "@/lib/site-url";
 import { SiteIntro, type IntroPerson } from "@/sections/home/SiteIntro";
@@ -53,6 +54,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         {children}
       </main>
       <SiteFooter />
+      <AppUpdateBanner />
     </>
   );
 }

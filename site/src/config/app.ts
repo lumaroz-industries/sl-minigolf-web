@@ -4,5 +4,8 @@
  * Update APP_APK_URL when a new release is published; every download button
  * goes through /download (src/app/download), which counts it and redirects here.
  */
-export const APP_APK_URL = "https://github.com/lumaroz-industries/sl-mini-golf-association/releases/download/sl-app-v2/SL-Mini-Golf.apk";
+export const APP_APK_URL = "https://github.com/lumaroz-industries/sl-mini-golf-association/releases/download/sl-app-v3/SL-Mini-Golf.apk";
 export const APP_DOWNLOAD_PATH = "/download";
+
+/** The SL Admin app (also a Trusted Web Activity), from the "SL Admin APK" GitHub Action. */
+export const ADMIN_APK_URL = "https://github.com/lumaroz-industries/sl-mini-golf-association/releases/download/sl-admin-v5/SL-Admin.apk";
