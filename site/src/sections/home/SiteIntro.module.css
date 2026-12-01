@@ -23,7 +23,7 @@
   cursor: pointer;
   contain: strict;
   isolation: isolate;
-  /* Safety net: if scripts never run, get out of the way after 13 s. */
+  /* Safety net, only if scripts never run: get out of the way after 13 s. */
   animation: late 0.7s var(--ease-io) 13s forwards;
 }
 
@@ -36,8 +36,10 @@
   overflow: hidden;
 }
 
-.intro[data-entered] {
-  animation: late 0.7s var(--ease-io) 14s forwards;
+/* Scripts are running (the intro set data-site-intro): no safety net. The
+   intro leaves on its own timer, and waiting on the Enter screen is fine. */
+:global(html[data-site-intro]) .intro:not([data-leave]) {
+  animation: none;
 }
 
 .intro[data-leave],
