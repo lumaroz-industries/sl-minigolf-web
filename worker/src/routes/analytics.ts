@@ -7,7 +7,7 @@ import type { Env } from "../index";
 import { requireUser } from "../auth";
 import { body, istDay, json } from "../http";
 
-export const APK_URL = "https://github.com/lumaroz-industries/sl-mini-golf-association/releases/download/sl-app-v3/SL-Mini-Golf.apk";
+export const APK_URL = "https://github.com/lumaroz-industries/sl-mini-golf-association/releases/download/sl-app-v4/SL-Mini-Golf.apk";
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp|python|curl|wget|httpclient/i;
 const LIVE_MS = 3 * 60_000; // pages ping every 90 s while visible
 
