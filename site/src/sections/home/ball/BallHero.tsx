@@ -53,6 +53,27 @@ const fade = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
+/** The opening intro (Enter screen or acts) is on, or about to be (home, not yet decided). */
+const introOn = () => {
+  const v = document.documentElement.dataset.siteIntro;
+  return v !== "done" && v !== "skip" && location.pathname === "/";
+};
+
+/** Runs once the intro has finished (its event, or its "done" mark, whichever comes first). */
+function afterIntro(fn: () => void) {
+  let fired = false;
+  const run = () => {
+    if (fired) return;
+    fired = true;
+    window.removeEventListener("sl-intro-done", run);
+    mo.disconnect();
+    fn();
+  };
+  const mo = new MutationObserver(() => !introOn() && run());
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-intro"] });
+  window.addEventListener("sl-intro-done", run, { once: true });
+}
+
 export function BallHero({
   hero,
   intro,
@@ -148,7 +169,7 @@ export function BallHero({
         const pause = () =>
           new Promise<void>((resolve) => {
             const next = () => setTimeout(resolve, 0);
-            if (document.documentElement.dataset.siteIntro === "play") window.addEventListener("sl-intro-done", next, { once: true });
+            if (introOn()) afterIntro(next);
             else requestAnimationFrame(next);
           });
         scene = new BallScene({ canvas: cv, light, onEvent: (e) => audio?.event(e), pause });
@@ -181,7 +202,10 @@ export function BallHero({
           }
         };
         // Let the opening intro have the graphics card to itself first.
-        if (document.documentElement.dataset.siteIntro === "play") window.addEventListener("sl-intro-done", go, { once: true });
+        // Wait for the Enter screen and the intro to finish: otherwise (where the
+        // browser allows sound without a tap, as in the app) the wind plays
+        // behind the Enter screen and mixes with the intro.
+        if (introOn()) afterIntro(go);
         else go();
       } catch (err) {
         console.error("Hero animation unavailable:", err);
