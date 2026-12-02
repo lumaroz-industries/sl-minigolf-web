@@ -8,6 +8,8 @@ import styles from "./Directory.module.css";
 
 /** Players shown at first, and added each time the end of the list comes near. */
 const BATCH = 40;
+/** Two players who always appear next to each other, in this order. */
+const PAIR = ["suyash-lahane", "supriya-katekar"] as const;
 
 export interface DirectoryPlayer {
   slug: string;
@@ -58,7 +60,13 @@ export function PlayerDirectory({ players, heading, intro, kicker, emptyHeading,
       gold: (x, y) => (y.medals.gold ?? 0) - (x.medals.gold ?? 0) || y.total - x.total || x.name.localeCompare(y.name),
       recent: (x, y) => latest(y) - latest(x) || x.name.localeCompare(y.name),
     };
-    return list.sort(by[sort]);
+    list.sort(by[sort]);
+    // Requested by the founder: these two cards always sit side by side, Suyash first.
+    // The player in Suyash's way trades places with him, so everyone else keeps their spot.
+    const a = list.findIndex((p) => p.slug === PAIR[0]);
+    const b = list.findIndex((p) => p.slug === PAIR[1]);
+    if (a >= 0 && b > 0 && a !== b - 1) [list[a], list[b - 1]] = [list[b - 1], list[a]];
+    return list;
   }, [players, q, level, gender, sort]);
 
   const filtered = q || level !== "all" || gender !== "all";
