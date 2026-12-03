@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import t from "./ContactSwitch.module.css";
 
 /**
  * The Contact page's two ways in, as two big buttons right under the title
  * (nothing chosen at first): Business email, or Get added to the website.
- * The chosen form opens below them.
+ * The chosen form opens below them. /contact#join and /contact#business open
+ * that form directly (used by the bio link page and shared links).
  */
 export function ContactSwitch({ header, business, join }: { header: React.ReactNode; business: React.ReactNode; join: React.ReactNode }) {
   const [tab, setTab] = useState<"business" | "join" | null>(null);
@@ -16,6 +17,15 @@ export function ContactSwitch({ header, business, join }: { header: React.ReactN
     // Bring the form into view (mainly for phones, where it opens below the buttons).
     requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
+  useEffect(() => {
+    const open = () => {
+      const h = window.location.hash.slice(1);
+      if (h === "join" || h === "business") choose(h);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
   return (
     <>
       <div className={t.top}>
