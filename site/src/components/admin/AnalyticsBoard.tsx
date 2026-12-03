@@ -8,10 +8,13 @@ export interface Stats {
   visitors: { day: number; week: number; month: number };
   views: { day: number; week: number; month: number };
   app: { users: number; downloads: number; button: number };
+  /** The bio link page (/links): different people, and how many times it was opened. */
+  links?: { people: Period; opens: Period };
   daily: Array<{ day: string; visitors: number; views: number }>;
   pages: Array<{ path: string; views: number }>;
   at: number;
 }
+type Period = { day: number; week: number; month: number; total: number };
 import { api } from "./client";
 import a from "./analytics.module.css";
 
@@ -23,7 +26,7 @@ const RANGES: Array<{ id: Range; label: string }> = [
 ];
 
 const fmt = (n: number) => n.toLocaleString("en-IN");
-const PAGE_NAMES: Record<string, string> = { "/": "Home", "/players": "Players", "/officials": "Officials", "/articles": "Articles", "/updates": "Updates", "/gallery": "Gallery", "/social-media": "Social Media", "/contact": "Contact" };
+const PAGE_NAMES: Record<string, string> = { "/links": "Bio link", "/": "Home", "/players": "Players", "/officials": "Officials", "/articles": "Articles", "/updates": "Updates", "/gallery": "Gallery", "/social-media": "Social Media", "/contact": "Contact" };
 const pageName = (p: string) => PAGE_NAMES[p] ?? p;
 
 /** The Analytics page's numbers, refreshed every 15 seconds. */
@@ -79,6 +82,33 @@ export function AnalyticsBoard({ initial }: { initial: Stats }) {
           Opened the app: phones that have opened the app, each counted once, however often it's opened or updated (counting restarted on 3 Dec 2026). APK downloads: every download of the app's file since the first release, counted by GitHub.
         </p>
       </section>
+
+      {s.links && (
+        <section className={`${a.card} ${a.bio}`}>
+          <p className={a.label}>Bio link · /links</p>
+          <p className={a.sub}>People who opened the Instagram bio link page</p>
+          <dl className={a.bioGrid}>
+            {(
+              [
+                ["Today", "day"],
+                ["Last 7 days", "week"],
+                ["Last 30 days", "month"],
+                ["All time", "total"],
+              ] as const
+            ).map(([label, k]) => (
+              <div key={k}>
+                <dt>{label}</dt>
+                <dd>
+                  <b>{fmt(s.links!.people[k])}</b>
+                  <span>
+                    {fmt(s.links!.opens[k])} {s.links!.opens[k] === 1 ? "open" : "opens"}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <section className={`${a.card} ${a.visits}`}>
         <div className={a.tabs} role="tablist" aria-label="Period">

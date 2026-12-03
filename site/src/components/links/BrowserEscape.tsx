@@ -22,6 +22,8 @@ export function BrowserEscape() {
         sessionStorage.setItem("sl-escaped", "1");
       } catch {}
       const url = new URL(location.href);
+      // Marks the copy that opens in Chrome, so the same person isn't counted twice.
+      url.searchParams.set("via", "instagram");
       const fallback = encodeURIComponent(url.toString());
       location.href = `intent://${url.host}${url.pathname}${url.search}#Intent;scheme=https;S.browser_fallback_url=${fallback};end`;
       return;

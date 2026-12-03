@@ -41,6 +41,7 @@ export async function analytics(req: Request, env: Env, path: string): Promise<R
     }
     await env.DB.batch([
       ...(app ? [device] : []),
+      ...(page === "/links" ? [env.DB.prepare("insert or ignore into link_visits (day, vid) values (?, ?)").bind(day, vid)] : []),
       env.DB.prepare("insert into visits (day, vid, app) values (?, ?, ?) on conflict(day, vid) do update set app = max(app, excluded.app)").bind(day, vid, app),
       env.DB.prepare("insert into page_views (day, path, views) values (?, ?, 1) on conflict(day, path) do update set views = views + 1").bind(day, page),
       env.DB.prepare("insert into live (vid, seen_at, app) values (?, ?, ?) on conflict(vid) do update set seen_at = excluded.seen_at, app = excluded.app").bind(vid, now, app),
@@ -110,13 +111,15 @@ async function githubDownloads(env: Env): Promise<number> {
   }
 }
 
+type Period = { day: number; week: number; month: number; total: number };
+
 /** The admin's Analytics numbers (same shape as the old site's). */
 async function stats(env: Env) {
   const now = Date.now();
   const day = (n: number) => istDay(now - n * 86400_000);
   const since = { day: day(0), week: day(6), month: day(29) };
   const one = (sql: string, ...args: unknown[]) => env.DB.prepare(sql).bind(...args);
-  const [live, visitors, views, perDay, viewsPerDay, pages, app, downloads] = await env.DB.batch([
+  const [live, visitors, views, perDay, viewsPerDay, pages, app, downloads, linkPeople, linkOpens] = await env.DB.batch([
     one("select count(*) as n, coalesce(sum(app), 0) as app from live where seen_at > ?", now - LIVE_MS),
     one(
       `select count(distinct case when day >= ?1 then vid end) as day, count(distinct case when day >= ?2 then vid end) as week, count(distinct vid) as month
@@ -129,6 +132,16 @@ async function stats(env: Env) {
     one("select path, sum(views) as views from page_views where day >= ? group by path order by views desc limit 12", since.week),
     one("select count(*) as users from app_devices"),
     one("select coalesce(sum(count), 0) as total from downloads"),
+    one(
+      `select count(distinct case when day >= ?1 then vid end) as day, count(distinct case when day >= ?2 then vid end) as week,
+              count(distinct case when day >= ?3 then vid end) as month, count(distinct vid) as total from link_visits`,
+      since.day, since.week, since.month,
+    ),
+    one(
+      `select coalesce(sum(case when day >= ?1 then views end), 0) as day, coalesce(sum(case when day >= ?2 then views end), 0) as week,
+              coalesce(sum(case when day >= ?3 then views end), 0) as month, coalesce(sum(views), 0) as total from page_views where path = '/links'`,
+      since.day, since.week, since.month,
+    ),
   ]);
   const v = new Map((perDay.results as Array<{ day: string; visitors: number }>).map((r) => [r.day, r.visitors]));
   const pv = new Map((viewsPerDay.results as Array<{ day: string; views: number }>).map((r) => [r.day, r.views]));
@@ -141,6 +154,7 @@ async function stats(env: Env) {
     visitors: visitors.results[0] as { day: number; week: number; month: number },
     views: views.results[0] as { day: number; week: number; month: number },
     app: { users: (app.results[0] as { users: number }).users, downloads: Math.max(await githubDownloads(env), button), button },
+    links: { people: linkPeople.results[0] as Period, opens: linkOpens.results[0] as Period },
     daily,
     pages: pages.results as Array<{ path: string; views: number }>,
     at: now,

@@ -58,6 +58,8 @@ function send(kind: "view" | "ping", path: string) {
 export function Tracker() {
   const path = usePathname();
   useEffect(() => {
+    // The bio link page reopened in Chrome after leaving Instagram's browser: already counted there.
+    if (new URLSearchParams(window.location.search).get("via") === "instagram") return;
     send("view", path);
   }, [path]);
   useEffect(() => {
