@@ -6,7 +6,7 @@ Cloudflare. The **old** site keeps running untouched until the switch:
 - Old code: `lumaroz-industries/sl-mini-golf-association` (Next.js 16 on Vercel,
   content as JSON/Markdown in `src/content/sources/local`, admin commits to
   GitHub). Live at https://sl-mini-golf-association.vercel.app
-- New code: this repo, private. Live (not public yet) at https://sl-minigolf.sl-minigolf-association.workers.dev
+- New code: this repo, private. Live (not public yet) at https://sl.minigolf-association.workers.dev
 
 **Never change the old repo's `main` in ways that break the live site** until
 the switch. Copy what is worth keeping from it into this repo.
