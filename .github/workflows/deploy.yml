@@ -90,6 +90,11 @@ jobs:
         run: npx wrangler deploy
         working-directory: worker
 
+      # The old address now only redirects to the new one (same page).
+      - name: Old address redirect
+        run: npx wrangler deploy --config ../redirect/wrangler.json
+        working-directory: worker
+
       # Optional secrets (add them in GitHub → Settings → Secrets → Actions):
       #   DISPATCH_TOKEN  – lets the admin start this workflow (publish → live)
       #   RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL – contact form email
