@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { ADMIN_DOWNLOAD_PATH } from "@/config/app";
 import { api } from "./client";
 import { can, useUser } from "./data";
 import s from "./admin.module.css";
@@ -83,6 +84,9 @@ export function AdminNav({ signature }: { signature?: { name: string; url?: stri
           </Link>
         ))}
         <div className={s.menuEnd}>
+          <a href={ADMIN_DOWNLOAD_PATH} className={`${s.btn} ${s.small}`}>
+            Get the admin app ↓
+          </a>
           <a href="/" target="_blank" rel="noreferrer" className={`${s.btn} ${s.small}`}>
             View site ↗
           </a>
@@ -92,6 +96,9 @@ export function AdminNav({ signature }: { signature?: { name: string; url?: stri
         </div>
       </nav>
       <div className={s.barEnd}>
+        <a href={ADMIN_DOWNLOAD_PATH} className={`${s.btn} ${s.small}`} title="Download the SL Admin Android app">
+          Admin app ↓
+        </a>
         <a href="/" target="_blank" rel="noreferrer" className={`${s.btn} ${s.small}`}>
           View site ↗
         </a>

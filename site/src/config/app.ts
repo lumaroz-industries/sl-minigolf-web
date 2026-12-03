@@ -1,11 +1,9 @@
 /**
- * The Android app (a Trusted Web Activity of this website), built by the
- * "SL website app" GitHub Action and published as a GitHub release.
- * Update APP_APK_URL when a new release is published; every download button
- * goes through /download (src/app/download), which counts it and redirects here.
+ * The Android apps (Trusted Web Activities of this website), built by GitHub
+ * Actions and published as GitHub releases. Both links go through the Worker,
+ * which always redirects to the newest release, so a new version needs no change here.
  */
-export const APP_APK_URL = "https://github.com/lumaroz-industries/sl-mini-golf-association/releases/download/sl-app-v4/SL-Mini-Golf.apk";
 export const APP_DOWNLOAD_PATH = "/download";
 
-/** The SL Admin app (also a Trusted Web Activity), from the "SL Admin APK" GitHub Action. */
-export const ADMIN_APK_URL = "https://github.com/lumaroz-industries/sl-mini-golf-association/releases/download/sl-admin-v5/SL-Admin.apk";
+/** The SL Admin app: the newest SL Admin APK. */
+export const ADMIN_DOWNLOAD_PATH = "/download/admin";

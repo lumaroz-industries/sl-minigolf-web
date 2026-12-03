@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ADMIN_APK_URL, APP_DOWNLOAD_PATH } from "@/config/app";
+import { ADMIN_DOWNLOAD_PATH, APP_DOWNLOAD_PATH } from "@/config/app";
 import s from "./AppUpdateBanner.module.css";
 
 const KEY = "sl-app-update";
@@ -41,7 +41,7 @@ export function AppUpdateBanner() {
         <b>New version of the {kind === "admin" ? "SL Admin" : "SL Mini Golf"} app</b>
         <span>Install it over this one — nothing to uninstall, nothing lost.</span>
       </div>
-      <a className={s.go} href={kind === "admin" ? ADMIN_APK_URL : APP_DOWNLOAD_PATH}>
+      <a className={s.go} href={kind === "admin" ? ADMIN_DOWNLOAD_PATH : APP_DOWNLOAD_PATH}>
         Update
       </a>
       <button type="button" className={s.x} onClick={close} aria-label="Not now">
