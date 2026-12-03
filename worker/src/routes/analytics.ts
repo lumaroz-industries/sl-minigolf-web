@@ -29,12 +29,18 @@ export async function analytics(req: Request, env: Env, path: string): Promise<R
     if (!vid || !page || page.startsWith("/admin")) return new Response(null, { status: 204 });
     const app = b?.a === true ? 1 : 0;
     const now = Date.now();
+    const day = istDay();
+    // Each phone that opens the app is counted once, forever.
+    const device = env.DB.prepare("insert or ignore into app_devices (vid, first_day) values (?, ?)").bind(vid, day);
     if (b?.k === "ping") {
-      await env.DB.prepare("insert into live (vid, seen_at, app) values (?, ?, ?) on conflict(vid) do update set seen_at = excluded.seen_at, app = excluded.app").bind(vid, now, app).run();
+      await env.DB.batch([
+        env.DB.prepare("insert into live (vid, seen_at, app) values (?, ?, ?) on conflict(vid) do update set seen_at = excluded.seen_at, app = excluded.app").bind(vid, now, app),
+        ...(app ? [device] : []),
+      ]);
       return new Response(null, { status: 204 });
     }
-    const day = istDay();
     await env.DB.batch([
+      ...(app ? [device] : []),
       env.DB.prepare("insert into visits (day, vid, app) values (?, ?, ?) on conflict(day, vid) do update set app = max(app, excluded.app)").bind(day, vid, app),
       env.DB.prepare("insert into page_views (day, path, views) values (?, ?, 1) on conflict(day, path) do update set views = views + 1").bind(day, page),
       env.DB.prepare("insert into live (vid, seen_at, app) values (?, ?, ?) on conflict(vid) do update set seen_at = excluded.seen_at, app = excluded.app").bind(vid, now, app),
@@ -121,7 +127,7 @@ async function stats(env: Env) {
     one("select day, count(*) as visitors from visits where day >= ? group by day", since.month),
     one("select day, sum(views) as views from page_views where day >= ? group by day", since.month),
     one("select path, sum(views) as views from page_views where day >= ? group by path order by views desc limit 12", since.week),
-    one("select count(distinct vid) as users from visits where app = 1"),
+    one("select count(*) as users from app_devices"),
     one("select coalesce(sum(count), 0) as total from downloads"),
   ]);
   const v = new Map((perDay.results as Array<{ day: string; visitors: number }>).map((r) => [r.day, r.visitors]));

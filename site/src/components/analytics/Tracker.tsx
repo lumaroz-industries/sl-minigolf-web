@@ -17,11 +17,24 @@ function visitorId(): string {
   }
 }
 
-/** Opened inside the Android app (standalone display, or launched by the app). */
+/**
+ * Opened inside the public Android app. Any one of these is enough, and the answer
+ * is kept for the whole visit (the app shares storage with Chrome, so it can't be
+ * kept longer without counting Chrome visits as the app):
+ * - ?source=app: the app's start address (app version 6 and later)
+ * - ?app-update=site: an old copy of the app, sent on by the old address
+ * - launched by the app (referrer android-app://com.slminigolfassociation.app)
+ * - the app's full-screen display
+ */
 function inApp(): boolean {
   try {
     if (sessionStorage.getItem("sl-app")) return true;
-    const app = window.matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
+    const q = new URLSearchParams(window.location.search);
+    const app =
+      q.get("source") === "app" ||
+      q.get("app-update") === "site" ||
+      document.referrer.startsWith("android-app://com.slminigolfassociation.app") ||
+      window.matchMedia("(display-mode: standalone)").matches;
     if (app) sessionStorage.setItem("sl-app", "1");
     return app;
   } catch {

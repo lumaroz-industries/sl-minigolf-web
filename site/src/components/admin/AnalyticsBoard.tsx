@@ -65,8 +65,6 @@ export function AnalyticsBoard({ initial }: { initial: Stats }) {
 
       <section className={`${a.card} ${a.app}`}>
         <p className={a.label}>Android app</p>
-        <p className={a.big}>{fmt(Math.max(s.app.users, s.app.downloads))}</p>
-        <p className={a.sub}>people with the app</p>
         <dl className={a.split}>
           <div>
             <dt>Opened the app</dt>
@@ -78,7 +76,7 @@ export function AnalyticsBoard({ initial }: { initial: Stats }) {
           </div>
         </dl>
         <p className={a.note}>
-          Downloads are every download of the APK since the first release (counted by GitHub){s.app.button ? `; ${fmt(s.app.button)} of them from the website's buttons since analytics began` : ""}. People who already had the app are counted under “Opened the app” the first time they open it after analytics began.
+          Opened the app: phones that have opened the app, each counted once, however often it's opened or updated (counting restarted on 3 Dec 2026). APK downloads: every download of the app's file since the first release, counted by GitHub.
         </p>
       </section>
 
