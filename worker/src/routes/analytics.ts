@@ -41,7 +41,7 @@ export async function analytics(req: Request, env: Env, path: string): Promise<R
     }
     await env.DB.batch([
       ...(app ? [device] : []),
-      ...(page === "/links" ? [env.DB.prepare("insert or ignore into link_visits (day, vid) values (?, ?)").bind(day, vid)] : []),
+      ...(page === "/links" ? [env.DB.prepare("insert into link_visits (day, vid, opens) values (?, ?, 1) on conflict(day, vid) do update set opens = opens + 1").bind(day, vid)] : []),
       env.DB.prepare("insert into visits (day, vid, app) values (?, ?, ?) on conflict(day, vid) do update set app = max(app, excluded.app)").bind(day, vid, app),
       env.DB.prepare("insert into page_views (day, path, views) values (?, ?, 1) on conflict(day, path) do update set views = views + 1").bind(day, page),
       env.DB.prepare("insert into live (vid, seen_at, app) values (?, ?, ?) on conflict(vid) do update set seen_at = excluded.seen_at, app = excluded.app").bind(vid, now, app),
@@ -138,8 +138,8 @@ async function stats(env: Env) {
       since.day, since.week, since.month,
     ),
     one(
-      `select coalesce(sum(case when day >= ?1 then views end), 0) as day, coalesce(sum(case when day >= ?2 then views end), 0) as week,
-              coalesce(sum(case when day >= ?3 then views end), 0) as month, coalesce(sum(views), 0) as total from page_views where path = '/links'`,
+      `select coalesce(sum(case when day >= ?1 then opens end), 0) as day, coalesce(sum(case when day >= ?2 then opens end), 0) as week,
+              coalesce(sum(case when day >= ?3 then opens end), 0) as month, coalesce(sum(opens), 0) as total from link_visits`,
       since.day, since.week, since.month,
     ),
   ]);
