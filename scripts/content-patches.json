@@ -601,5 +601,27 @@
         ]
       }
     }
+  },
+  {
+    "once": "update-nagpur-championships-2026-1",
+    "why": "Updates: 12th Maharashtra State Minigolf Championship and State Level School Minigolf Championship 2026–27",
+    "create": [
+      {
+        "path": "src/content/sources/local/updates/12th-maharashtra-state-minigolf-championship-2026-27.md",
+        "from": "updates/12th-maharashtra-state-minigolf-championship-2026-27.md"
+      },
+      {
+        "path": "src/content/sources/local/updates/state-level-school-minigolf-championship-2026-27.md",
+        "from": "updates/state-level-school-minigolf-championship-2026-27.md"
+      },
+      {
+        "path": "public/updates/12th-maharashtra-state-minigolf-championship-2026-27/poster.webp",
+        "from": "updates/12th-maharashtra-state-minigolf-championship-2026-27/poster.webp"
+      },
+      {
+        "path": "public/updates/state-level-school-minigolf-championship-2026-27/poster.webp",
+        "from": "updates/state-level-school-minigolf-championship-2026-27/poster.webp"
+      }
+    ]
   }
 ]

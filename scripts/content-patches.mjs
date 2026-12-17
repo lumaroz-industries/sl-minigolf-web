@@ -34,7 +34,7 @@ const parentAndKey = (obj, dotted) => {
   return [keys.length ? at(obj, keys.join(".")) : obj, last];
 };
 const q = (s) => `'${String(s).replace(/'/g, "''")}'`;
-const MIME = { json: "application/json", webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" };
+const MIME = { json: "application/json", md: "text/markdown; charset=utf-8", webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" };
 const SAFE = /^(src\/content\/sources\/local|public)\/[A-Za-z0-9._/-]+$/;
 const exists = async (p) => (await query("select 1 as x from files where path = ?", [p]))[0].results.length > 0;
 const nextCommit = async () => (await query("select coalesce(max(id), 0) + 1 as id from commits"))[0].results[0].id;
