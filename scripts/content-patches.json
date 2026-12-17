@@ -545,5 +545,45 @@
     "set": {
       "district": "Nagpur"
     }
+  },
+  {
+    "once": "district-jalgaon-1",
+    "why": "Add Jalgaon to Players by district",
+    "path": "src/content/sources/local/districts.json",
+    "addToListBy": {
+      "districts": {
+        "key": "slug",
+        "items": [
+          {
+            "slug": "jalgaon",
+            "name": "Jalgaon"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "once": "district-jalgaon-dhruv-patil-1",
+    "why": "Dhruv Patil: district Jalgaon",
+    "path": "src/content/sources/local/players/dhruv-patil.json",
+    "set": {
+      "district": "Jalgaon"
+    }
+  },
+  {
+    "once": "district-jalgaon-lucky-mahendra-sain-1",
+    "why": "Lucky Mahendra Sain: district Jalgaon",
+    "path": "src/content/sources/local/players/lucky-mahendra-sain.json",
+    "set": {
+      "district": "Jalgaon"
+    }
+  },
+  {
+    "once": "district-jalgaon-swayam-khadke-1",
+    "why": "Swayam Khadke: district Jalgaon",
+    "path": "src/content/sources/local/players/swayam-khadke.json",
+    "set": {
+      "district": "Jalgaon"
+    }
   }
 ]
