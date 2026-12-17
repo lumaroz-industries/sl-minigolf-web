@@ -1,7 +1,7 @@
 /*
  * Players page sections. Each section has its own ground so they never blend:
  * Top 7 on warm gold, International on deep night-blue, National on India's
- * green, Districts on saffron-maroon, the directory on obsidian. Backgrounds
+ * green, State on Maharashtra emerald, Districts on saffron-maroon, the directory on obsidian. Backgrounds
  * are static gradients (painted once); sections off screen are skipped
  * (content-visibility).
  */
@@ -47,6 +47,12 @@
   inset: -1px 0 auto;
   height: 3px;
   background: linear-gradient(90deg, #ff9933 0 33.3%, #f2efe8 33.3% 66.6%, #138808 66.6%);
+}
+
+.section[data-theme="state"] {
+  --glow: 0 168 107;
+  --base: #06100b;
+  --accent: #5fd6a0;
 }
 
 .section[data-theme="districts"] {

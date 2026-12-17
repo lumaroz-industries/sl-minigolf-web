@@ -7,6 +7,7 @@ import { SectionEditor } from "./SectionEditor";
 const TEXT = {
   international: { title: "International players", where: "below the Top 7" },
   national: { title: "National players", where: "below the International players" },
+  state: { title: "State players", where: "below the National players" },
 } as const;
 
 interface SectionData {
@@ -15,8 +16,8 @@ interface SectionData {
   pins: Record<string, Record<string, number>>;
 }
 
-/** The admin page for one level section (International or National players). */
-export function SectionPage({ section }: { section: "international" | "national" }) {
+/** The admin page for one level section (International, National or State players). */
+export function SectionPage({ section }: { section: "international" | "national" | "state" }) {
   const r = useLoad(() => read<SectionData>("section", { section }), [section]);
   const tx = TEXT[section];
   return (

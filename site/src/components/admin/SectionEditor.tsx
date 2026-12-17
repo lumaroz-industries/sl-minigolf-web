@@ -31,9 +31,9 @@ const initials = (name: string) =>
  * reorder. A player can be locked at their position with the lock password:
  * they then stay there while everyone else moves around them.
  */
-const LABEL = { international: "International", national: "National" } as const;
+const LABEL = { international: "International", national: "National", state: "State" } as const;
 
-export function SectionEditor({ section, initial, players, pins: initialPins }: { section: "international" | "national"; initial: string[]; players: IntlPlayer[]; pins: Record<string, number> }) {
+export function SectionEditor({ section, initial, players, pins: initialPins }: { section: "international" | "national" | "state"; initial: string[]; players: IntlPlayer[]; pins: Record<string, number> }) {
   const label = LABEL[section];
   const [list, setList] = useState(initial);
   const [pins, setPins] = useState(initialPins);

@@ -1,0 +1,20 @@
+{
+  "slug": "gargee-thipe",
+  "name": "Gargee Thipe",
+  "gender": "female",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/gargee-thipe/photo.webp",
+    "alt": "Gargee Thipe",
+    "width": 590,
+    "height": 787
+  },
+  "medals": {
+    "gold": 2,
+    "silver": 1,
+    "bronze": 0
+  },
+  "results": [],
+  "draft": false
+}

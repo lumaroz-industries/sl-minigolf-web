@@ -1,0 +1,20 @@
+{
+  "slug": "shrawani-darekar",
+  "name": "Shrawani Darekar",
+  "gender": "female",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/shrawani-darekar/photo.webp",
+    "alt": "Shrawani Darekar",
+    "width": 720,
+    "height": 960
+  },
+  "medals": {
+    "gold": 2,
+    "silver": 0,
+    "bronze": 0
+  },
+  "results": [],
+  "draft": false
+}

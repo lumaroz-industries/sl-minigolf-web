@@ -1,0 +1,20 @@
+{
+  "slug": "amish-sheikh",
+  "name": "Amish Sheikh",
+  "gender": "male",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/amish-sheikh/photo.webp",
+    "alt": "Amish Sheikh",
+    "width": 590,
+    "height": 787
+  },
+  "medals": {
+    "gold": 3,
+    "silver": 1,
+    "bronze": 1
+  },
+  "results": [],
+  "draft": false
+}

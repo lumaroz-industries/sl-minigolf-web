@@ -91,3 +91,60 @@
   color: var(--fg-subtle);
   max-width: 70ch;
 }
+
+/* Under the Top 7: one button per section below (International, National, State, District). */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.jumpLink {
+  --c: 227 194 122;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--c) / 0.45);
+  background: rgb(var(--c) / 0.08);
+  color: #f4efe4;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.jumpLink span {
+  color: rgb(var(--c));
+  transition: transform 0.2s ease;
+}
+
+.jumpLink:hover,
+.jumpLink:focus-visible {
+  background: rgb(var(--c) / 0.18);
+  border-color: rgb(var(--c) / 0.8);
+}
+
+.jumpLink:hover span {
+  transform: translateY(2px);
+}
+
+.jumpLink[data-theme="international"] { --c: 150 190 240; }
+.jumpLink[data-theme="national"] { --c: 255 153 51; }
+.jumpLink[data-theme="state"] { --c: 70 200 140; }
+.jumpLink[data-theme="districts"] { --c: 240 140 100; }
+
+@media (max-width: 480px) {
+  .jump {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .jumpLink {
+    justify-content: center;
+  }
+}

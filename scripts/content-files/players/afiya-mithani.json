@@ -1,0 +1,20 @@
+{
+  "slug": "afiya-mithani",
+  "name": "Afiya Mithani",
+  "gender": "female",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/afiya-mithani/photo.webp",
+    "alt": "Afiya Mithani",
+    "width": 590,
+    "height": 787
+  },
+  "medals": {
+    "gold": 1,
+    "silver": 0,
+    "bronze": 0
+  },
+  "results": [],
+  "draft": false
+}

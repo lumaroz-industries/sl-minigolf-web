@@ -20,5 +20,149 @@
       "international.intro": "Maharashtra's players who compete at international level. Tap a card to see their profile.",
       "national.intro": "Maharashtra's players who compete at national level. Tap a card to see their profile."
     }
+  },
+  {
+    "once": "state-players-chandrapur-1",
+    "why": "Add 12 State players from Chandrapur and the State players section",
+    "create": [
+      {
+        "path": "src/content/sources/local/players/aryan-pawar.json",
+        "from": "players/aryan-pawar.json"
+      },
+      {
+        "path": "public/players/aryan-pawar/photo.webp",
+        "from": "players/aryan-pawar/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/abha-jogi.json",
+        "from": "players/abha-jogi.json"
+      },
+      {
+        "path": "public/players/abha-jogi/photo.webp",
+        "from": "players/abha-jogi/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/shrushti-nagrale.json",
+        "from": "players/shrushti-nagrale.json"
+      },
+      {
+        "path": "public/players/shrushti-nagrale/photo.webp",
+        "from": "players/shrushti-nagrale/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/pouravi-gawande.json",
+        "from": "players/pouravi-gawande.json"
+      },
+      {
+        "path": "public/players/pouravi-gawande/photo.webp",
+        "from": "players/pouravi-gawande/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/gargee-thipe.json",
+        "from": "players/gargee-thipe.json"
+      },
+      {
+        "path": "public/players/gargee-thipe/photo.webp",
+        "from": "players/gargee-thipe/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/aasta-chaudhari.json",
+        "from": "players/aasta-chaudhari.json"
+      },
+      {
+        "path": "public/players/aasta-chaudhari/photo.webp",
+        "from": "players/aasta-chaudhari/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/afiya-mithani.json",
+        "from": "players/afiya-mithani.json"
+      },
+      {
+        "path": "public/players/afiya-mithani/photo.webp",
+        "from": "players/afiya-mithani/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/shifa-meshram.json",
+        "from": "players/shifa-meshram.json"
+      },
+      {
+        "path": "public/players/shifa-meshram/photo.webp",
+        "from": "players/shifa-meshram/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/amish-sheikh.json",
+        "from": "players/amish-sheikh.json"
+      },
+      {
+        "path": "public/players/amish-sheikh/photo.webp",
+        "from": "players/amish-sheikh/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/preet-billoriya.json",
+        "from": "players/preet-billoriya.json"
+      },
+      {
+        "path": "public/players/preet-billoriya/photo.webp",
+        "from": "players/preet-billoriya/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/shrawani-darekar.json",
+        "from": "players/shrawani-darekar.json"
+      },
+      {
+        "path": "public/players/shrawani-darekar/photo.webp",
+        "from": "players/shrawani-darekar/photo.webp"
+      },
+      {
+        "path": "src/content/sources/local/players/kundan-chatap.json",
+        "from": "players/kundan-chatap.json"
+      },
+      {
+        "path": "public/players/kundan-chatap/photo.webp",
+        "from": "players/kundan-chatap/photo.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players.json",
+    "setDefault": {
+      "state": {
+        "kicker": "State players",
+        "heading": "Playing for Maharashtra",
+        "intro": "Players who compete at state level. Tap a card to see their profile.",
+        "emptyBody": "Maharashtra's state players will be added here soon.",
+        "players": []
+      }
+    },
+    "addToList": {
+      "state.players": [
+        "aryan-pawar",
+        "abha-jogi",
+        "shrushti-nagrale",
+        "pouravi-gawande",
+        "gargee-thipe",
+        "aasta-chaudhari",
+        "afiya-mithani",
+        "shifa-meshram",
+        "amish-sheikh",
+        "preet-billoriya",
+        "shrawani-darekar",
+        "kundan-chatap"
+      ]
+    }
+  },
+  {
+    "once": "district-pune-1",
+    "why": "Add Pune to Players by district",
+    "path": "src/content/sources/local/districts.json",
+    "addToListBy": {
+      "districts": {
+        "key": "slug",
+        "items": [
+          {
+            "slug": "pune",
+            "name": "Pune"
+          }
+        ]
+      }
+    }
   }
 ]

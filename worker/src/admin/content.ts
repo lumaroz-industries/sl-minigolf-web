@@ -439,10 +439,10 @@ export async function saveTopSeven(lineup: Partial<Record<string, unknown>>): Pr
   return { commit };
 }
 
-/* ------------------------------------------- level sections (International, National) */
+/* ------------------------------------ level sections (International, National, State) */
 
 type LevelSection = { players?: string[] } & Record<string, unknown>;
-export const SECTION_LABELS: Record<PlayerSection, string> = { international: "International", national: "National" };
+export const SECTION_LABELS: Record<PlayerSection, string> = { international: "International", national: "National", state: "State" };
 
 export function isPlayerSection(v: unknown): v is PlayerSection {
   return typeof v === "string" && (playerSections as readonly string[]).includes(v);

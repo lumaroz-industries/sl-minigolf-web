@@ -1,0 +1,20 @@
+{
+  "slug": "abha-jogi",
+  "name": "Abha Jogi",
+  "gender": "female",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/abha-jogi/photo.webp",
+    "alt": "Abha Jogi",
+    "width": 590,
+    "height": 787
+  },
+  "medals": {
+    "gold": 1,
+    "silver": 0,
+    "bronze": 0
+  },
+  "results": [],
+  "draft": false
+}

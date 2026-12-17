@@ -1,0 +1,20 @@
+{
+  "slug": "kundan-chatap",
+  "name": "Kundan Chatap",
+  "gender": "male",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/kundan-chatap/photo.webp",
+    "alt": "Kundan Chatap",
+    "width": 590,
+    "height": 787
+  },
+  "medals": {
+    "gold": 1,
+    "silver": 0,
+    "bronze": 0
+  },
+  "results": [],
+  "draft": false
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "preet-billoriya",
+  "name": "Preet Billoriya",
+  "gender": "male",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/preet-billoriya/photo.webp",
+    "alt": "Preet Billoriya",
+    "width": 590,
+    "height": 787
+  },
+  "medals": {
+    "gold": 1,
+    "silver": 0,
+    "bronze": 1
+  },
+  "results": [],
+  "draft": false
+}

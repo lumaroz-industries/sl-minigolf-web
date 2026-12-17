@@ -1,0 +1,20 @@
+{
+  "slug": "pouravi-gawande",
+  "name": "Pouravi Gawande",
+  "gender": "female",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/pouravi-gawande/photo.webp",
+    "alt": "Pouravi Gawande",
+    "width": 590,
+    "height": 787
+  },
+  "medals": {
+    "gold": 1,
+    "silver": 0,
+    "bronze": 0
+  },
+  "results": [],
+  "draft": false
+}

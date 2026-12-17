@@ -1,0 +1,20 @@
+{
+  "slug": "shifa-meshram",
+  "name": "Shifa Meshram",
+  "gender": "female",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/shifa-meshram/photo.webp",
+    "alt": "Shifa Meshram",
+    "width": 590,
+    "height": 787
+  },
+  "medals": {
+    "gold": 1,
+    "silver": 0,
+    "bronze": 0
+  },
+  "results": [],
+  "draft": false
+}

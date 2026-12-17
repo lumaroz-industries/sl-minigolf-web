@@ -1,0 +1,20 @@
+{
+  "slug": "aryan-pawar",
+  "name": "Aryan Pawar",
+  "gender": "male",
+  "district": "Chandrapur",
+  "card": "state",
+  "photo": {
+    "src": "/players/aryan-pawar/photo.webp",
+    "alt": "Aryan Pawar",
+    "width": 590,
+    "height": 787
+  },
+  "medals": {
+    "gold": 1,
+    "silver": 0,
+    "bronze": 0
+  },
+  "results": [],
+  "draft": false
+}

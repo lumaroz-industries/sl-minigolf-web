@@ -52,8 +52,8 @@ export function TopSevenLineup({ players, kicker, heading, intro, note }: { play
   );
 }
 
-/** A level section (International, National): the first players and a way to see them all. */
-export function LevelSection({ id, theme, kicker, heading, intro, players }: { id: string; theme: "international" | "national"; kicker: string; heading: string; intro?: string; players: LegendPlayer[] }) {
+/** A level section (International, National, State): the first players and a way to see them all. */
+export function LevelSection({ id, theme, kicker, heading, intro, players }: { id: string; theme: "international" | "national" | "state"; kicker: string; heading: string; intro?: string; players: LegendPlayer[] }) {
   if (!players.length) return null;
   const shown = players.slice(0, SECTION_PREVIEW);
   return (

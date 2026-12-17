@@ -50,6 +50,13 @@ export default async function PlayersPage() {
 
   const slots = buildSlots(top);
 
+  // Buttons under the Top 7 that jump to each level section shown on the page, then the districts.
+  const LABELS: Record<PlayerSection, string> = { international: "International", national: "National", state: "State" };
+  const jumps = [
+    ...SHOWN.filter((_, i) => sectionLists[i].length > 0).map((s) => ({ id: s, label: LABELS[s] })),
+    ...(districts.districts.length ? [{ id: "districts", label: "District" }] : []),
+  ];
+
   const directory = players.map((p) => {
     const medals = medalTotals(p);
     return {
@@ -82,6 +89,16 @@ export default async function PlayersPage() {
           <TopSeven slots={slots} revealLabel={content.revealLabel} />
         </div>
         <p className={`container ${styles.note}`}>{content.note}</p>
+        {jumps.length > 0 && (
+          <nav className={`container ${styles.jump}`} aria-label="Jump to a section">
+            {jumps.map((j) => (
+              <a key={j.id} href={`#${j.id}`} className={styles.jumpLink} data-theme={j.id}>
+                {j.label}
+                <span aria-hidden="true">↓</span>
+              </a>
+            ))}
+          </nav>
+        )}
       </section>
       <MedalDefs />
       {SHOWN.map((section, i) => (
