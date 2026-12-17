@@ -1,0 +1,20 @@
+{
+  "slug": "prakruti-vijay-kailabag",
+  "name": "Prakruti Vijay Kailabag",
+  "gender": "female",
+  "district": "Chandrapur",
+  "card": "national",
+  "photo": {
+    "src": "/players/prakruti-vijay-kailabag/card.webp",
+    "alt": "Prakruti Vijay Kailabag",
+    "width": 960,
+    "height": 1200
+  },
+  "medals": {
+    "gold": 1,
+    "silver": 2,
+    "bronze": 3
+  },
+  "results": [],
+  "draft": false
+}

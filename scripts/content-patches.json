@@ -412,5 +412,25 @@
         "samiksha-thorat"
       ]
     }
+  },
+  {
+    "once": "national-prakruti-vijay-kailabag-1",
+    "why": "Add Prakruti Vijay Kailabag (National, Chandrapur)",
+    "create": [
+      {
+        "path": "src/content/sources/local/players/prakruti-vijay-kailabag.json",
+        "from": "players/prakruti-vijay-kailabag.json"
+      },
+      {
+        "path": "public/players/prakruti-vijay-kailabag/card.webp",
+        "from": "players/prakruti-vijay-kailabag/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players.json",
+    "addToList": {
+      "national.players": [
+        "prakruti-vijay-kailabag"
+      ]
+    }
   }
 ]
