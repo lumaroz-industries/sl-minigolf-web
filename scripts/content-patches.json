@@ -354,5 +354,43 @@
         "height": 1200
       }
     }
+  },
+  {
+    "once": "state-portrait-preet-billoriya",
+    "why": "Studio portrait for Preet Billoriya",
+    "create": [
+      {
+        "path": "public/players/preet-billoriya/card.webp",
+        "from": "players/preet-billoriya/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/preet-billoriya.json",
+    "set": {
+      "photo": {
+        "src": "/players/preet-billoriya/card.webp",
+        "alt": "Preet Billoriya",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-shrawani-darekar",
+    "why": "Studio portrait for Shrawani Darekar",
+    "create": [
+      {
+        "path": "public/players/shrawani-darekar/card.webp",
+        "from": "players/shrawani-darekar/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shrawani-darekar.json",
+    "set": {
+      "photo": {
+        "src": "/players/shrawani-darekar/card.webp",
+        "alt": "Shrawani Darekar",
+        "width": 960,
+        "height": 1200
+      }
+    }
   }
 ]
