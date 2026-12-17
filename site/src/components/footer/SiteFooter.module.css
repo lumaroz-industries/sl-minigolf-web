@@ -1,253 +1,326 @@
+/*
+ * Footer — the closing call under the floodlights, then the official
+ * scorecard printed on paper, with SUPER LEGENDS across its foot.
+ */
 .footer {
-  --accent: var(--champagne);
   position: relative;
-  z-index: 2;
-  padding-top: clamp(64px, 8vw, 112px);
-  background:
-    radial-gradient(120% 70% at 50% 0%, rgb(205 176 122 / 0.05), transparent 60%),
-    linear-gradient(180deg, var(--midnight), #040505);
-  overflow: hidden;
-  isolation: isolate;
+  margin-top: clamp(40px, 6vw, 96px);
 }
 
-.rule {
+/* --------------------------------------------------------------- the call */
+.cta {
+  position: relative;
+  padding-block: clamp(56px, 8vw, 120px) clamp(48px, 6vw, 88px);
+  border-top: 1px solid var(--line);
+  background: var(--floodlight);
+  overflow: hidden;
+}
+
+.cta::after {
+  /* the putt line that runs into the scorecard */
+  content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(0 168 107 / 0.8) 30%, var(--champagne) 70%, transparent);
+  left: 50%;
+  bottom: 0;
+  width: 2px;
+  height: 44px;
+  background: repeating-linear-gradient(180deg, var(--gold) 0 4px, transparent 4px 10px);
+  opacity: 0.7;
+}
+
+.ctaTitle {
+  margin-top: 20px;
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.ctaTitle em {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+/* ---------------------------------------------------------- the scorecard */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(22px, 3vw, 44px) clamp(22px, 3vw, 44px) 0 0;
+  box-shadow: 0 -1px 0 rgb(255 255 255 / 0.5) inset;
+}
+
+.cardInner {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(32px, 4vw, 56px);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 3px solid var(--fg);
+}
+
+.logoLink {
+  display: inline-block;
+  border-radius: 8px;
+}
+
+.logoLink img {
+  width: clamp(170px, 20vw, 230px);
+  height: auto;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--pill);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.stamp b {
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 72px);
-  padding-bottom: clamp(48px, 6vw, 80px);
+  gap: clamp(28px, 4vw, 56px);
+  padding-block: clamp(28px, 4vw, 48px);
 }
 
-@media (max-width: 900px) {
+@media (min-width: 900px) {
   .top {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .brand {
-    grid-column: 1 / -1;
+    grid-template-columns: 1.1fr 1fr 1fr;
   }
 }
 
-@media (max-width: 520px) {
-  .top {
-    grid-template-columns: 1fr;
-  }
-}
-
-.brand {
-  display: grid;
-  align-content: start;
-  gap: 22px;
-}
-
-.logoLink {
-  justify-self: start;
-  width: min(260px, 100%);
-}
-
-.logoLink img {
-  width: 100%;
-  height: auto;
+.heading {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
 }
 
 .description {
-  max-width: 46ch;
-  color: var(--fg-muted);
-  font-size: var(--fs-sm);
+  max-width: 42ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+  line-height: 1.35;
+  color: var(--fg);
 }
 
 .col {
   display: grid;
   align-content: start;
-  gap: 18px;
+  gap: 16px;
 }
 
-.heading {
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  color: var(--accent);
+.col .heading {
+  margin-bottom: 0;
 }
 
 .links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  gap: 10px 32px;
-  margin: 0;
+  margin: -16px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.link {
-  position: relative;
-  display: inline-block;
-  padding: 2px 0;
-  color: var(--fg-muted);
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--dur) var(--ease-out);
-}
-
-.link:hover {
-  color: var(--fg);
-}
-
-.link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.email {
-  justify-self: start;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-  border-bottom: 1px solid var(--line-accent);
-}
-
-.email:hover {
-  color: var(--accent);
-}
-
-.pending {
-  max-width: 30ch;
-  color: var(--fg-subtle);
-  font-size: var(--fs-sm);
-}
-
-/* Credits — compact, editorial. */
-.credits {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  padding-block: 22px;
-  border-top: 1px solid var(--line);
+.links li {
   border-bottom: 1px solid var(--line);
 }
 
-/* Each credit as a small card in the person's finish (gold founder, diamond designer). */
-.credit {
-  --edge: linear-gradient(140deg, var(--gold-hi), var(--gold) 35%, rgb(255 255 255 / 0.05) 60%, var(--gold-deep));
-  --glow: 227 194 122;
-  /* Same layout for both people: role above the name, handle on the right. */
+.link {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "role handle" "name handle";
+  grid-template-columns: 40px 1fr auto;
   align-items: center;
-  gap: 6px 16px;
-  padding: 18px 22px;
-  border-radius: var(--radius-lg);
-  border: 1px solid transparent;
-  background:
-    radial-gradient(70% 120% at 0% 0%, rgb(var(--glow) / 0.1), transparent 60%) padding-box,
-    linear-gradient(170deg, #0c0e0d, #050606) padding-box,
-    var(--edge) border-box;
-  box-shadow: 0 20px 50px -30px #000;
-}
-
-.credit[data-finish="diamond"] {
-  --edge: var(--dmd-edge);
-  --glow: 185 225 255;
-  background:
-    var(--dmd-facets),
-    var(--dmd-base) padding-box,
-    var(--dmd-edge) border-box;
-}
-
-.credit[data-finish="gold"] .creditName {
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-weight: 600;
-}
-
-.credit[data-finish="gold"] .creditRole {
-  color: var(--gold);
-}
-
-@media (max-width: 760px) {
-  .credits {
-    grid-template-columns: 1fr;
-  }
-
-  .credit {
-    grid-template-columns: 1fr;
-    grid-template-areas: "role" "name" "handle";
-    justify-items: start;
-    gap: 6px;
-  }
-}
-
-.creditRole {
-  grid-area: role;
-  font-size: var(--fs-2xs);
+  gap: 8px;
+  padding-block: 10px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+}
+
+.hole {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
   color: var(--fg-subtle);
 }
 
-.creditName {
-  grid-area: name;
+.linkLabel {
   font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  word-spacing: 0.18em;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: transform var(--dur) var(--ease-out);
 }
 
-/* The designer's credit in his diamond finish. */
-.credit[data-finish="diamond"] .creditName {
+.linkArrow {
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.link:hover .linkLabel {
+  transform: translateX(6px);
+}
+
+.link:hover .linkArrow {
+  opacity: 1;
+  transform: none;
+}
+
+.email {
+  font-weight: 700;
+  word-break: break-all;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.email:hover {
+  text-decoration-color: currentColor;
+}
+
+.app {
+  margin-top: 4px;
+}
+
+.pending {
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+}
+
+/* -------------------------------------------- the founder's and designer's plaques */
+.credits {
+  display: grid;
+  gap: 14px;
+  padding-top: clamp(8px, 2vw, 20px);
+}
+
+@media (min-width: 760px) {
+  .credits {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.credit {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  color: var(--chalk);
+  border: 1.5px solid transparent;
+  overflow: hidden;
+}
+
+.credit[data-finish="gold"] {
+  background:
+    radial-gradient(80% 120% at 0% 0%, rgb(230 196 124 / 0.18), transparent 60%) padding-box,
+    linear-gradient(160deg, #15110a, #0a0805) padding-box,
+    var(--gold-grad) border-box;
+}
+
+.credit[data-finish="diamond"] {
+  background: var(--dmd-facets), var(--dmd-base) padding-box, var(--dmd-edge) border-box;
+  box-shadow: var(--dmd-shadow);
+}
+
+.creditRole {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(243 239 230 / 0.6);
+}
+
+.creditName {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
   font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.credit[data-finish="gold"] .creditName {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.credit[data-finish="diamond"] .creditName {
   background: var(--dmd-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 10px rgb(185 225 255 / 0.3));
-}
-
-.credit[data-finish="diamond"] .creditRole {
-  color: var(--dmd-ice);
-}
-
-.credit[data-finish="diamond"] .creditRole::before {
-  content: "◆ ";
 }
 
 .creditHandle {
-  grid-area: handle;
+  --fg: var(--chalk);
+  --line-strong: rgb(243 239 230 / 0.2);
 }
 
+/* ------------------------------------------------------------- the foot */
 .bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 28px;
-  padding-block: 24px 32px;
-  font-size: var(--fs-xs);
-  color: var(--fg-subtle);
+  gap: 10px 24px;
+  margin-top: clamp(24px, 3vw, 40px);
+  padding-block: 18px;
+  border-top: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
 }
 
 .independent {
@@ -259,156 +332,19 @@
   align-items: center;
   gap: 10px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--fg-muted);
-  transition: color var(--dur-fast);
-}
-
-.toTop:hover {
-  color: var(--accent);
-}
-
-/* ================================================================== cta */
-.cta {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px 36px;
-  margin-bottom: clamp(48px, 6vw, 80px);
-  padding: clamp(26px, 4vw, 48px);
-  border-radius: var(--radius-lg);
-  border: 1px solid transparent;
-  background:
-    radial-gradient(60% 140% at 0% 0%, rgb(205 176 122 / 0.07), transparent 60%) padding-box,
-    linear-gradient(170deg, var(--midnight-3), var(--midnight-2)) padding-box,
-    linear-gradient(140deg, var(--champagne), rgb(205 176 122 / 0.08) 35%, rgb(242 239 232 / 0.05) 70%, var(--champagne-soft)) border-box;
-  box-shadow: 0 40px 90px -50px #000;
-  overflow: hidden;
-}
-
-.cta::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
-}
-
-/* Putting-green contour rings in the corner. */
-.cta::after {
-  content: "";
-  position: absolute;
-  right: -120px;
-  top: -120px;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, transparent 0 22px, rgb(0 168 107 / 0.1) 22px 23px);
-  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
-  mask-image: radial-gradient(closest-side, #000 30%, transparent);
-  pointer-events: none;
-}
-
-.cta > * {
-  position: relative;
-}
-
-.ctaKicker {
-  font-size: var(--fs-2xs);
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--champagne);
-}
-
-.ctaTitle {
-  margin: 10px 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.4rem);
-  font-weight: 600;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.ctaTitle span {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.9);
-}
-
-.ctaActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.ctaPrimary,
-.ctaSecondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 50px;
-  padding: 0 24px;
-  border-radius: 999px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: transform var(--dur-fast), box-shadow var(--dur-fast), background var(--dur-fast);
-}
-
-.ctaPrimary {
-  background: var(--accent);
-  color: #03140d;
-}
-
-.ctaPrimary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgb(0 168 107 / 0.4);
-}
-
-.ctaSecondary {
-  border: 1px solid rgb(255 255 255 / 0.18);
   color: var(--fg);
 }
 
-.ctaSecondary:hover {
-  background: rgb(255 255 255 / 0.06);
-}
-
-/* ============================================================ watermark */
-.watermark {
-  position: absolute;
-  z-index: -1;
-  right: -2%;
-  bottom: -6%;
-  font-family: var(--font-display);
-  font-size: clamp(14rem, 36vw, 34rem);
-  font-weight: 700;
-  font-style: italic;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(0 168 107 / 0.12);
-  pointer-events: none;
-  user-select: none;
-}
-
-/* =========================================================== back to top */
 .ball {
   position: relative;
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background:
-    radial-gradient(circle, rgb(0 0 0 / 0.16) 0 1px, transparent 1.5px) 0 0 / 5px 5px,
-    radial-gradient(circle at 35% 28%, #fff, #dfe4e1 50%, #8e9692);
-  box-shadow:
-    0 0 0 3px rgb(0 168 107 / 0.2),
-    0 6px 14px rgb(0 0 0 / 0.5);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+  background: radial-gradient(circle at 35% 30%, #fff, #e8e3d8 55%, #b9b2a3 100%);
+  box-shadow: 0 6px 12px -4px rgb(0 0 0 / 0.4);
+  transition: transform var(--dur) var(--ease-spring);
 }
 
 .ball::after {
@@ -417,19 +353,29 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: #0a3a28;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--paper-ink);
 }
 
 .toTop:hover .ball {
   transform: translateY(-4px) rotate(-20deg);
-  box-shadow:
-    0 0 0 3px rgb(0 168 107 / 0.5),
-    0 10px 22px rgb(0 168 107 / 0.35);
 }
 
-/* ============================================================ app download */
-.app {
-  margin-top: 18px;
+/* SUPER LEGENDS, printed across the foot of the card. */
+.wordmark {
+  display: block;
+  margin-top: clamp(4px, 1vw, 12px);
+  margin-bottom: -0.16em;
+  padding-inline: 0.04em;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 0.3rem + 10.2vw, 14rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--fg);
+  user-select: none;
 }

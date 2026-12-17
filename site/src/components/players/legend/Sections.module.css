@@ -1,42 +1,62 @@
 /*
- * Players page sections. Each section has its own ground so they never blend:
- * Top 7 on warm gold, International on deep night-blue, National on India's
- * green, State on Maharashtra emerald, Districts on saffron-maroon, the directory on obsidian. Backgrounds
- * are static gradients (painted once); sections off screen are skipped
- * (content-visibility).
+ * Players page sections — each level is its own hole on the course, with its
+ * own light: International under cool night-blue, National with India's
+ * colours along the top, State on Maharashtra emerald, the districts printed
+ * on the scorecard. Backgrounds are static (painted once); sections off
+ * screen are skipped (content-visibility).
  */
 .section {
-  --glow: 0 168 107;
-  --base: #070908;
-  --accent: #00a86b;
+  --glow: 31 220 148;
+  --base: var(--midnight);
+  --accent: var(--c-emerald-bright);
+  --hole: "";
   position: relative;
-  padding-block: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  padding-block: clamp(5rem, 3rem + 6vw, 9rem);
   background:
-    radial-gradient(70% 55% at 50% 0%, rgb(var(--glow) / 0.16), transparent 70%),
+    radial-gradient(70% 50% at 50% 0%, rgb(var(--glow) / 0.14), transparent 70%),
     var(--base);
-  border-top: 1px solid rgb(var(--glow) / 0.28);
+  border-top: 1px solid rgb(var(--glow) / 0.22);
   content-visibility: auto;
   contain-intrinsic-size: auto 1100px;
+  overflow: hidden;
+}
+
+/* The hole number, huge and faint, in the corner of every level. */
+.section::after {
+  content: var(--hole);
+  position: absolute;
+  top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  right: var(--gutter);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(7rem, 4rem + 14vw, 20rem);
+  line-height: 0.8;
+  color: rgb(var(--glow) / 0.08);
+  pointer-events: none;
 }
 
 .section[data-theme="top"] {
-  --glow: 227 194 122;
-  --base: #0b0905;
-  --accent: #e3c27a;
+  --glow: 230 196 124;
+  --base: #0a0805;
+  --accent: var(--gold);
   padding-top: calc(var(--nav-h) + clamp(56px, 7vw, 100px));
   border-top: 0;
   content-visibility: visible;
 }
 
+.section[data-theme="top"]::after {
+  content: none;
+}
+
 .section[data-theme="international"] {
-  --glow: 120 170 230;
-  --base: #070b12;
-  --accent: #cfe6f5;
+  --glow: 138 184 240;
+  --base: #05080e;
+  --accent: #b9d8f5;
 }
 
 .section[data-theme="national"] {
   --glow: 255 153 51;
-  --base: #080b08;
+  --base: #070806;
   --accent: #ffb366;
 }
 
@@ -45,73 +65,102 @@
   content: "";
   position: absolute;
   inset: -1px 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, #ff9933 0 33.3%, #f2efe8 33.3% 66.6%, #138808 66.6%);
+  height: 4px;
+  background: linear-gradient(90deg, #ff9933 0 33.3%, #f3efe6 33.3% 66.6%, #138808 66.6%);
 }
 
 .section[data-theme="state"] {
-  --glow: 0 168 107;
-  --base: #06100b;
-  --accent: #5fd6a0;
+  --glow: 31 220 148;
+  --base: #040b07;
+  --accent: #5fe0a8;
 }
 
+/* The districts are printed on the scorecard. */
 .section[data-theme="districts"] {
-  --glow: 200 90 60;
-  --base: #0e0807;
-  --accent: #f0a37a;
+  --glow: 12 17 14;
+  --base: var(--paper);
+  --accent: var(--c-emerald-deep);
+  --fg: var(--paper-ink);
+  --fg-muted: var(--paper-ink-2);
+  --fg-subtle: var(--paper-ink-3);
+  --line: var(--paper-rule);
+  --line-strong: var(--paper-rule-strong);
+  color: var(--paper-ink);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 39px, rgb(12 17 14 / 0.05) 39px 40px),
+    var(--paper);
+  border-top: 0;
+}
+
+.section[data-theme="districts"]::after {
+  color: rgb(12 17 14 / 0.07);
 }
 
 /* -------------------------------------------------------------- heads */
 .head {
+  position: relative;
   display: grid;
-  gap: 16px;
-  max-width: 760px;
-  margin-bottom: clamp(32px, 4vw, 52px);
+  gap: 18px;
+  max-width: 820px;
+  margin-bottom: clamp(36px, 5vw, 64px);
 }
 
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: var(--tracking-caps);
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
+/* the tee marker */
 .kicker i {
-  width: 2px;
-  height: 1.15em;
-  border-radius: 1px;
-  background: currentColor;
-  transform: skewX(-22deg);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  box-shadow: inset 0 0 0 3px var(--base), inset 0 0 0 7px currentColor;
 }
 
 .kicker b {
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid rgb(var(--glow) / 0.45);
-  font-size: var(--fs-2xs);
-  color: var(--fg);
+  background: var(--accent);
+  color: var(--base);
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .title {
-  font-size: clamp(2.4rem, 1.4rem + 4vw, 5rem);
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
 .title em {
-  font-style: normal;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--accent);
 }
 
 .seven {
-  background: linear-gradient(180deg, #fbecc4, #e3c27a 55%, #8c6a2e);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  background: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding-right: 0.06em;
 }
 
 .intro {
@@ -122,7 +171,9 @@
 
 .note {
   margin-top: 28px;
-  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
   color: var(--fg-subtle);
 }
 
@@ -166,6 +217,7 @@
 
 /* --------------------------------------------------------------- grid */
 .grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr));
   gap: clamp(12px, 1.4vw, 20px);
@@ -177,100 +229,135 @@
 .all {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: clamp(24px, 3vw, 36px);
-  padding: 12px 20px;
+  gap: 14px;
+  margin-top: clamp(28px, 3vw, 40px);
+  min-height: 52px;
+  padding: 0 8px 0 22px;
   border-radius: 999px;
-  border: 1px solid rgb(var(--glow) / 0.45);
+  border: 1px solid rgb(var(--glow) / 0.5);
   font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--fg);
-  transition: background var(--dur) var(--ease-out);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-out);
 }
 
-@media (hover: hover) {
-  .all:hover {
-    background: rgb(var(--glow) / 0.12);
-  }
-}
-
-/* ---------------------------------------------------------- districts */
-.districts {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 380px));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* A raised tile, clearly lighter than the section behind it. */
-.district {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 18px 18px 18px 20px;
-  border-radius: 18px;
-  border: 1px solid rgb(240 163 122 / 0.45);
-  background: linear-gradient(160deg, #2a1610 0%, #1b0f0b 60%, #160c09 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 220 200 / 0.08),
-    0 18px 40px -24px #000;
-  transition: transform 0.3s var(--ease-out);
-}
-
-@media (hover: hover) {
-  .district:hover {
-    transform: translateY(-3px);
-  }
-}
-
-.pin {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgb(var(--glow) / 0.16);
-  color: var(--accent);
-}
-
-.districtText {
-  display: grid;
-  gap: 2px;
-}
-
-.districtText b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.districtText small {
-  font-size: var(--fs-xs);
-  color: var(--fg-subtle);
-}
-
-.arrow {
+.all span {
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgb(240 163 122 / 0.14);
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--base);
+  transition: transform var(--dur) var(--ease-spring);
+}
+
+@media (hover: hover) {
+  .all:hover {
+    background: rgb(var(--glow) / 0.12);
+    transform: translateY(-2px);
+  }
+  .all:hover span {
+    transform: translateX(3px);
+  }
+}
+
+/* ---------------------------------------------------------- districts */
+/* Each district a hole on the scorecard: a ruled row with its cup. */
+.districts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 2px solid var(--paper-ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.districts li {
+  border-right: 1px solid var(--paper-rule-strong);
+  border-bottom: 1px solid var(--paper-rule-strong);
+  margin: 0 -1px -1px 0;
+}
+
+.district {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 22px 20px;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .district:hover {
+    background: var(--paper-2);
+  }
+}
+
+/* the cup */
+.pin {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--paper-ink);
+  color: var(--paper-ink);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.district:hover .pin {
+  background: var(--paper-ink);
+  color: var(--paper);
+}
+
+.districtText {
+  display: grid;
+  gap: 4px;
+}
+
+.districtText b {
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.districtText small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-ink-3);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--paper-rule-strong);
+  color: var(--c-emerald-deep);
   font-size: 1.05rem;
-  transition: transform 0.3s var(--ease-out);
+  transition: transform var(--dur) var(--ease-spring);
 }
 
 @media (hover: hover) {
   .district:hover .arrow {
-    transform: translateX(3px);
+    transform: translateX(4px);
   }
 }

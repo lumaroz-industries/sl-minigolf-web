@@ -77,9 +77,10 @@
   animation: pulse 1.8s ease-out infinite;
 }
 
+/* a soft blink (opacity only — no shadow repaint every frame) */
 @keyframes pulse {
-  to {
-    box-shadow: 0 0 0 14px rgb(34 211 139 / 0);
+  50% {
+    opacity: 0.35;
   }
 }
 

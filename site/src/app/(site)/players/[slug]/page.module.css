@@ -134,11 +134,24 @@
 
 .back {
   justify-self: start;
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: var(--tracking-caps);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--fg-muted);
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.back:hover {
+  border-color: var(--fg);
+  color: var(--fg);
 }
 
 .badges {
@@ -149,11 +162,12 @@
 
 .top7,
 .levelBadge {
-  padding: 6px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
-  font-size: var(--fs-2xs);
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -170,13 +184,22 @@
 .name {
   display: grid;
   margin: 0;
-  font-size: clamp(2.8rem, 1.6rem + 5vw, 6rem);
-  line-height: 0.92;
+  font-size: clamp(3rem, 1.4rem + 6.4vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
 
+/* The family name in the house serif, like a signature. */
 .last {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
   color: var(--accent);
+  padding-right: 0.06em;
 }
 
 .page[data-level="state"] .last {
@@ -187,7 +210,10 @@
 }
 
 .where {
-  font-size: var(--fs-md);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--fg-muted);
 }
 

@@ -69,12 +69,33 @@
   margin-bottom: 12px;
   border-radius: 50%;
   /* A thin ring of light that turns slowly around the crest (the border). */
-  border: 1.5px solid transparent;
-  background:
-    radial-gradient(circle at 50% 35%, #15201b, #070908 70%) padding-box,
-    conic-gradient(from var(--a, 0deg), rgb(242 239 232 / 0.08) 0 50%, var(--champagne) 68%, var(--c-emerald-bright) 80%, rgb(242 239 232 / 0.08) 92%) border-box;
+  position: relative;
+  border: 1.5px solid rgb(243 239 230 / 0.1);
+  background: radial-gradient(circle at 50% 35%, #15201b, #070908 70%);
   box-shadow: 0 10px 40px -8px rgb(0 168 107 / 0.45);
-  animation: turn 6s linear infinite;
+}
+/* The ring of light: a conic layer that turns with transform (no repaint),
+   masked to a thin ring around the crest. */
+.logo::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(rgb(242 239 232 / 0.08) 0 50%, var(--champagne) 68%, var(--c-emerald-bright) 80%, rgb(242 239 232 / 0.08) 92%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  will-change: transform;
+  animation: ring 6s linear infinite;
+}
+@keyframes ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo::before {
+    animation: none;
+  }
 }
 .logo img {
   width: 40px;
@@ -82,11 +103,12 @@
 }
 .kicker {
   margin: 0 0 6px;
+  font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--champagne);
+  color: var(--gold);
 }
 .name {
   margin: 0;

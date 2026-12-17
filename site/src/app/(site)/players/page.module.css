@@ -15,17 +15,19 @@
   transform: translateX(-50%);
   border-radius: 50%;
   background:
-    radial-gradient(closest-side, rgb(0 168 107 / 0.16), transparent 70%),
-    radial-gradient(30% 30% at 50% 45%, rgb(233 207 138 / 0.06), transparent);
+    radial-gradient(closest-side, rgb(31 220 148 / 0.14), transparent 70%),
+    radial-gradient(30% 30% at 50% 45%, rgb(230 196 124 / 0.06), transparent);
   pointer-events: none;
 }
 
+/* Top 7: the championship podium under a gold floodlight. */
 .featured {
   display: grid;
   gap: clamp(20px, 3vw, 36px);
 }
 
 .header {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
@@ -36,47 +38,54 @@
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: var(--fs-xs);
-  font-weight: 800;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: #e9cf8a;
+  color: var(--gold);
 }
 
 .kicker::before,
 .kicker::after {
   content: "";
-  width: 34px;
+  width: 42px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #e9cf8a);
-}
-
-.kicker::after {
-  transform: scaleX(-1);
+  background: repeating-linear-gradient(90deg, var(--gold) 0 3px, transparent 3px 7px);
 }
 
 .title {
   max-width: 100%;
-  font-size: clamp(2rem, 9.2vw, 7.5rem);
+  font-size: clamp(2.6rem, 10vw, 9rem);
+  font-weight: 600;
   text-transform: uppercase;
-  line-height: 0.9;
+  line-height: 0.84;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
+/* The 7: a serif italic in gold foil. */
 .foilNumber {
   display: inline-block;
-  margin-left: 0.08em;
-  background: linear-gradient(135deg, #fff3c4 0%, #e9cf8a 30%, #7ff0c4 60%, #00a86b 85%);
+  margin-left: 0.04em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.25em;
+  line-height: 0.7;
+  background: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 24px rgb(233 207 138 / 0.35));
+  padding-right: 0.08em;
 }
 
 .intro {
   max-width: 52ch;
-  font-size: var(--fs-md);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.35;
   color: var(--fg-muted);
 }
 
@@ -87,64 +96,96 @@
 
 .note {
   text-align: center;
-  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
   color: var(--fg-subtle);
   max-width: 70ch;
 }
 
-/* Under the Top 7: one button per section below (International, National, State, District). */
+/* Under the Top 7: the course card — one cell per section below. */
 .jump {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  width: min(100%, 760px);
   margin-top: clamp(28px, 4vw, 44px);
+  border: 1px solid rgb(230 196 124 / 0.4);
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgb(5 7 6 / 0.5);
 }
 
 .jumpLink {
-  --c: 227 194 122;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: 999px;
-  border: 1px solid rgb(var(--c) / 0.45);
-  background: rgb(var(--c) / 0.08);
-  color: #f4efe4;
+  --c: 230 196 124;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px 10px 14px;
+  border-right: 1px solid rgb(230 196 124 / 0.22);
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem);
   font-weight: 600;
-  font-size: var(--fs-sm);
   letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--chalk);
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
+.jumpLink:last-child {
+  border-right: 0;
+}
+
+/* the little ball that drops into the section */
 .jumpLink span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--c) / 0.7);
   color: rgb(var(--c));
-  transition: transform 0.2s ease;
+  font-size: 12px;
+  transition:
+    transform var(--dur) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
 .jumpLink:hover,
 .jumpLink:focus-visible {
-  background: rgb(var(--c) / 0.18);
-  border-color: rgb(var(--c) / 0.8);
+  background: rgb(var(--c) / 0.1);
 }
 
-.jumpLink:hover span {
-  transform: translateY(2px);
+.jumpLink:hover span,
+.jumpLink:focus-visible span {
+  transform: translateY(3px);
+  background: rgb(var(--c));
+  color: #050706;
 }
 
-.jumpLink[data-theme="international"] { --c: 150 190 240; }
-.jumpLink[data-theme="national"] { --c: 255 153 51; }
-.jumpLink[data-theme="state"] { --c: 70 200 140; }
-.jumpLink[data-theme="districts"] { --c: 240 140 100; }
+.jumpLink[data-theme="international"] {
+  --c: 150 196 246;
+}
+.jumpLink[data-theme="national"] {
+  --c: 255 153 51;
+}
+.jumpLink[data-theme="state"] {
+  --c: 70 214 150;
+}
+.jumpLink[data-theme="districts"] {
+  --c: 230 196 124;
+}
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .jump {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .jumpLink {
-    justify-content: center;
+  .jumpLink:nth-child(2) {
+    border-right: 0;
+  }
+  .jumpLink:nth-child(-n + 2) {
+    border-bottom: 1px solid rgb(230 196 124 / 0.22);
   }
 }

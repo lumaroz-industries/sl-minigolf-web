@@ -2,48 +2,84 @@
   position: relative;
   padding-block: var(--section-y);
   background:
-    radial-gradient(50% 40% at 25% 60%, rgb(205 176 122 / 0.05), transparent 70%),
-    radial-gradient(50% 40% at 75% 60%, rgb(185 225 255 / 0.04), transparent 70%),
+    radial-gradient(45% 40% at 30% 65%, rgb(230 196 124 / 0.07), transparent 70%),
+    radial-gradient(45% 40% at 70% 65%, rgb(185 225 255 / 0.06), transparent 70%),
+    var(--floodlight),
     var(--midnight);
+  overflow: hidden;
 }
 
-/* A champagne hairline between the numbers and the credits. */
+/* The two plaques sit on a lane: chalk lines and a cup between them. */
 .section::before {
   content: "";
   position: absolute;
-  top: 0;
   left: 50%;
-  width: min(1100px, 88vw);
-  height: 1px;
+  top: clamp(220px, 30vw, 380px);
+  bottom: clamp(60px, 8vw, 120px);
+  width: min(1180px, 92vw);
   translate: -50% 0;
-  background: linear-gradient(90deg, transparent, var(--champagne-soft), transparent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  pointer-events: none;
 }
 
 .head {
+  position: relative;
   display: grid;
-  gap: 20px;
-  margin-bottom: clamp(36px, 5vw, 64px);
+  justify-items: center;
+  gap: 18px;
+  margin-bottom: clamp(40px, 6vw, 80px);
+  text-align: center;
 }
 
 .title {
-  font-size: var(--fs-2xl);
+  max-width: 16ch;
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   text-wrap: balance;
 }
 
+.title em {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+}
+
 .grid {
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 460px));
-  gap: clamp(22px, 3vw, 44px);
+  justify-content: center;
+  gap: clamp(22px, 4vw, 64px);
+}
+
+.item:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+
+.item:nth-child(even) {
+  transform: rotate(1.2deg) translateY(28px);
 }
 
 @media (max-width: 760px) {
   .grid {
     grid-template-columns: minmax(0, 420px);
     justify-content: center;
+  }
+  .item:nth-child(odd),
+  .item:nth-child(even) {
+    transform: none;
+  }
+  .section::before {
+    display: none;
   }
 }
 

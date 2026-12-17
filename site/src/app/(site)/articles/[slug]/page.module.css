@@ -80,17 +80,19 @@
   left: -40%;
   width: 25%;
   background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.1), transparent);
-  transform: skewX(-16deg);
+  transform: translateX(0) skewX(-16deg);
+  will-change: transform;
   animation: bannerGlide 7s ease-in-out 1s infinite;
 }
 
+/* transform only: the compositor slides it, nothing is laid out again */
 @keyframes bannerGlide {
   0%,
   60% {
-    left: -40%;
+    transform: translateX(0) skewX(-16deg);
   }
   100% {
-    left: 140%;
+    transform: translateX(720%) skewX(-16deg);
   }
 }
 
@@ -122,11 +124,23 @@
   color: var(--fg);
 }
 
+/* Article titles are set in the house serif, like a printed feature. */
 .title {
-  max-width: 20ch;
-  font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5.5rem);
-  line-height: 0.98;
+  max-width: 18ch;
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 1.3rem + 5.2vw, 6.6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+/* The story itself is printed on paper, laid on the night course. */
+.sheet {
+  margin: clamp(28px, 4vw, 56px) clamp(6px, 1.4vw, 20px) 0;
+  padding-block: clamp(36px, 5vw, 80px);
+  border-radius: clamp(22px, 3.4vw, 44px);
+  box-shadow: var(--shadow-paper);
 }
 
 .excerpt {
@@ -347,7 +361,7 @@
   font-size: 3.4em;
   font-weight: 700;
   line-height: 0.82;
-  background: linear-gradient(160deg, #2fd49a, #00a86b 45%, #e3c27a);
+  background: linear-gradient(160deg, var(--c-emerald-deep), #0a5c3b 45%, var(--gold-deep));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -366,8 +380,8 @@
 
 /* Photos framed like the site's cards. */
 .body :global(figure img) {
-  border: 1px solid rgb(0 168 107 / 0.28);
-  box-shadow: 0 30px 70px -40px #000;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 60px -40px rgb(0 0 0 / 0.6);
 }
 
 /* Pull quote: a dark glass card with a large quote mark. */
@@ -377,6 +391,9 @@
   border: 1px solid transparent;
   border-left: 0;
   border-radius: var(--radius-lg);
+  /* a dark card even on the paper sheet: its words stay chalk */
+  --fg: var(--chalk);
+  color: var(--chalk);
   background:
     radial-gradient(70% 120% at 0% 0%, rgb(0 168 107 / 0.12), transparent 60%) padding-box,
     linear-gradient(170deg, #0d1411, #060908) padding-box,

@@ -58,13 +58,18 @@
 }
 
 .title {
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
 .intro {
   max-width: 42ch;
-  font-size: var(--fs-md);
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
+  line-height: 1.35;
   color: var(--fg-muted);
 }
 
@@ -277,12 +282,16 @@
 
 /* The last word of the title, outlined (as on the homepage). */
 .titleOutline {
-  color: transparent;
-  -webkit-text-stroke: 2px rgb(255 255 255 / 0.92);
-  background: linear-gradient(100deg, transparent 40%, rgb(0 168 107 / 0.35) 50%, transparent 60%) 0 0 / 300% 100%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  background: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
-  animation: titleSweep 6s ease-in-out 1s infinite;
+  color: transparent;
+  padding-right: 0.06em;
 }
 
 @keyframes titleSweep {

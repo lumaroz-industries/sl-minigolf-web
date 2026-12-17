@@ -132,7 +132,8 @@ export default async function ArticlePage({ params }: Params) {
           </div>
         </header>
 
-        <div className={`container ${styles.layout}`} data-toc={showToc || undefined}>
+        <div className={styles.sheet} data-surface="paper">
+          <div className={`container ${styles.layout}`} data-toc={showToc || undefined}>
           {showToc && (
             <aside className={styles.aside}>
               <Toc items={toc} />
@@ -141,6 +142,7 @@ export default async function ArticlePage({ params }: Params) {
           <div id="article-body" className={`${prose.prose} ${styles.body}`}>
             {content}
           </div>
+        </div>
         </div>
 
         <footer className={`container ${styles.footer}`}>

@@ -4,7 +4,8 @@
   max-width: 68ch;
   font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   line-height: 1.75;
-  color: rgb(255 255 255 / 0.86);
+  /* follows the surface: chalk on the night course, ink on paper */
+  color: color-mix(in srgb, var(--fg) 88%, transparent);
 }
 
 .prose > :global(*:first-child) {
@@ -48,7 +49,7 @@
 }
 
 .prose :global(a:hover) {
-  color: var(--c-emerald-bright);
+  color: var(--accent);
 }
 
 .prose :global(strong) {
@@ -100,7 +101,7 @@
 .prose :global(code) {
   padding: 0.15em 0.4em;
   border-radius: 6px;
-  background: rgb(255 255 255 / 0.07);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
   font-size: 0.88em;
 }
 

@@ -34,13 +34,18 @@
 }
 
 .title {
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
 .intro {
   max-width: 48ch;
-  font-size: var(--fs-md);
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
+  line-height: 1.35;
   color: var(--fg-muted);
 }
 
@@ -48,13 +53,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
-  padding: 0 14px;
+  height: 40px;
+  padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--fg-muted);
   transition: color var(--dur-fast), border-color var(--dur-fast);

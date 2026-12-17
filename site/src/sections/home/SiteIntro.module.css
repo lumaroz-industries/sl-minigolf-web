@@ -90,9 +90,9 @@
   display: grid;
   place-items: center;
   background:
-    radial-gradient(48% 38% at 50% 44%, rgb(205 176 122 / 0.13), transparent 70%),
-    radial-gradient(90% 70% at 50% 120%, rgb(0 168 107 / 0.08), transparent 70%),
-    #020403;
+    radial-gradient(48% 38% at 50% 44%, rgb(255 246 222 / 0.1), transparent 70%),
+    radial-gradient(90% 70% at 50% 120%, rgb(31 220 148 / 0.1), transparent 70%),
+    #030504;
   transition:
     opacity 0.35s var(--ease-io),
     visibility 0.35s;
@@ -121,7 +121,7 @@
   width: 68vmin;
   height: 24vmin;
   border-radius: 50%;
-  border: 1px solid rgb(205 176 122 / 0.5);
+  border: 1px solid rgb(243 239 230 / 0.42);
   opacity: 0;
   will-change: transform, opacity;
   animation: ripple 6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
@@ -173,12 +173,12 @@
   position: relative;
   margin: 0;
   padding-left: 0.42em; /* balances the trailing letter-spacing */
-  font-family: var(--font-body);
-  font-size: clamp(0.6875rem, 0.62rem + 0.25vw, 0.8125rem);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: clamp(0.625rem, 0.58rem + 0.2vw, 0.75rem);
+  font-weight: 500;
   letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: var(--champagne);
+  color: var(--gold);
 }
 
 .gate .legend {
@@ -191,19 +191,18 @@
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  height: 54px;
-  padding: 0 10px 0 30px;
+  height: 58px;
+  padding: 0 8px 0 30px;
   border-radius: 999px;
-  border: 1px solid rgb(205 176 122 / 0.55);
-  background: linear-gradient(180deg, rgb(205 176 122 / 0.14), rgb(205 176 122 / 0.04));
-  font-size: var(--fs-sm);
-  font-weight: 800;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: #f6ecd4;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    0 18px 50px -18px rgb(205 176 122 / 0.45);
+  color: var(--gold-ink);
+  box-shadow: 0 18px 50px -18px rgb(230 196 124 / 0.55);
   animation: rise 0.8s var(--ease) 0.5s both;
   transition:
     transform 0.2s var(--ease),
@@ -221,8 +220,10 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  color: var(--gold-ink);
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, var(--gold-lo));
+  width: 42px;
+  height: 42px;
+  color: var(--gold);
+  background: var(--gold-ink);
   transition: transform 0.3s var(--ease);
 }
 
@@ -250,7 +251,7 @@
 
 @media (hover: hover) {
   .enterBtn:hover {
-    background: linear-gradient(180deg, rgb(205 176 122 / 0.22), rgb(205 176 122 / 0.08));
+    background: var(--gold-soft);
   }
   .enterBtn:hover .enterIcon {
     transform: translateX(3px);
@@ -267,11 +268,12 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgb(242 239 232 / 0.5);
+  color: rgb(243 239 230 / 0.55);
   animation: rise 0.8s var(--ease) 0.7s both;
 }
 
@@ -477,8 +479,10 @@
   justify-content: center;
   gap: 0.4em;
   font-family: var(--font-display);
-  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.375rem);
-  font-weight: 500;
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.8rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .tagline span {
@@ -486,7 +490,11 @@
 }
 
 .tagline span + span {
-  color: rgb(255 255 255 / 0.55);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--gold);
 }
 
 .acts[data-run] .tagline span {
@@ -726,8 +734,9 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: var(--fs-xs);
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--mid);

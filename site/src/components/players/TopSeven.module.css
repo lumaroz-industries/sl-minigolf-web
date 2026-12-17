@@ -198,3 +198,10 @@
   color: var(--fg-subtle);
 }
 
+
+/* Off screen: the front card's lights pause (see TopSeven.tsx). */
+.stage[data-offscreen] *,
+.stage[data-offscreen] *::before,
+.stage[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}

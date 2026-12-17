@@ -10,15 +10,22 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /* Slim, dark scrollbars that belong to the site. */
-  scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+  scrollbar-color: rgb(243 239 230 / 0.18) transparent;
   /* Keep focused/anchored content clear of the fixed navigation bar. */
   scroll-padding-top: calc(var(--nav-h) + 40px);
+  /* Phones flash a blue box over whatever is tapped; the site has its own feedback. */
+  -webkit-tap-highlight-color: transparent;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--bg);
+  /* Night turf under a floodlight at the very top (a plain gradient: the
+     cheapest thing to scroll). */
+  background:
+    radial-gradient(90% 60% at 50% -10%, rgb(31 220 148 / 0.06), transparent 60%),
+    var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
   font-size: var(--fs-base);
@@ -33,31 +40,56 @@ body[data-scroll-locked] {
   overflow: hidden;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
   line-height: var(--leading-tight);
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
-p { margin: 0; }
+/* The accent word in a display heading: a serif italic, like a signature on
+   the scorecard. (Components may restyle it; this is the house default.) */
+h1 em,
+h2 em,
+h3 em,
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
 
 /* Numbers line up (medal tallies, stats, dates). */
 .num,
-time { font-variant-numeric: tabular-nums; }
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
 
 a {
   color: inherit;
   text-decoration: none;
 }
 
-img, svg { display: block; max-width: 100%; }
-
-/* Phones flash a blue box over whatever is tapped; the site has its own feedback. */
-html {
-  -webkit-tap-highlight-color: transparent;
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
 button {
@@ -72,12 +104,12 @@ button {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 ::selection {
-  background: var(--c-emerald);
-  color: var(--c-black);
+  background: var(--gold);
+  color: var(--gold-ink);
 }
 
 .visually-hidden {
@@ -98,14 +130,16 @@ button {
   left: 12px;
   z-index: 1000;
   padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--c-emerald);
-  color: var(--c-black);
+  border-radius: var(--pill);
+  background: var(--gold);
+  color: var(--gold-ink);
   font-weight: 700;
   transform: translateY(-160%);
   transition: transform var(--dur) var(--ease-out);
 }
-.skip-link:focus-visible { transform: none; }
+.skip-link:focus-visible {
+  transform: none;
+}
 
 .container {
   width: 100%;
@@ -114,27 +148,132 @@ button {
   padding-inline: var(--gutter);
 }
 
+/* Section label: a scorecard caption with a tee marker in front. */
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.75em;
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
-  font-weight: 700;
+  gap: 0.85em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--fg-muted);
 }
-/* The SL logo's slash, as the mark before every section label. */
 .kicker::before {
   content: "";
-  width: 2px;
-  height: 1.15em;
-  border-radius: 1px;
-  background: currentColor;
-  transform: skewX(-22deg);
-  box-shadow: 5px 0 0 -0.5px color-mix(in srgb, currentColor 45%, transparent);
-  margin-right: 6px;
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  box-shadow: inset 0 0 0 2.5px var(--bg), inset 0 0 0 6px var(--accent);
+}
+
+/* ------------------------------------------------------------- buttons */
+/* Stadium-shaped like a lane; the round "ball" nudges forward on hover. */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--fg);
+  --btn-line: var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85em;
+  min-height: 48px;
+  padding: 0 0.6rem 0 1.4rem;
+  border-radius: var(--pill);
+  border: 1px solid var(--btn-line);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-ball {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--btn-fg);
+  color: var(--btn-bg-solid, var(--bg));
+  font-size: 0.95em;
+  transition: transform var(--dur) var(--ease-spring);
+}
+.btn:hover .btn-ball {
+  transform: translateX(3px) rotate(-12deg);
+}
+.btn-gold {
+  --btn-bg: var(--gold);
+  --btn-fg: var(--gold-ink);
+  --btn-line: var(--gold);
+  --btn-bg-solid: var(--gold);
+}
+.btn-gold:hover {
+  --btn-bg: var(--gold-soft);
+}
+.btn-chalk {
+  --btn-bg: var(--fg);
+  --btn-fg: var(--bg);
+  --btn-line: var(--fg);
+  --btn-bg-solid: var(--fg);
+}
+.btn-ghost:hover {
+  --btn-line: var(--fg);
+}
+.btn-plain {
+  padding-right: 1.4rem;
+}
+
+/* A tee marker with a number (01, 02 …) — holes, steps, sections. */
+.tee {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.4em;
+  height: 2.4em;
+  padding: 0 0.6em;
+  border-radius: var(--pill);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------- tickers */
+/* One element slides (transform only); the track is the list twice. */
+.ticker {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker var(--ticker-dur, 40s) linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Route transition — every page eases in on navigation. */
@@ -145,7 +284,7 @@ button {
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
 }
 
@@ -156,10 +295,10 @@ main:focus {
 /* Scroll reveal (see components/ui/Reveal.tsx). */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(32px);
+  transform: translateY(28px);
   transition:
-    opacity 900ms var(--ease-out) calc(var(--i, 0) * 90ms),
-    transform 900ms var(--ease-out) calc(var(--i, 0) * 90ms);
+    opacity 900ms var(--ease-out) calc(var(--i, 0) * 80ms),
+    transform 900ms var(--ease-out) calc(var(--i, 0) * 80ms);
 }
 
 [data-reveal][data-visible] {
@@ -167,9 +306,52 @@ main:focus {
   transform: none;
 }
 
+/* Big headings drift a little as they cross the screen — scroll-driven, so
+   the browser runs it off the main thread (and skips it where unsupported). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes drift {
+      from {
+        transform: translate3d(-3vw, 0, 0);
+      }
+      to {
+        transform: translate3d(3vw, 0, 0);
+      }
+    }
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+  .ticker-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
   }
 }

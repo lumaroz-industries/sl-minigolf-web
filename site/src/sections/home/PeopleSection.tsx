@@ -4,6 +4,7 @@ import type { PersonFinish } from "@/content/repository";
 import type { ImageAsset } from "@/content/schema";
 import { Reveal } from "@/components/ui/Reveal";
 import { InstagramHandle } from "@/components/ui/InstagramHandle";
+import { Accent } from "@/components/ui/Accent";
 import styles from "./PeopleSection.module.css";
 
 interface PeopleSectionProps {
@@ -31,7 +32,7 @@ export function PeopleSection({ content, people, instagram = {}, style = {}, cre
         <Reveal className={styles.head}>
           <span className="kicker">{content.kicker}</span>
           <h2 id="people-title" className={styles.title}>
-            {content.heading}
+            <Accent text={content.heading} />
           </h2>
         </Reveal>
 

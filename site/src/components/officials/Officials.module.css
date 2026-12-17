@@ -31,13 +31,18 @@
 }
 
 .title {
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
 .intro {
   max-width: 46ch;
-  font-size: var(--fs-md);
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
+  line-height: 1.35;
   color: var(--fg-muted);
 }
 
@@ -309,29 +314,39 @@
   padding-bottom: 22px;
 }
 
+/* The level number: a tee marker in the chapter's colour. */
 .levelNo {
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem);
-  font-weight: 700;
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(var(--glowc) / 0.55);
+  display: grid;
+  place-items: center;
+  width: clamp(76px, 4rem + 3vw, 112px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgb(var(--glowc) / 0.8);
+  box-shadow: inset 0 0 0 6px var(--bg), inset 0 0 0 7px rgb(var(--glowc) / 0.35);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--chalk);
 }
 
 .levelSub {
-  font-size: 0.75rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--a1);
 }
 
 .levelTitle {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-family: var(--font-display);
-  font-size: var(--fs-2xl);
-  font-weight: 700;
-  line-height: 1;
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
@@ -591,15 +606,28 @@ a.orgBadge:hover {
 }
 
 .levelsPanel {
+  --fg: var(--paper-ink);
+  --fg-subtle: var(--paper-ink-3);
+  --line: var(--paper-rule-strong);
   display: grid;
   gap: 0;
   border-radius: 22px;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(180deg, var(--midnight-3), var(--midnight-2)) padding-box,
-    linear-gradient(140deg, var(--champagne), rgb(217 181 106 / 0.1) 35%, rgb(0 168 107 / 0.15) 70%, var(--champagne-soft)) border-box;
-  box-shadow: var(--shadow-2);
+  border: 2px solid var(--paper-ink);
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: var(--shadow-paper);
   overflow: hidden;
+}
+
+.levelsPanel::before {
+  content: "Scorecard · Officials";
+  padding: 12px 22px;
+  border-bottom: 2px solid var(--paper-ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 
 .levelLink {
@@ -607,7 +635,7 @@ a.orgBadge:hover {
   --a2: #138808;
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
   padding: 20px 22px;
@@ -624,17 +652,22 @@ a.orgBadge:hover {
 
 @media (hover: hover) {
   .levelLink:hover {
-    background: rgb(244 240 230 / 0.035);
+    background: var(--paper-2);
   }
 }
 
 .levelLinkNo {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 600;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--paper-ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--champagne);
+  color: var(--paper-ink);
 }
 
 .levelLinkText {
@@ -643,8 +676,9 @@ a.orgBadge:hover {
 }
 
 .levelLinkSub {
-  font-size: var(--fs-2xs);
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   color: var(--fg-subtle);
@@ -675,7 +709,9 @@ a.orgBadge:hover {
 .levelLinkCount {
   display: grid;
   justify-items: end;
-  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
   color: var(--fg-subtle);
 }
 
@@ -704,4 +740,24 @@ a.orgBadge:hover {
 .level {
   content-visibility: auto;
   contain-intrinsic-size: auto 1400px;
+}
+
+/* Phones: the scorecard rows stay inside the card. */
+@media (max-width: 560px) {
+  .levelLink {
+    gap: 12px;
+    padding: 16px;
+  }
+  .levelLinkNo {
+    width: 38px;
+    height: 38px;
+    font-size: 11px;
+  }
+  .levelLinkTitle {
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+  }
+  .levelLinkCount b {
+    font-size: 1.5rem;
+  }
 }

@@ -6,8 +6,8 @@
   width: fit-content;
   padding: 6px 12px 6px 6px;
   border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  background: rgb(255 255 255 / 0.03);
+  border: 1px solid var(--line-strong);
+  background: transparent;
   font-size: var(--fs-sm);
   font-weight: 600;
   letter-spacing: 0.01em;

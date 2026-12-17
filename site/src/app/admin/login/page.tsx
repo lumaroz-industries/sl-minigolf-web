@@ -9,7 +9,7 @@ export default function LoginPage() {
     <div className={s.login}>
       <div className={s.loginCard}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/slmga-logo-dark.svg" alt="SL Mini Golf Association" />
+        <img src="/brand/slmga-logo-light.svg" alt="SL Mini Golf Association" />
         <div>
           <p className={s.kicker}>Admin</p>
           <h1 className={s.title} style={{ fontSize: "1.75rem" }}>

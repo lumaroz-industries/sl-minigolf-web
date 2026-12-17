@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Manrope } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
 import { getSiteSettings } from "@/content/repository";
 import { getBaseUrl } from "@/lib/site-url";
 import "@/styles/globals.css";
@@ -18,6 +18,23 @@ const clash = localFont({
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
+  display: "swap",
+});
+
+/** Accent words in headings: a serif italic, like a signature on the scorecard. */
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["italic", "normal"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
+/** Scorecard labels, numbers and data. */
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -47,13 +64,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#070908",
+  themeColor: "#050706",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${clash.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${clash.variable} ${manrope.variable} ${instrument.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <body id="top">
         {/* A refreshed or reopened page always starts at the top (browsers would
             otherwise jump back to where you were). Links to a #section still work. */}

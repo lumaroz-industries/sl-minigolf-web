@@ -1410,3 +1410,300 @@ a.tile:hover::after {
   opacity: 1;
 }
 
+
+/* =====================================================================
+   FLOODLIT — the admin as the clubhouse office: the night course outside,
+   scorecard paper for notes and sign-in, chalk lines and tee markers.
+   (Appended last, so it sets the look; layout and behaviour are unchanged.)
+   ===================================================================== */
+.shell {
+  --edge: linear-gradient(var(--line-strong), var(--line-strong));
+  --panel: linear-gradient(180deg, var(--midnight-2), var(--midnight-2));
+  background:
+    radial-gradient(70% 45% at 50% -8%, rgb(31 220 148 / 0.08), transparent 62%),
+    var(--midnight);
+  /* scrolls with the page: a fixed background repaints on every scroll */
+  background-attachment: scroll;
+}
+
+.shell ::selection {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+/* ---- top bar */
+.bar {
+  background: rgb(5 7 6 / 0.94);
+}
+
+.bar::after {
+  background: var(--line-strong);
+  opacity: 1;
+}
+
+.nav a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nav a:hover {
+  color: var(--fg);
+  background: rgb(243 239 230 / 0.06);
+  box-shadow: none;
+}
+
+.nav a[aria-current="page"] {
+  color: var(--gold-ink);
+  background: var(--gold);
+  box-shadow: none;
+}
+
+/* ---- page heading */
+.head::after {
+  height: 3px;
+  background: var(--fg);
+  opacity: 0.9;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+
+.kicker::before {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: none;
+  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 6px currentColor;
+}
+
+.title {
+  font-size: clamp(2.4rem, 1.4rem + 3vw, 4.4rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--fg);
+  filter: none;
+}
+
+.lede {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+
+/* ---- panels: flat night cards with a chalk line (no metal, no streak) */
+.tile,
+.section,
+.row,
+.photo,
+.dialog,
+.empty {
+  border: 1px solid var(--line-strong);
+  background: var(--midnight-2);
+  box-shadow: none;
+}
+
+.tile {
+  border-radius: 20px;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.tile:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.tileTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ---- lists: a ruled scorecard table */
+.list {
+  gap: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.row {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row:hover {
+  background: rgb(243 239 230 / 0.035);
+}
+
+.rowTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.pill,
+.pillDraft,
+.pillLive,
+.pillWarn {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+/* ---- buttons: lane-shaped pills */
+.btn {
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.btn:hover {
+  border-color: var(--fg);
+  background: rgb(243 239 230 / 0.05);
+}
+
+.primary {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: none;
+}
+
+.primary:hover {
+  border-color: var(--gold-soft);
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+
+.danger {
+  border-color: rgb(255 91 56 / 0.55);
+  color: #ff9a82;
+}
+
+.danger:hover {
+  border-color: var(--flag);
+  background: rgb(255 91 56 / 0.1);
+}
+
+/* ---- fields */
+.label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.input,
+.select,
+.textarea {
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--midnight);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(31 220 148 / 0.16);
+}
+
+/* ---- notes are pinned to the board on scorecard paper */
+.notice {
+  border: 2px solid var(--paper-ink);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: var(--shadow-paper);
+}
+
+.notice code {
+  background: var(--paper-2);
+  color: var(--paper-ink);
+}
+
+/* ---- sign in: the scorecard you sign */
+.loginCard {
+  --fg: var(--paper-ink);
+  --fg-muted: var(--paper-ink-2);
+  --fg-subtle: var(--paper-ink-3);
+  --line: var(--paper-rule);
+  --line-strong: var(--paper-rule-strong);
+  border: 2px solid var(--paper-ink);
+  border-radius: 26px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 35px, rgb(12 17 14 / 0.05) 35px 36px),
+    var(--paper);
+  color: var(--paper-ink);
+  box-shadow: var(--shadow-paper);
+}
+
+.loginCard::before,
+.loginCard::after {
+  display: none;
+}
+
+.loginCard .input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--paper-ink);
+  border-radius: 0;
+  color: var(--paper-ink);
+}
+
+.loginCard .input:focus {
+  border-color: var(--c-emerald-deep);
+  box-shadow: 0 2px 0 0 var(--c-emerald-deep);
+}
+
+.loginCard .primary {
+  border-color: var(--paper-ink);
+  background: var(--paper-ink);
+  color: var(--paper);
+}
+
+.loginCard .primary:hover {
+  border-color: var(--c-emerald-deep);
+  background: var(--c-emerald-deep);
+  color: var(--paper);
+}

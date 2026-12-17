@@ -52,6 +52,8 @@ export default async function PlayersPage() {
 
   // Buttons under the Top 7 that jump to each level section shown on the page, then the districts.
   const LABELS: Record<PlayerSection, string> = { international: "International", national: "National", state: "State" };
+  // Each section shown is a hole on the course, numbered in page order (the Top 7 is hole 01).
+  const holeOf = (id: string) => 2 + jumps.findIndex((j) => j.id === id);
   const jumps = [
     ...SHOWN.filter((_, i) => sectionLists[i].length > 0).map((s) => ({ id: s, label: LABELS[s] })),
     ...(districts.districts.length ? [{ id: "districts", label: "District" }] : []),
@@ -90,7 +92,7 @@ export default async function PlayersPage() {
         </div>
         <p className={`container ${styles.note}`}>{content.note}</p>
         {jumps.length > 0 && (
-          <nav className={`container ${styles.jump}`} aria-label="Jump to a section">
+          <nav className={`container ${styles.jump}`} aria-label="Jump to a section" style={{ "--n": jumps.length } as React.CSSProperties}>
             {jumps.map((j) => (
               <a key={j.id} href={`#${j.id}`} className={styles.jumpLink} data-theme={j.id}>
                 {j.label}
@@ -111,9 +113,10 @@ export default async function PlayersPage() {
           intro={content[section].intro}
           // The International card can have its own photo.
           players={sectionLists[i].map((p) => card(p, section === "international" ? (p.intlPhoto ?? p.photo)?.src : p.photo?.src))}
+          hole={holeOf(section)}
         />
       ))}
-      <DistrictSection {...districts} districts={districts.districts.map((x) => ({ slug: x.slug, name: x.name, players: players.filter((p) => sameDistrict(p.district, x.name)).length }))} />
+      <DistrictSection {...districts} hole={holeOf("districts")} districts={districts.districts.map((x) => ({ slug: x.slug, name: x.name, players: players.filter((p) => sameDistrict(p.district, x.name)).length }))} />
       <PlayerDirectory players={directory} {...content.directory} />
     </div>
   );

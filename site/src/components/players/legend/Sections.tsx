@@ -53,11 +53,11 @@ export function TopSevenLineup({ players, kicker, heading, intro, note }: { play
 }
 
 /** A level section (International, National, State): the first players and a way to see them all. */
-export function LevelSection({ id, theme, kicker, heading, intro, players }: { id: string; theme: "international" | "national" | "state"; kicker: string; heading: string; intro?: string; players: LegendPlayer[] }) {
+export function LevelSection({ id, theme, kicker, heading, intro, players, hole }: { id: string; theme: "international" | "national" | "state"; kicker: string; heading: string; intro?: string; players: LegendPlayer[]; hole?: number }) {
   if (!players.length) return null;
   const shown = players.slice(0, SECTION_PREVIEW);
   return (
-    <section className={s.section} data-theme={theme} id={id} aria-labelledby={`${id}-title`}>
+    <section className={s.section} data-theme={theme} id={id} aria-labelledby={`${id}-title`} style={hole ? ({ "--hole": `"${String(hole).padStart(2, "0")}"` } as React.CSSProperties) : undefined}>
       <div className="container">
         <div id={`${id}-title`}>
           <SectionHead kicker={kicker} heading={heading} intro={intro} count={players.length} />
@@ -81,10 +81,10 @@ export function LevelSection({ id, theme, kicker, heading, intro, players }: { i
 }
 
 /** Players by district: one link per district. */
-export function DistrictSection({ kicker, heading, intro, districts }: { kicker: string; heading: string; intro: string; districts: Array<{ slug: string; name: string; players: number }> }) {
+export function DistrictSection({ kicker, heading, intro, districts, hole }: { kicker: string; heading: string; intro: string; districts: Array<{ slug: string; name: string; players: number }>; hole?: number }) {
   if (!districts.length) return null;
   return (
-    <section className={s.section} data-theme="districts" id="districts" aria-labelledby="districts-title">
+    <section className={s.section} data-theme="districts" id="districts" aria-labelledby="districts-title" style={hole ? ({ "--hole": `"${String(hole).padStart(2, "0")}"` } as React.CSSProperties) : undefined}>
       <div className="container">
         <div id="districts-title">
           <SectionHead kicker={kicker} heading={heading} intro={intro} count={districts.length} />

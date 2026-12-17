@@ -11,29 +11,53 @@
 }
 
 .kicker {
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: 0.24em;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #e9cf8a;
+  color: var(--gold);
+}
+
+.kicker::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 7px currentColor;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.3rem + 3vw, 4rem);
+  font-size: var(--fs-3xl);
   font-weight: 600;
-  line-height: 0.95;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
+}
+
+.title em {
+  color: var(--gold);
 }
 
 .intro {
   max-width: 60ch;
+  font-size: var(--fs-md);
   color: var(--fg-muted);
 }
 
+/* The filter bar: a scorecard strip. */
 .filters {
   display: grid;
-  gap: 12px;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: var(--surface-1);
 }
 
 .levels {
@@ -43,27 +67,28 @@
 }
 
 .level {
-  height: 40px;
+  height: 42px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--fg-muted);
-  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
 
 .level:hover {
   color: var(--fg);
-  border-color: rgb(233 207 138 / 0.4);
+  border-color: var(--fg);
 }
 
 .level[aria-pressed="true"] {
-  border-color: transparent;
-  background: linear-gradient(135deg, #fbecc4, #e3c27a 45%, #b38d45);
-  color: #1a1206;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--gold-ink);
 }
 
 .selects {
@@ -80,7 +105,7 @@
   height: 46px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
@@ -95,11 +120,12 @@
 .reset {
   height: 46px;
   padding: 0 16px;
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #e9cf8a;
+  color: var(--gold);
 }
 
 .grid {
@@ -307,12 +333,20 @@
 }
 
 .more button {
-  padding: 12px 22px;
+  min-height: 52px;
+  padding: 0 26px;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--gold);
+  background: var(--gold);
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--fg);
+  color: var(--gold-ink);
+  transition: transform var(--dur) var(--ease-out), background-color var(--dur-fast);
+}
+
+.more button:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px);
 }
 
 /* Cards far off screen are skipped by the browser until they come near.

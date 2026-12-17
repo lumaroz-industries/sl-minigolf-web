@@ -142,6 +142,19 @@ export function TopSeven({ slots, revealLabel }: TopSevenProps) {
 
   useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
 
+  // Off screen, the front card's lights (edge, sweep, sparkles) pause: nothing animates that nobody sees.
+  const stageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) el.removeAttribute("data-offscreen");
+      else el.setAttribute("data-offscreen", "");
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Pointer tilt on the front card (mouse only): the card's own transform,
   // once per frame, eased by its CSS transition.
   const tilt = (e: React.PointerEvent<HTMLElement>) => {
@@ -164,6 +177,7 @@ export function TopSeven({ slots, revealLabel }: TopSevenProps) {
 
   return (
     <div
+      ref={stageRef}
       className={styles.stage}
       onPointerLeave={(e) => {
         if (e.pointerType !== "mouse") return;

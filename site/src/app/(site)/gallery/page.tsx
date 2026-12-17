@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accent } from "@/components/ui/Accent";
 import Link from "next/link";
 import { findNavItem } from "@/config/navigation";
 import { GALLERY_CATEGORIES, getAlbums, getGalleryPageContent } from "@/content/repository";
@@ -28,7 +29,9 @@ export default async function GalleryPage() {
         <div className={styles.top}>
         <header className={styles.header}>
           <span className="kicker">{content.kicker}</span>
-          <h1 className={styles.title}>{content.heading}</h1>
+          <h1 className={styles.title}>
+            <Accent text={content.heading} />
+          </h1>
           <p className={styles.intro}>{content.intro}</p>
           {photos.length > 0 && (
             <p className={styles.stats}>

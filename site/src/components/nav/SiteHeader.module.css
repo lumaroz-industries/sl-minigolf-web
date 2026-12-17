@@ -1,275 +1,277 @@
+/*
+ * Site header — a scoreboard strip across the top of the course.
+ * Transparent over the floodlight; once the page scrolls it settles onto a
+ * dark glass bar with a chalk line under it (blur only on this 68px strip).
+ */
 .header {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 100;
-  padding: 14px var(--gutter) 0;
+  z-index: 60;
+  height: var(--nav-h);
   pointer-events: none;
 }
 
+/* A soft shade so the bar reads over bright pages before it turns solid. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -24px;
+  background: linear-gradient(180deg, rgb(5 7 6 / 0.7), rgb(5 7 6 / 0));
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+
+.header[data-scrolled]::after {
+  opacity: 1;
+}
+.header[data-scrolled]::before {
+  opacity: 0;
+}
+
+.header[data-menu-open]::after,
+.header[data-menu-open]::before {
+  opacity: 0;
+}
+
 .bar {
-  pointer-events: auto;
-  max-width: var(--max-w);
-  height: var(--nav-h);
-  margin-inline: auto;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 0 10px 0 20px;
-  position: relative;
-  border-radius: 999px;
-  /* Emerald-to-gold hairline edge, as on the site's premium cards. */
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--glass-bg), var(--glass-bg)) padding-box,
-    linear-gradient(100deg, rgb(205 176 122 / 0.55), rgb(242 239 232 / 0.06) 35%, rgb(242 239 232 / 0.04) 65%, rgb(205 176 122 / 0.45)) border-box;
-  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.06),
-    0 10px 40px -20px rgb(0 0 0 / 0.8);
-  transition:
-    background var(--dur) var(--ease-out),
-    backdrop-filter var(--dur) var(--ease-out),
-    border-color var(--dur) var(--ease-out),
-    box-shadow var(--dur) var(--ease-out);
+  gap: clamp(12px, 2vw, 28px);
+  height: 100%;
+  max-width: calc(var(--max-w) + 120px);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  pointer-events: auto;
 }
 
-.header[data-scrolled] .bar {
-  background:
-    linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)) padding-box,
-    linear-gradient(100deg, rgb(205 176 122 / 0.65), rgb(242 239 232 / 0.06) 35%, rgb(242 239 232 / 0.04) 65%, rgb(205 176 122 / 0.55)) border-box;
-  backdrop-filter: blur(var(--glass-blur-strong)) saturate(150%);
-  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(150%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.05),
-    0 16px 50px -20px rgb(0 0 0 / 0.95);
-}
-
-/* When the menu is open the bar dissolves into the overlay. */
-.header[data-menu-open] .bar {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
+/* --------------------------------------------------------------- brand */
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  padding: 6px 0;
-  border-radius: 6px;
+  flex: none;
+  min-height: 44px;
 }
 
 .mark {
   width: auto;
-  height: 24px;
-  transition: transform var(--dur) var(--ease-out);
+  height: 26px;
+  transition: transform var(--dur) var(--ease-spring);
 }
 
 .brand:hover .mark {
-  transform: translateX(2px);
+  transform: rotate(-4deg) scale(1.04);
 }
 
 .brandText {
   display: grid;
   padding-left: 14px;
-  border-left: 1px solid var(--line);
-  font-size: var(--fs-2xs);
-  font-weight: 700;
-  line-height: 1.25;
+  border-left: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.5;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--fg-muted);
+  white-space: nowrap;
 }
 
 .brandText b {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--gold);
 }
 
-@media (max-width: 480px) {
-  .brandText {
-    display: none;
-  }
+/* ---------------------------------------------------------- quick links */
+.links {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  margin-inline: auto;
+  padding: 5px;
+  border-radius: var(--pill);
+  border: 1px solid var(--line);
+  background: rgb(5 7 6 / 0.35);
+  counter-reset: hole 1;
+}
+
+.quick {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+/* The hole number, scorecard style. */
+.quick::before {
+  counter-increment: hole;
+  content: counter(hole, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--fg-subtle);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.quick:hover {
+  color: var(--fg);
+  background: rgb(243 239 230 / 0.06);
+}
+
+.quick[aria-current="page"] {
+  color: var(--gold-ink);
+  background: var(--gold);
+}
+
+.quick[aria-current="page"]::before {
+  color: rgb(26 18 6 / 0.6);
+}
+
+/* --------------------------------------------------------------- right */
+.app {
+  display: none;
+  flex: none;
 }
 
 .toggle {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  height: 44px;
-  padding: 0 8px 0 16px;
-  border-radius: 999px;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast);
+  flex: none;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 6px 0 18px;
+  border-radius: var(--pill);
+  border: 1px solid var(--line-strong);
+  background: rgb(5 7 6 / 0.4);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
-@media (hover: hover) {
-  .toggle:hover {
-    background: rgb(205 176 122 / 0.1);
-  }
+.toggle:hover {
+  border-color: var(--fg);
+}
 
-  .toggle:hover .toggleIcon span:last-child {
-    width: 13px;
-  }
+.header[data-menu-open] .toggle {
+  background: var(--chalk);
+  color: var(--paper-ink);
+  border-color: var(--chalk);
 }
 
 .toggleLabel {
-  min-width: 3.6em;
-  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 
+/* A hole cup: two lines that close into a cross. */
 .toggleIcon {
   position: relative;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--line-accent);
   display: grid;
   place-items: center;
-  transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+.header[data-menu-open] .toggleIcon {
+  background: var(--paper-ink);
 }
 
 .toggleIcon span {
   position: absolute;
-  left: 8px;
-  height: 1.5px;
-  border-radius: 1px;
-  background: currentColor;
-  transition:
-    transform var(--dur) var(--ease-out),
-    width var(--dur) var(--ease-out),
-    top var(--dur) var(--ease-out);
+  width: 13px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: var(--bg);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.header[data-menu-open] .toggleIcon span {
+  background: var(--chalk);
 }
 
 .toggleIcon span:first-child {
-  top: 11px;
-  width: 13px;
+  transform: translateY(-3px);
 }
-
 .toggleIcon span:last-child {
-  top: 17px;
-  width: 9px;
+  transform: translateY(3px) scaleX(0.6);
+  transform-origin: right;
 }
 
-.toggle[aria-expanded="true"] .toggleIcon {
-  background: var(--c-emerald);
-  border-color: var(--c-emerald);
-  color: var(--c-black);
-}
-
-.toggle[aria-expanded="true"] .toggleIcon span {
-  top: 14px;
-  width: 13px;
-}
-
-.toggle[aria-expanded="true"] .toggleIcon span:first-child {
+.header[data-menu-open] .toggleIcon span:first-child {
   transform: rotate(45deg);
 }
-
-.toggle[aria-expanded="true"] .toggleIcon span:last-child {
+.header[data-menu-open] .toggleIcon span:last-child {
   transform: rotate(-45deg);
+  transform-origin: center;
 }
 
-/* A light streak along the top edge of the bar. */
-.bar::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 14%;
-  right: 14%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
-  pointer-events: none;
+@media (min-width: 720px) {
+  .app {
+    display: inline-flex;
+  }
+  .toggle {
+    margin-left: 0;
+  }
 }
 
-.header[data-menu-open] .bar::before {
-  display: none;
-}
-
-/* ============================================================ quick links */
-.links {
-  display: none;
-  margin-left: auto;
-  align-items: center;
-  gap: 2px;
-}
-
-@media (min-width: 1100px) {
+@media (min-width: 1180px) {
   .links {
     display: flex;
   }
-  .header[data-menu-open] .links {
-    visibility: hidden;
-  }
 }
 
-.quick {
-  position: relative;
-  padding: 9px 14px;
-  border-radius: 999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--fg-muted);
-  transition: color var(--dur-fast), background var(--dur-fast);
-}
-
-.quick:hover {
-  color: var(--fg);
-  background: rgb(255 255 255 / 0.05);
-}
-
-/* Current page: a champagne outline with a small glowing golf ball under it. */
-.quick[aria-current="page"] {
-  color: var(--fg);
-  background: rgb(205 176 122 / 0.1);
-  box-shadow: inset 0 0 0 1px rgb(205 176 122 / 0.4);
-}
-
-.quick[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  width: 5px;
-  height: 5px;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #cfd6d3);
-  box-shadow: 0 0 8px rgb(205 176 122 / 0.9);
-}
-
-.quick:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: 999px;
-}
-
-@media (min-width: 1100px) {
-  .toggle {
-    margin-left: 8px;
-  }
-}
-
-/* The Android app download, just before the Menu button. */
-.app {
-  margin-left: auto;
-  margin-right: -6px;
-}
-
-@media (min-width: 1100px) {
+@media (max-width: 1179px) {
   .app {
-    margin-left: 0;
-    margin-right: -8px;
+    margin-left: auto;
   }
-  .header[data-menu-open] .app {
-    visibility: hidden;
+}
+
+@media (max-width: 719px) {
+  .brandText {
+    display: none;
+  }
+}
+
+/* Laptop widths: the quick links need the room — the brand keeps its mark only. */
+@media (min-width: 1180px) and (max-width: 1439px) {
+  .brandText {
+    display: none;
+  }
+  .quick {
+    padding: 9px 11px;
+  }
+  .bar {
+    gap: 14px;
   }
 }

@@ -1,195 +1,208 @@
 /*
- * Homepage after the fall: numbers, Top 7, latest stories.
- * Hover effects only move/fade (transform, opacity); nothing resizes.
+ * At a glance — the association's numbers printed as a scorecard on paper,
+ * with the name running past above it like a stadium board.
  */
-/* From the black of the sky into the site's midnight green, with the mowing stripes. */
 .atlas {
   position: relative;
-  background:
-    radial-gradient(60% 50% at 50% 0%, rgb(255 180 107 / 0.05), transparent 70%),
-    linear-gradient(180deg, #000 0%, var(--midnight) 40%, var(--midnight) 100%);
+}
+
+/* ------------------------------------------------------------- ticker */
+.ticker {
+  position: relative;
+  z-index: 1;
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+  background: var(--midnight);
+}
+
+.tickerRun {
+  display: flex;
+  flex: none;
+}
+
+.tickerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1rem + 2.4vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--chalk);
+}
+
+.tickerItem[data-serif] {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--gold);
+}
+
+.tickerBall {
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #d9d4c8 60%, #9b9586);
+}
+
+/* ------------------------------------------------------------ scorecard */
+.numbers {
+  position: relative;
+  padding-block: clamp(64px, 9vw, 140px);
+  overflow: hidden;
+}
+
+/* faint ruled lines, like the back of a scorecard */
+.numbers::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 39px, rgb(12 17 14 / 0.05) 39px 40px);
+  pointer-events: none;
 }
 
 .head {
+  position: relative;
   display: grid;
-  gap: 14px;
-  margin-bottom: clamp(28px, 4vw, 48px);
-}
-
-.headRow {
-  grid-template-columns: 1fr auto;
-  align-items: end;
+  gap: 18px;
+  margin-bottom: clamp(32px, 5vw, 64px);
 }
 
 .title {
-  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  font-size: var(--fs-mega);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
 .title em {
-  font-style: normal;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--champagne);
+  color: var(--accent);
+  letter-spacing: -0.03em;
 }
 
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--fg);
-  transition:
-    border-color var(--dur) var(--ease-out),
-    background var(--dur) var(--ease-out);
+.lede {
+  max-width: 52ch;
+  font-size: var(--fs-md);
+  color: var(--fg-muted);
 }
 
-.more svg {
-  transition: transform var(--dur) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .more:hover {
-    border-color: var(--line-accent);
-    background: rgb(0 168 107 / 0.1);
-  }
-  .more:hover svg {
-    transform: translateX(3px);
-  }
-}
-
-@media (max-width: 640px) {
-  .headRow {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-  .more {
-    justify-self: start;
-  }
-}
-
-/* ================================================================ numbers */
-.numbers {
-  padding-block: clamp(5rem, 3rem + 6vw, 8rem) clamp(4rem, 3rem + 4vw, 6rem);
-}
-
-/* A scoreboard: one framed panel with a champagne hairline, cells divided by fine rules. */
 .statGrid {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: 24px;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(180deg, var(--midnight-3), var(--midnight-2)) padding-box,
-    linear-gradient(135deg, var(--champagne), rgb(205 176 122 / 0.1) 30%, rgb(242 239 232 / 0.06) 70%, var(--champagne-soft)) border-box;
-  box-shadow: var(--shadow-2), 0 40px 80px -50px rgb(0 0 0 / 0.9);
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
   overflow: hidden;
+  background: var(--bg);
 }
 
-/* A thin light along the top edge. */
-.statGrid::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 10%;
-  right: 10%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(244 240 230 / 0.55), transparent);
+@media (min-width: 760px) {
+  .statGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.statGrid li + li {
-  border-left: 1px solid var(--line);
+@media (min-width: 1100px) {
+  .statGrid {
+    grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  }
+}
+
+.cell {
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  margin: 0 -1px -1px 0;
 }
 
 .stat {
   position: relative;
   display: grid;
-  gap: 6px;
-  height: 100%;
-  padding: clamp(26px, 2.4vw, 38px) clamp(18px, 1.8vw, 28px) clamp(24px, 2.2vw, 32px);
-  overflow: hidden;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100%;
+  padding: 0;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
-/* A sliver of light that rises on hover. */
-.stat::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent, rgb(0 168 107 / 0.12));
-  opacity: 0;
-  transform: translateY(30%);
-  transition:
-    opacity var(--dur) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
+.stat:hover {
+  background: var(--surface-1);
 }
 
-.stat[data-gold]::before {
-  background: linear-gradient(180deg, transparent, rgb(227 194 122 / 0.14));
-}
-
-@media (hover: hover) {
-  .stat:hover::before {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.stat b {
-  position: relative;
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 1.8rem + 3.4vw, 5rem);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-}
-
-.stat[data-gold] b {
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.statHole {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface-1);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--fg-subtle);
 }
 
 .statLabel {
-  position: relative;
-  margin-top: 6px;
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: var(--tracking-caps);
+  padding: 16px 16px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--fg);
+}
+
+.statNum {
+  padding: 6px 16px 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 2rem + 3.4vw, 5.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  transition: transform var(--dur) var(--ease-out);
+  transform-origin: left bottom;
+}
+
+.stat[data-gold] .statNum {
+  color: var(--gold-deep);
 }
 
 .stat[data-gold] .statLabel {
-  color: var(--gold);
+  color: var(--gold-deep);
+}
+
+.stat:hover .statNum {
+  transform: translateY(-3px) scale(1.03);
 }
 
 .statSub {
-  position: relative;
-  font-size: var(--fs-sm);
+  padding: 8px 16px 20px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.3;
   color: var(--fg-muted);
 }
 
-@media (max-width: 520px) {
-  .statGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .statGrid li + li {
-    border-left: 0;
-  }
-  .statGrid li:nth-child(even) {
-    border-left: 1px solid var(--line);
-  }
-  .statGrid li:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
+.statGo {
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-out);
 }
 
+.stat:hover .statGo {
+  opacity: 1;
+  transform: none;
+}

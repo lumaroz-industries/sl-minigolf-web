@@ -12,7 +12,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: glint 5s ease-in-out infinite;
+  /* static gold (the moving glint repainted every frame) */
 }
 
 .signature:hover {
@@ -150,7 +150,7 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #e8f3ff;
-    animation: badgeTurn 6s linear infinite;
+    /* static (the turning ring repainted every frame) */
   }
 }
 

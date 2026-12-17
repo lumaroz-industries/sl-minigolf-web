@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useUrlState } from "@/components/ui/useUrlState";
 import b from "@/components/ui/Browse.module.css";
 import { LegendCard } from "./legend/LegendCard";
+import { Accent } from "@/components/ui/Accent";
 import styles from "./Directory.module.css";
 
 /** Players shown at first, and added each time the end of the list comes near. */
@@ -95,7 +96,7 @@ export function PlayerDirectory({ players, heading, intro, kicker, emptyHeading,
       <header className={styles.head}>
         <span className={styles.kicker}>{kicker}</span>
         <h2 id="directory-title" className={styles.title}>
-          {heading}
+          <Accent text={heading} />
         </h2>
         <p className={styles.intro}>{intro}</p>
       </header>

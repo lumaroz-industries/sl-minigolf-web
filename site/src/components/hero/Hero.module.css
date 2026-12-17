@@ -1,13 +1,18 @@
 /* Shared hero pieces for the Articles and Updates pages. */
 
 /* ---------------------------------------------------------- outlined word */
+/* The accent word of a page title: the house serif in gold foil (static). */
 .outline {
-  color: transparent;
-  -webkit-text-stroke: 2px rgb(255 255 255 / 0.92);
-  background: linear-gradient(100deg, transparent 40%, rgb(0 168 107 / 0.35) 50%, transparent 60%) 0 0 / 300% 100%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  background: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
-  animation: sweep 6s ease-in-out 1s infinite;
+  color: transparent;
+  padding-right: 0.06em;
 }
 
 @keyframes sweep {
@@ -203,17 +208,19 @@
   left: -60%;
   width: 40%;
   background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.18), transparent);
-  transform: skewX(-16deg);
+  transform: translateX(0) skewX(-16deg);
+  will-change: transform;
   animation: glide 5s ease-in-out 1.5s infinite;
 }
 
+/* transform only (the browser's compositor moves it; no layout or repaint) */
 @keyframes glide {
   0%,
   55% {
-    left: -60%;
+    transform: translateX(0) skewX(-16deg);
   }
   100% {
-    left: 140%;
+    transform: translateX(500%) skewX(-16deg);
   }
 }
 
