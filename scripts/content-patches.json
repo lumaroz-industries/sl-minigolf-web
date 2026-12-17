@@ -164,5 +164,195 @@
         ]
       }
     }
+  },
+  {
+    "once": "state-portrait-aryan-pawar",
+    "why": "Studio portrait for Aryan Pawar",
+    "create": [
+      {
+        "path": "public/players/aryan-pawar/card.webp",
+        "from": "players/aryan-pawar/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/aryan-pawar.json",
+    "set": {
+      "photo": {
+        "src": "/players/aryan-pawar/card.webp",
+        "alt": "Aryan Pawar",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-abha-jogi",
+    "why": "Studio portrait for Abha Jogi",
+    "create": [
+      {
+        "path": "public/players/abha-jogi/card.webp",
+        "from": "players/abha-jogi/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/abha-jogi.json",
+    "set": {
+      "photo": {
+        "src": "/players/abha-jogi/card.webp",
+        "alt": "Abha Jogi",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-shrushti-nagrale",
+    "why": "Studio portrait for Shrushti Nagrale",
+    "create": [
+      {
+        "path": "public/players/shrushti-nagrale/card.webp",
+        "from": "players/shrushti-nagrale/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shrushti-nagrale.json",
+    "set": {
+      "photo": {
+        "src": "/players/shrushti-nagrale/card.webp",
+        "alt": "Shrushti Nagrale",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-pouravi-gawande",
+    "why": "Studio portrait for Pouravi Gawande",
+    "create": [
+      {
+        "path": "public/players/pouravi-gawande/card.webp",
+        "from": "players/pouravi-gawande/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/pouravi-gawande.json",
+    "set": {
+      "photo": {
+        "src": "/players/pouravi-gawande/card.webp",
+        "alt": "Pouravi Gawande",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-gargee-thipe",
+    "why": "Studio portrait for Gargee Thipe",
+    "create": [
+      {
+        "path": "public/players/gargee-thipe/card.webp",
+        "from": "players/gargee-thipe/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/gargee-thipe.json",
+    "set": {
+      "photo": {
+        "src": "/players/gargee-thipe/card.webp",
+        "alt": "Gargee Thipe",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-aasta-chaudhari",
+    "why": "Studio portrait for Aasta Chaudhari",
+    "create": [
+      {
+        "path": "public/players/aasta-chaudhari/card.webp",
+        "from": "players/aasta-chaudhari/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/aasta-chaudhari.json",
+    "set": {
+      "photo": {
+        "src": "/players/aasta-chaudhari/card.webp",
+        "alt": "Aasta Chaudhari",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-afiya-mithani",
+    "why": "Studio portrait for Afiya Mithani",
+    "create": [
+      {
+        "path": "public/players/afiya-mithani/card.webp",
+        "from": "players/afiya-mithani/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/afiya-mithani.json",
+    "set": {
+      "photo": {
+        "src": "/players/afiya-mithani/card.webp",
+        "alt": "Afiya Mithani",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-shifa-meshram",
+    "why": "Studio portrait for Shifa Meshram",
+    "create": [
+      {
+        "path": "public/players/shifa-meshram/card.webp",
+        "from": "players/shifa-meshram/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shifa-meshram.json",
+    "set": {
+      "photo": {
+        "src": "/players/shifa-meshram/card.webp",
+        "alt": "Shifa Meshram",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-amish-sheikh",
+    "why": "Studio portrait for Amish Sheikh",
+    "create": [
+      {
+        "path": "public/players/amish-sheikh/card.webp",
+        "from": "players/amish-sheikh/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/amish-sheikh.json",
+    "set": {
+      "photo": {
+        "src": "/players/amish-sheikh/card.webp",
+        "alt": "Amish Sheikh",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "state-portrait-kundan-chatap",
+    "why": "Studio portrait for Kundan Chatap",
+    "create": [
+      {
+        "path": "public/players/kundan-chatap/card.webp",
+        "from": "players/kundan-chatap/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/kundan-chatap.json",
+    "set": {
+      "photo": {
+        "src": "/players/kundan-chatap/card.webp",
+        "alt": "Kundan Chatap",
+        "width": 960,
+        "height": 1200
+      }
+    }
   }
 ]
