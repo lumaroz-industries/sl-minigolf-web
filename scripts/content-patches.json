@@ -464,5 +464,13 @@
     "set": {
       "district": "Pune"
     }
+  },
+  {
+    "once": "district-pune-player-d-1",
+    "why": "Vaidehi Thamke: district Pune",
+    "path": "src/content/sources/local/players/player-d.json",
+    "set": {
+      "district": "Pune"
+    }
   }
 ]
