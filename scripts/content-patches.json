@@ -432,5 +432,37 @@
         "prakruti-vijay-kailabag"
       ]
     }
+  },
+  {
+    "once": "district-pune-suyash-lahane-1",
+    "why": "Suyash Lahane: district Pune",
+    "path": "src/content/sources/local/players/suyash-lahane.json",
+    "set": {
+      "district": "Pune"
+    }
+  },
+  {
+    "once": "district-pune-sakshi-lahane-1",
+    "why": "Sakshi Lahane: district Pune",
+    "path": "src/content/sources/local/players/sakshi-lahane.json",
+    "set": {
+      "district": "Pune"
+    }
+  },
+  {
+    "once": "district-pune-player-a-1",
+    "why": "Vaishnavi Tekade: district Pune",
+    "path": "src/content/sources/local/players/player-a.json",
+    "set": {
+      "district": "Pune"
+    }
+  },
+  {
+    "once": "district-pune-sakshi-devadhe-1",
+    "why": "Sakshi Devadhe: district Pune",
+    "path": "src/content/sources/local/players/sakshi-devadhe.json",
+    "set": {
+      "district": "Pune"
+    }
   }
 ]
