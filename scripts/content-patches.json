@@ -392,5 +392,25 @@
         "height": 1200
       }
     }
+  },
+  {
+    "once": "national-samiksha-thorat-1",
+    "why": "Add Samiksha Thorat (National, Pune)",
+    "create": [
+      {
+        "path": "src/content/sources/local/players/samiksha-thorat.json",
+        "from": "players/samiksha-thorat.json"
+      },
+      {
+        "path": "public/players/samiksha-thorat/card.webp",
+        "from": "players/samiksha-thorat/card.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players.json",
+    "addToList": {
+      "national.players": [
+        "samiksha-thorat"
+      ]
+    }
   }
 ]

@@ -1,0 +1,20 @@
+{
+  "slug": "samiksha-thorat",
+  "name": "Samiksha Thorat",
+  "gender": "female",
+  "district": "Pune",
+  "card": "national",
+  "photo": {
+    "src": "/players/samiksha-thorat/card.webp",
+    "alt": "Samiksha Thorat",
+    "width": 960,
+    "height": 1200
+  },
+  "medals": {
+    "gold": 1,
+    "silver": 0,
+    "bronze": 2
+  },
+  "results": [],
+  "draft": false
+}
