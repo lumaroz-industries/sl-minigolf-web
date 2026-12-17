@@ -643,5 +643,24 @@
       "public/updates/12th-maharashtra-state-minigolf-championship-2026-27/poster.webp",
       "public/updates/state-level-school-minigolf-championship-2026-27/poster.webp"
     ]
+  },
+  {
+    "once": "update-nagpur-championships-cover-1",
+    "why": "New cover for the Nagpur championships update",
+    "create": [
+      {
+        "path": "public/updates/state-minigolf-championships-nagpur-2026-27/cover.webp",
+        "from": "updates/state-minigolf-championships-nagpur-2026-27/cover.webp"
+      }
+    ],
+    "replace": [
+      {
+        "path": "src/content/sources/local/updates/state-minigolf-championships-nagpur-2026-27.md",
+        "from": "updates/state-minigolf-championships-nagpur-2026-27.md"
+      }
+    ],
+    "remove": [
+      "public/updates/state-minigolf-championships-nagpur-2026-27/poster.webp"
+    ]
   }
 ]

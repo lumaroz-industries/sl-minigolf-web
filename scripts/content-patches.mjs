@@ -75,6 +75,18 @@ for (const p of patches) {
     console.log(`created ${created.length} files (${p.why}), commit ${id}`);
   }
 
+  // Files replaced with a new version (the previous one is kept in history).
+  for (const r of p.replace ?? []) {
+    const id = await nextCommit();
+    if (await exists(r.path)) await query([
+      `insert or ignore into files (path, mime, size, sha256, chunks, created_at, created_by) select ${q(`.history/${id}/${r.path}`)}, mime, size, sha256, chunks, ${Date.now()}, created_by from files where path = ${q(r.path)}`,
+      `insert or ignore into file_chunks (path, idx, data) select ${q(`.history/${id}/${r.path}`)}, idx, data from file_chunks where path = ${q(r.path)}`,
+    ].join(";\n"));
+    await addFile(r.path, readFileSync(new URL(r.from, FILES)));
+    await query(`insert into commits (id, at, user_name, message, paths) values (${id}, ${Date.now()}, 'Website update', ${q(`Website update: ${p.why}`)}, ${q(JSON.stringify([r.path]))})`);
+    console.log(`replaced: ${r.path} (${p.why}), commit ${id}`);
+  }
+
   // Files removed for good (the previous version is kept in history).
   const removed = [];
   for (const r of p.remove ?? []) {

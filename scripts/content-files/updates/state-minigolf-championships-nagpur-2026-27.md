@@ -6,10 +6,10 @@ publishedAt: "2026-12-17"
 summary: Two state championships in Nagpur from 29 December 2026 to 3 January 2027 — the 12th Maharashtra State Minigolf Championship (U-15, U-19, Senior) and the State Level School Minigolf Championship (U-14, U-17, U-19).
 pinned: true
 image:
-  src: /updates/state-minigolf-championships-nagpur-2026-27/poster.webp
-  alt: Poster of the 12th Maharashtra State Minigolf Championship 2026–27, Nagpur
-  width: 720
-  height: 478
+  src: /updates/state-minigolf-championships-nagpur-2026-27/cover.webp
+  alt: State Minigolf Championships 2026–27, Nagpur, 29 December 2026 to 3 January 2027 — a white ball rolling on an emerald minigolf lane towards a gold flag
+  width: 1536
+  height: 1024
 event:
   startDate: "2026-12-29"
   endDate: "2027-01-03"
