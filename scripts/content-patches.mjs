@@ -44,10 +44,18 @@ const PIECE = 40_000; // bytes per statement (hex doubles it; D1 statements stay
 async function addFile(dest, buf) {
   if (!SAFE.test(dest) || dest.includes("..")) throw new Error(`Unsafe path: ${dest}`);
   const n = Math.max(1, Math.ceil(buf.length / PIECE));
-  await query(`delete from file_chunks where path = ${q(dest)}`);
-  for (let i = 0; i < n; i++) await query(`insert into file_chunks (path, idx, data) values (${q(dest)}, ${i}, X'${buf.subarray(i * PIECE, (i + 1) * PIECE).toString("hex")}')`);
   const sha = createHash("sha256").update(buf).digest("hex");
+  // The file row first (its pieces point at it), then the pieces.
+  await query(`delete from file_chunks where path = ${q(dest)}`);
   await query(`insert or replace into files (path, mime, size, sha256, chunks, created_at, created_by) values (${q(dest)}, ${q(MIME[dest.split(".").pop().toLowerCase()] ?? "application/octet-stream")}, ${buf.length}, ${q(sha)}, ${n}, ${Date.now()}, 'Website update')`);
+  try {
+    for (let i = 0; i < n; i++) await query(`insert into file_chunks (path, idx, data) values (${q(dest)}, ${i}, X'${buf.subarray(i * PIECE, (i + 1) * PIECE).toString("hex")}')`);
+  } catch (e) {
+    // Don't leave a half-written file behind: the next deploy retries it.
+    await query(`delete from file_chunks where path = ${q(dest)}`).catch(() => {});
+    await query(`delete from files where path = ${q(dest)}`).catch(() => {});
+    throw e;
+  }
 }
 
 for (const p of patches) {
