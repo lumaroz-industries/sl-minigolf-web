@@ -585,5 +585,21 @@
     "set": {
       "district": "Jalgaon"
     }
+  },
+  {
+    "once": "district-beed-1",
+    "why": "Add Beed to Players by district",
+    "path": "src/content/sources/local/districts.json",
+    "addToListBy": {
+      "districts": {
+        "key": "slug",
+        "items": [
+          {
+            "slug": "beed",
+            "name": "Beed"
+          }
+        ]
+      }
+    }
   }
 ]
