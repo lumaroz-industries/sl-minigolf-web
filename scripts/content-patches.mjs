@@ -6,7 +6,7 @@
 // A patch with "once": "<id>" runs a single time (a marker is kept in D1), so
 // later admin edits are never undone. It can also "create" new files (player
 // records, photos) from scripts/content-files/: a file is only added when it
-// doesn't exist yet. Ops: set, setDefault (only when missing), addToList,
+// doesn't exist yet, or "remove" files (kept in history). Ops: set, setDefault (only when missing), addToList,
 // addToListBy ({ key, items }: adds objects whose key isn't in the list yet).
 // Env: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, D1_ID.
 import { createHash } from "node:crypto";
@@ -74,6 +74,22 @@ for (const p of patches) {
     await query(`insert into commits (id, at, user_name, message, paths) values (${id}, ${Date.now()}, 'Website update', ${q(`Website update: ${p.why}`)}, ${q(JSON.stringify(created))})`);
     console.log(`created ${created.length} files (${p.why}), commit ${id}`);
   }
+
+  // Files removed for good (the previous version is kept in history).
+  const removed = [];
+  for (const r of p.remove ?? []) {
+    if (!(await exists(r))) continue;
+    const id = await nextCommit();
+    await query([
+      `insert or ignore into files (path, mime, size, sha256, chunks, created_at, created_by) select ${q(`.history/${id}/${r}`)}, mime, size, sha256, chunks, ${Date.now()}, created_by from files where path = ${q(r)}`,
+      `insert or ignore into file_chunks (path, idx, data) select ${q(`.history/${id}/${r}`)}, idx, data from file_chunks where path = ${q(r)}`,
+      `delete from file_chunks where path = ${q(r)}`,
+      `delete from files where path = ${q(r)}`,
+      `insert into commits (id, at, user_name, message, paths) values (${id}, ${Date.now()}, 'Website update', ${q(`Website update: ${p.why} (removed)`)}, ${q(JSON.stringify([r]))})`,
+    ].join(";\n"));
+    removed.push(r);
+  }
+  if (removed.length) console.log(`removed ${removed.length} files (${p.why})`);
 
   if (p.path) {
     const rows = (await query("select hex(data) as h from file_chunks where path = ? order by idx", [p.path]))[0].results;
