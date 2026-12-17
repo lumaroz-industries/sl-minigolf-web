@@ -472,5 +472,78 @@
     "set": {
       "district": "Pune"
     }
+  },
+  {
+    "once": "district-nagpur-1",
+    "why": "Add Nagpur to Players by district",
+    "path": "src/content/sources/local/districts.json",
+    "addToListBy": {
+      "districts": {
+        "key": "slug",
+        "items": [
+          {
+            "slug": "nagpur",
+            "name": "Nagpur"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "once": "district-nagpur-pranjali-surduse-1",
+    "why": "Pranjali Surduse: district Nagpur",
+    "path": "src/content/sources/local/players/pranjali-surduse.json",
+    "set": {
+      "district": "Nagpur"
+    }
+  },
+  {
+    "once": "district-nagpur-anushka-pullarwar-1",
+    "why": "Anushka Pullarwar: district Nagpur",
+    "path": "src/content/sources/local/players/anushka-pullarwar.json",
+    "set": {
+      "district": "Nagpur"
+    }
+  },
+  {
+    "once": "district-nagpur-player-c-1",
+    "why": "Anushka Vaidya: district Nagpur",
+    "path": "src/content/sources/local/players/player-c.json",
+    "set": {
+      "district": "Nagpur"
+    }
+  },
+  {
+    "once": "district-nagpur-saurabh-pise-1",
+    "why": "Saurabh Pise: district Nagpur",
+    "path": "src/content/sources/local/players/saurabh-pise.json",
+    "set": {
+      "district": "Nagpur"
+    }
+  },
+  {
+    "once": "district-nagpur-aayush-bante-1",
+    "why": "Aayush Bante: district Nagpur",
+    "path": "src/content/sources/local/players/aayush-bante.json",
+    "set": {
+      "district": "Nagpur"
+    }
+  },
+  {
+    "once": "district-nagpur-kaushik-sonwane-1",
+    "why": "Kaushik Sonwane: district Nagpur",
+    "path": "src/content/sources/local/players/kaushik-sonwane.json",
+    "set": {
+      "district": "Nagpur",
+      "name": "Kaushik Sonwane"
+    }
+  },
+  {
+    "once": "district-nagpur-nehal-bagmar-1",
+    "why": "Nehal Bagmar: district Nagpur",
+    "path": "src/content/sources/local/players/nehal-bagmar.json",
+    "set": {
+      "district": "Nagpur"
+    }
   }
 ]
