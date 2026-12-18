@@ -117,7 +117,7 @@
 }
 .title {
   max-width: 100%;
-  font-size: clamp(2.6rem, 10.2vw, 10.5rem);
+  font-size: clamp(1.9rem, 9.6vw, 10.5rem);
   font-weight: 900;
   font-stretch: 118%;
   line-height: 0.8;

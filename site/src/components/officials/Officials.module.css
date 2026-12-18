@@ -208,6 +208,8 @@
   color: var(--a1);
 }
 .levelTitle {
+  max-width: 100%;
+  overflow-wrap: break-word;
   font-size: var(--fs-3xl);
   font-weight: 900;
   font-stretch: var(--wide);
@@ -283,6 +285,12 @@ a.orgBadge:hover {
 @media (max-width: 640px) {
   .levelHead {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .levelHead > div {
+    min-width: 0;
+  }
+  .levelTitle {
+    font-size: clamp(1.9rem, 0.3rem + 8.6vw, 3rem);
   }
   .levelNo {
     font-size: 4.2rem;

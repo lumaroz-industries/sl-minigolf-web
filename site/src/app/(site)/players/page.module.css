@@ -238,11 +238,26 @@
     border-bottom: 1px solid var(--line-strong);
   }
 }
-@media (max-width: 480px) {
-  .jumpArrow {
-    display: none;
+/* Phones: one full-width row per section, so the names never get cut. */
+@media (max-width: 600px) {
+  .jump {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jumpLink,
+  .jumpLink:nth-child(2n) {
+    border-right: 0;
+  }
+  .jumpLink:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .jumpLink + .jumpLink {
+    border-top: 1px solid var(--line-strong);
   }
   .jumpLink {
-    grid-template-columns: auto 1fr;
+    padding: 14px 16px;
+  }
+  .jumpArrow {
+    width: 30px;
+    height: 30px;
   }
 }
