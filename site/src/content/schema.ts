@@ -413,6 +413,12 @@ export const Player = z.object({
   /** Optional different photo for the International players section (otherwise `photo` is used there too). */
   intlPhoto: ImageAsset.optional(),
   /**
+   * The person from `photo` on a transparent background (same framing), shown
+   * on the player's own page. Made together with the card photo; when absent,
+   * the page shows `photo`.
+   */
+  cutout: ImageAsset.optional(),
+  /**
    * Medal totals shown on the cards. Leave a count out (rather than 0) when it
    * is not known yet. If no totals are given, they are counted from `results`.
    */

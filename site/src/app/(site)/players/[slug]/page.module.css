@@ -82,6 +82,18 @@
   background: linear-gradient(180deg, transparent, rgb(3 3 3 / 0.95));
   pointer-events: none;
 }
+/* The cut-out: no panel; the person stands on the page in a pool of the
+   level colour, the surname showing around them. */
+.portrait[data-cutout] {
+  background: radial-gradient(56% 48% at 50% 44%, color-mix(in srgb, var(--c) 26%, transparent), transparent 72%);
+}
+.portrait[data-cutout] img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.portrait[data-cutout]::after {
+  inset: 70% 0 0;
+}
 .initials {
   position: absolute;
   inset: 0;

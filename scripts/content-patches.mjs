@@ -8,6 +8,9 @@
 // records, photos) from scripts/content-files/: a file is only added when it
 // doesn't exist yet, or "remove" files (kept in history). Ops: set, setDefault (only when missing), addToList,
 // addToListBy ({ key, items }: adds objects whose key isn't in the list yet).
+// "ifEquals": { "<field>": value } only applies the JSON ops while those fields
+// still hold those values (e.g. a cut-out only for the photo it was made from);
+// otherwise the patch is skipped (and tried again on the next deploy).
 // Env: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, D1_ID.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -108,6 +111,9 @@ for (const p of patches) {
     if (!rows.length) { console.log(`skip (missing): ${p.path}`); continue; }
     const before = Buffer.concat(rows.map((r) => Buffer.from(r.h, "hex"))).toString("utf8");
     const data = JSON.parse(before);
+    const read = (o, dotted) => dotted.split(".").reduce((x, k) => (x == null ? undefined : x[k]), o);
+    const changed = Object.entries(p.ifEquals ?? {}).filter(([k, v]) => JSON.stringify(read(data, k)) !== JSON.stringify(v));
+    if (changed.length) { console.log(`skip (changed since): ${p.path} — ${changed.map(([k]) => k).join(", ")}`); continue; }
     for (const [k, v] of Object.entries(p.set ?? {})) { const [o, key] = parentAndKey(data, k); o[key] = v; }
     for (const [k, v] of Object.entries(p.setDefault ?? {})) { const [o, key] = parentAndKey(data, k); if (o[key] === undefined) o[key] = v; }
     for (const [k, items] of Object.entries(p.addToList ?? {})) {

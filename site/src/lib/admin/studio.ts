@@ -24,4 +24,7 @@ export interface StudioHandoff {
   preview: string;
   photo: { src: string; width: number; height: number; alt: string };
   upload: { path: string; blob: string };
+  /** The person from the photo on a transparent background (same framing), for the player's own page. */
+  cutout?: { src: string; width: number; height: number; alt: string };
+  cutoutUpload?: { path: string; blob: string };
 }

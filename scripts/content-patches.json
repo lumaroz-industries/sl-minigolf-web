@@ -700,5 +700,1127 @@
         "height": 1200
       }
     }
+  },
+  {
+    "once": "cutout-aasta-chaudhari-1",
+    "why": "Aasta Chaudhari: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/aasta-chaudhari/cutout.webp",
+        "from": "players/aasta-chaudhari/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/aasta-chaudhari.json",
+    "ifEquals": {
+      "photo.src": "/players/aasta-chaudhari/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/aasta-chaudhari/cutout.webp",
+        "alt": "Aasta Chaudhari",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-aayush-bante-1",
+    "why": "Aayush Bante: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/aayush-bante/cutout.webp",
+        "from": "players/aayush-bante/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/aayush-bante.json",
+    "ifEquals": {
+      "photo.src": "/players/aayush-bante/confident-portrait-against-emerald-green-k60w.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/aayush-bante/cutout.webp",
+        "alt": "Aayush Bante",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-abha-jogi-1",
+    "why": "Abha Jogi: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/abha-jogi/cutout.webp",
+        "from": "players/abha-jogi/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/abha-jogi.json",
+    "ifEquals": {
+      "photo.src": "/players/abha-jogi/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/abha-jogi/cutout.webp",
+        "alt": "Abha Jogi",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-afiya-mithani-1",
+    "why": "Afiya Mithani: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/afiya-mithani/cutout.webp",
+        "from": "players/afiya-mithani/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/afiya-mithani.json",
+    "ifEquals": {
+      "photo.src": "/players/afiya-mithani/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/afiya-mithani/cutout.webp",
+        "alt": "Afiya Mithani",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-amish-sheikh-1",
+    "why": "Amish Sheikh: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/amish-sheikh/cutout.webp",
+        "from": "players/amish-sheikh/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/amish-sheikh.json",
+    "ifEquals": {
+      "photo.src": "/players/amish-sheikh/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/amish-sheikh/cutout.webp",
+        "alt": "Amish Sheikh",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-amithi-rakhade-1",
+    "why": "Amithi Rakhade: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/amithi-rakhade/cutout.webp",
+        "from": "players/amithi-rakhade/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/amithi-rakhade.json",
+    "ifEquals": {
+      "photo.src": "/players/amithi-rakhade/8f249d8b-f0fa-4cc0-850b-3a80d2dbb338-p29m.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/amithi-rakhade/cutout.webp",
+        "alt": "Amithi Rakhade",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-anjali-jamgade-1",
+    "why": "Anjali Jamgade: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/anjali-jamgade/cutout.webp",
+        "from": "players/anjali-jamgade/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/anjali-jamgade.json",
+    "ifEquals": {
+      "photo.src": "/players/anjali-jamgade/anjali-jamgade-card-p01b.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/anjali-jamgade/cutout.webp",
+        "alt": "Anjali Jamgade",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-anushka-pullarwar-1",
+    "why": "Anushka Pullarwar: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/anushka-pullarwar/cutout.webp",
+        "from": "players/anushka-pullarwar/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/anushka-pullarwar.json",
+    "ifEquals": {
+      "photo.src": "/players/anushka-pullarwar/confident-south-asian-professional-portr-min7.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/anushka-pullarwar/cutout.webp",
+        "alt": "Anushka Pullarwar",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-aryan-gohane-1",
+    "why": "Aryan Gohane: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/aryan-gohane/cutout.webp",
+        "from": "players/aryan-gohane/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/aryan-gohane.json",
+    "ifEquals": {
+      "photo.src": "/players/aryan-gohane/aryan-gohane-card-mrxu.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/aryan-gohane/cutout.webp",
+        "alt": "Aryan Gohane",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-aryan-pawar-1",
+    "why": "Aryan Pawar: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/aryan-pawar/cutout.webp",
+        "from": "players/aryan-pawar/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/aryan-pawar.json",
+    "ifEquals": {
+      "photo.src": "/players/aryan-pawar/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/aryan-pawar/cutout.webp",
+        "alt": "Aryan Pawar",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-chetsi-khakse-1",
+    "why": "Chetsi Khakse: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/chetsi-khakse/cutout.webp",
+        "from": "players/chetsi-khakse/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/chetsi-khakse.json",
+    "ifEquals": {
+      "photo.src": "/players/chetsi-khakse/chetsi-khakse-card-t90y.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/chetsi-khakse/cutout.webp",
+        "alt": "Chetsi Khakse",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-dhruv-patil-1",
+    "why": "Dhruv Patil: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/dhruv-patil/cutout.webp",
+        "from": "players/dhruv-patil/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/dhruv-patil.json",
+    "ifEquals": {
+      "photo.src": "/players/dhruv-patil/polished-navy-suit-portrait-6mkz.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/dhruv-patil/cutout.webp",
+        "alt": "Dhruv Patil",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-enjal-jatav-1",
+    "why": "Enjal Jatav: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/enjal-jatav/cutout.webp",
+        "from": "players/enjal-jatav/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/enjal-jatav.json",
+    "ifEquals": {
+      "photo.src": "/players/enjal-jatav/enjal-jatav-card-12pp.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/enjal-jatav/cutout.webp",
+        "alt": "Enjal Jatav",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-gargee-thipe-1",
+    "why": "Gargee Thipe: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/gargee-thipe/cutout.webp",
+        "from": "players/gargee-thipe/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/gargee-thipe.json",
+    "ifEquals": {
+      "photo.src": "/players/gargee-thipe/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/gargee-thipe/cutout.webp",
+        "alt": "Gargee Thipe",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-genesis-francis-1",
+    "why": "Genesis Francis: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/genesis-francis/cutout.webp",
+        "from": "players/genesis-francis/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/genesis-francis.json",
+    "ifEquals": {
+      "photo.src": "/players/genesis-francis/genesis-francis-card-ow1z.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/genesis-francis/cutout.webp",
+        "alt": "Genesis Francis",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-harshal-bothara-1",
+    "why": "Harshal Bothara: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/harshal-bothara/cutout.webp",
+        "from": "players/harshal-bothara/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/harshal-bothara.json",
+    "ifEquals": {
+      "photo.src": "/players/harshal-bothara/harshal-bothara-card-r76x.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/harshal-bothara/cutout.webp",
+        "alt": "Harshal Bothara",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-ishika-hanwat-1",
+    "why": "Ishika Hanwat: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/ishika-hanwat/cutout.webp",
+        "from": "players/ishika-hanwat/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/ishika-hanwat.json",
+    "ifEquals": {
+      "photo.src": "/players/ishika-hanwat/confident-professional-in-blue-and-white-3lam.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/ishika-hanwat/cutout.webp",
+        "alt": "Ishika Hanwat",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-kaushik-sonwane-1",
+    "why": "Kaushik Sonwane: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/kaushik-sonwane/cutout.webp",
+        "from": "players/kaushik-sonwane/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/kaushik-sonwane.json",
+    "ifEquals": {
+      "photo.src": "/players/kaushik-sonwane/69cd7841-9696-4813-8acf-69551bdfd809-v0rt.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/kaushik-sonwane/cutout.webp",
+        "alt": "Kaushik Sonwane",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-kundan-chatap-1",
+    "why": "Kundan Chatap: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/kundan-chatap/cutout.webp",
+        "from": "players/kundan-chatap/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/kundan-chatap.json",
+    "ifEquals": {
+      "photo.src": "/players/kundan-chatap/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/kundan-chatap/cutout.webp",
+        "alt": "Kundan Chatap",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-lucky-mahendra-sain-1",
+    "why": "Lucky Mahendra Sain: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/lucky-mahendra-sain/cutout.webp",
+        "from": "players/lucky-mahendra-sain/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/lucky-mahendra-sain.json",
+    "ifEquals": {
+      "photo.src": "/players/lucky-mahendra-sain/lucky-mahendra-sain-card-yjmj.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/lucky-mahendra-sain/cutout.webp",
+        "alt": "Lucky Mahendra Sain",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-nandlal-sahu-1",
+    "why": "Nandlal Sahu: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/nandlal-sahu/cutout.webp",
+        "from": "players/nandlal-sahu/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/nandlal-sahu.json",
+    "ifEquals": {
+      "photo.src": "/players/nandlal-sahu/nandlal-sahu-card-2lwr.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/nandlal-sahu/cutout.webp",
+        "alt": "Nandlal Sahu",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-nehal-bagmar-1",
+    "why": "Nehal Bagmar: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/nehal-bagmar/cutout.webp",
+        "from": "players/nehal-bagmar/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/nehal-bagmar.json",
+    "ifEquals": {
+      "photo.src": "/players/nehal-bagmar/polished-studio-portrait-in-navy-suit-vzx4.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/nehal-bagmar/cutout.webp",
+        "alt": "Nehal Bagmar",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-piyush-dhote-1",
+    "why": "Piyush Dhote: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/piyush-dhote/cutout.webp",
+        "from": "players/piyush-dhote/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/piyush-dhote.json",
+    "ifEquals": {
+      "photo.src": "/players/piyush-dhote/piyush-dhote-card-f9zp.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/piyush-dhote/cutout.webp",
+        "alt": "Piyush Dhote",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-player-a-1",
+    "why": "Vaishnavi Tekade: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/player-a/cutout.webp",
+        "from": "players/player-a/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/player-a.json",
+    "ifEquals": {
+      "photo.src": "/players/player-a/player-a-card-6xku.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/player-a/cutout.webp",
+        "alt": "Vaishnavi Tekade",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-player-b-1",
+    "why": "Harshada Chavhan: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/player-b/cutout.webp",
+        "from": "players/player-b/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/player-b.json",
+    "ifEquals": {
+      "photo.src": "/players/player-b/player-b-card-g9vn.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/player-b/cutout.webp",
+        "alt": "Harshada Chavhan",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-player-c-1",
+    "why": "Anushka Vaidya: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/player-c/cutout.webp",
+        "from": "players/player-c/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/player-c.json",
+    "ifEquals": {
+      "photo.src": "/players/player-c/player-c-card-j8id.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/player-c/cutout.webp",
+        "alt": "Anushka Vaidya",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-player-d-1",
+    "why": "Vaidehi Thamke: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/player-d/cutout.webp",
+        "from": "players/player-d/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/player-d.json",
+    "ifEquals": {
+      "photo.src": "/players/player-d/player-d-card-dpib.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/player-d/cutout.webp",
+        "alt": "Vaidehi Thamke",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-pouravi-gawande-1",
+    "why": "Pouravi Gawande: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/pouravi-gawande/cutout.webp",
+        "from": "players/pouravi-gawande/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/pouravi-gawande.json",
+    "ifEquals": {
+      "photo.src": "/players/pouravi-gawande/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/pouravi-gawande/cutout.webp",
+        "alt": "Pouravi Gawande",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-prakruti-vijay-kailabag-1",
+    "why": "Prakruti Vijay Kailabag: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/prakruti-vijay-kailabag/cutout.webp",
+        "from": "players/prakruti-vijay-kailabag/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/prakruti-vijay-kailabag.json",
+    "ifEquals": {
+      "photo.src": "/players/prakruti-vijay-kailabag/card-gold.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/prakruti-vijay-kailabag/cutout.webp",
+        "alt": "Prakruti Vijay Kailabag",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-pranjali-surduse-1",
+    "why": "Pranjali Surduse: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/pranjali-surduse/cutout.webp",
+        "from": "players/pranjali-surduse/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/pranjali-surduse.json",
+    "ifEquals": {
+      "photo.src": "/players/pranjali-surduse.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/pranjali-surduse/cutout.webp",
+        "alt": "Pranjali Surduse",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-preet-billoriya-1",
+    "why": "Preet Billoriya: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/preet-billoriya/cutout.webp",
+        "from": "players/preet-billoriya/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/preet-billoriya.json",
+    "ifEquals": {
+      "photo.src": "/players/preet-billoriya/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/preet-billoriya/cutout.webp",
+        "alt": "Preet Billoriya",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-sakshi-devadhe-1",
+    "why": "Sakshi Devadhe: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/sakshi-devadhe/cutout.webp",
+        "from": "players/sakshi-devadhe/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/sakshi-devadhe.json",
+    "ifEquals": {
+      "photo.src": "/players/sakshi-devadhe/sakshi-devadhe-card-b7si.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/sakshi-devadhe/cutout.webp",
+        "alt": "Sakshi Devadhe",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-sakshi-lahane-1",
+    "why": "Sakshi Lahane: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/sakshi-lahane/cutout.webp",
+        "from": "players/sakshi-lahane/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/sakshi-lahane.json",
+    "ifEquals": {
+      "photo.src": "/players/sakshi-lahane/confident-portrait-in-green-light-vvpj.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/sakshi-lahane/cutout.webp",
+        "alt": "Sakshi Lahane",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-samiksha-thorat-1",
+    "why": "Samiksha Thorat: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/samiksha-thorat/cutout.webp",
+        "from": "players/samiksha-thorat/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/samiksha-thorat.json",
+    "ifEquals": {
+      "photo.src": "/players/samiksha-thorat/card-gold.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/samiksha-thorat/cutout.webp",
+        "alt": "Samiksha Thorat",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-sanskruti-khaparde-1",
+    "why": "Sanskruti Khaparde: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/sanskruti-khaparde/cutout.webp",
+        "from": "players/sanskruti-khaparde/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/sanskruti-khaparde.json",
+    "ifEquals": {
+      "photo.src": "/players/sanskruti-khaparde/sanskruti-khaparde-card-abqa.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/sanskruti-khaparde/cutout.webp",
+        "alt": "Sanskruti Khaparde",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-sarthak-khoke-1",
+    "why": "Sarthak Khoke: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/sarthak-khoke/cutout.webp",
+        "from": "players/sarthak-khoke/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/sarthak-khoke.json",
+    "ifEquals": {
+      "photo.src": "/players/sarthak-khoke/sarthak-khoke-card-uj5g.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/sarthak-khoke/cutout.webp",
+        "alt": "Sarthak Khoke",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-saurabh-pise-1",
+    "why": "Saurabh Pise: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/saurabh-pise/cutout.webp",
+        "from": "players/saurabh-pise/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/saurabh-pise.json",
+    "ifEquals": {
+      "photo.src": "/players/saurabh-pise/confident-professional-in-navy-suit-45hx.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/saurabh-pise/cutout.webp",
+        "alt": "Saurabh Pise",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-shifa-meshram-1",
+    "why": "Shifa Meshram: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/shifa-meshram/cutout.webp",
+        "from": "players/shifa-meshram/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shifa-meshram.json",
+    "ifEquals": {
+      "photo.src": "/players/shifa-meshram/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/shifa-meshram/cutout.webp",
+        "alt": "Shifa Meshram",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-shivani-soni-1",
+    "why": "Shivani Soni: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/shivani-soni/cutout.webp",
+        "from": "players/shivani-soni/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shivani-soni.json",
+    "ifEquals": {
+      "photo.src": "/players/shivani-soni/shivani-soni-card-fxkk.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/shivani-soni/cutout.webp",
+        "alt": "Shivani Soni",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-shourya-patil-1",
+    "why": "Shourya Patil: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/shourya-patil/cutout.webp",
+        "from": "players/shourya-patil/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shourya-patil.json",
+    "ifEquals": {
+      "photo.src": "/players/shourya-patil/shourya-patil-card-7opm.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/shourya-patil/cutout.webp",
+        "alt": "Shourya Patil",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-shrawani-darekar-1",
+    "why": "Shrawani Darekar: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/shrawani-darekar/cutout.webp",
+        "from": "players/shrawani-darekar/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shrawani-darekar.json",
+    "ifEquals": {
+      "photo.src": "/players/shrawani-darekar/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/shrawani-darekar/cutout.webp",
+        "alt": "Shrawani Darekar",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-shreya-musale-1",
+    "why": "Shreya Musale: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/shreya-musale/cutout.webp",
+        "from": "players/shreya-musale/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shreya-musale.json",
+    "ifEquals": {
+      "photo.src": "/players/shreya-musale/shreya-musale-card-1mff.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/shreya-musale/cutout.webp",
+        "alt": "Shreya Musale",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-shrushti-nagrale-1",
+    "why": "Shrushti Nagrale: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/shrushti-nagrale/cutout.webp",
+        "from": "players/shrushti-nagrale/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shrushti-nagrale.json",
+    "ifEquals": {
+      "photo.src": "/players/shrushti-nagrale/card.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/shrushti-nagrale/cutout.webp",
+        "alt": "Shrushti Nagrale",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-sneha-bonde-1",
+    "why": "Sneha Bonde: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/sneha-bonde/cutout.webp",
+        "from": "players/sneha-bonde/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/sneha-bonde.json",
+    "ifEquals": {
+      "photo.src": "/players/sneha-bonde/sneha-bonde-card-3nk1.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/sneha-bonde/cutout.webp",
+        "alt": "Sneha Bonde",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-sofid-shaikh-1",
+    "why": "Sofid Shaikh: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/sofid-shaikh/cutout.webp",
+        "from": "players/sofid-shaikh/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/sofid-shaikh.json",
+    "ifEquals": {
+      "photo.src": "/players/sofid-shaikh/confident-portrait-in-navy-suit-04si.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/sofid-shaikh/cutout.webp",
+        "alt": "Sofid Shaikh",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-supriya-katekar-1",
+    "why": "Supriya Katekar: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/supriya-katekar/cutout.webp",
+        "from": "players/supriya-katekar/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/supriya-katekar.json",
+    "ifEquals": {
+      "photo.src": "/players/supriya-katekar/supriya-katekar-card-entg.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/supriya-katekar/cutout.webp",
+        "alt": "Supriya Katekar",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-suyash-lahane-1",
+    "why": "Suyash Lahane: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/suyash-lahane/cutout.webp",
+        "from": "players/suyash-lahane/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/suyash-lahane.json",
+    "ifEquals": {
+      "photo.src": "/players/suyash-lahane/young-man-in-navy-suit-portrait-a2p6.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/suyash-lahane/cutout.webp",
+        "alt": "Suyash Lahane",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-swayam-khadke-1",
+    "why": "Swayam Khadke: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/swayam-khadke/cutout.webp",
+        "from": "players/swayam-khadke/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/swayam-khadke.json",
+    "ifEquals": {
+      "photo.src": "/players/swayam-khadke/confident-portrait-in-green-studio-light-ohvq.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/swayam-khadke/cutout.webp",
+        "alt": "Swayam Khadke",
+        "width": 1086,
+        "height": 1448
+      }
+    }
+  },
+  {
+    "once": "cutout-trisha-khaire-1",
+    "why": "Trisha Khaire: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/trisha-khaire/cutout.webp",
+        "from": "players/trisha-khaire/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/trisha-khaire.json",
+    "ifEquals": {
+      "photo.src": "/players/trisha-khaire/trisha-khaire-card-b6tb.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/trisha-khaire/cutout.webp",
+        "alt": "Trisha Khaire",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-tushar-pahanpate-1",
+    "why": "Tushar Pahanpate: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/tushar-pahanpate/cutout.webp",
+        "from": "players/tushar-pahanpate/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/tushar-pahanpate.json",
+    "ifEquals": {
+      "photo.src": "/players/tushar-pahanpate/tushar-pahanpate-card-9gmb.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/tushar-pahanpate/cutout.webp",
+        "alt": "Tushar Pahanpate",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "cutout-yash-gulabe-1",
+    "why": "Yash Gulabe: cut-out for the player page",
+    "create": [
+      {
+        "path": "public/players/yash-gulabe/cutout.webp",
+        "from": "players/yash-gulabe/cutout.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/yash-gulabe.json",
+    "ifEquals": {
+      "photo.src": "/players/yash-gulabe/yash-gulabe-card-lobj.webp"
+    },
+    "set": {
+      "cutout": {
+        "src": "/players/yash-gulabe/cutout.webp",
+        "alt": "Yash Gulabe",
+        "width": 960,
+        "height": 1200
+      }
+    }
   }
 ]

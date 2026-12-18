@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BACKDROPS, compose, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
+import { BACKDROPS, compose, composeCutout, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
 import { api, uploadCanvas, uploadPhoto } from "./client";
 import { TextInput, type ImageValue, type Upload } from "./fields";
 import s from "./admin.module.css";
@@ -17,12 +17,16 @@ const DEFAULT_BACKDROP: Record<Card, Backdrop> = { national: "black", state: "bl
  * device and the photo is framed for the card on the backdrop that suits the
  * player's card (Black studio for National and State, Green studio for
  * International); another backdrop, or the original photo, can be picked.
+ * With the background removed, the cut-out (the person on a transparent
+ * background, framed like the card) is uploaded too, for the player's own
+ * page (`onCutout`); the original photo has none.
  * Uploaded straight away; live with the next Publish.
  */
 export function CardPhotoField({
   label,
   value,
   onChange,
+  onCutout,
   onUploaded,
   slug,
   card,
@@ -31,6 +35,8 @@ export function CardPhotoField({
   label: string;
   value?: ImageValue;
   onChange: (v: ImageValue | undefined) => void;
+  /** The cut-out that goes with the photo just set (undefined when the photo has none). */
+  onCutout?: (v: ImageValue | undefined) => void;
   onUploaded: (u: Upload) => void;
   slug: string;
   card: Card;
@@ -45,6 +51,8 @@ export function CardPhotoField({
   const [preview, setPreview] = useState<string>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const run = useRef(0);
+  /** The cut-out uploaded for the current cut (the backdrop can change without a new one). */
+  const cutUpload = useRef<{ cut: Cutout; src: string; width: number; height: number } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const alt = useRef(value?.alt ?? "");
   alt.current = value?.alt ?? alt.current;
@@ -100,6 +108,7 @@ export function CardPhotoField({
     (async () => {
       try {
         let r;
+        let cutout: ImageValue | undefined;
         if (backdrop === "original" || !cut) {
           if (backdrop !== "original") return; // still cutting out
           setStatus("Uploading the original photo…");
@@ -110,11 +119,27 @@ export function CardPhotoField({
           setPreview(c.toDataURL("image/webp", 0.85));
           setStatus("Uploading the card photo…");
           r = await uploadCanvas("players", slug, c, `${slug}-card.webp`);
+          if (id !== run.current) return;
+          if (!r.ok) throw new Error(r.message ?? "Upload failed.");
+          // The person alone, for the player's own page (once per cut-out).
+          if (cutUpload.current?.cut !== cut) {
+            setStatus("Uploading the cut-out…");
+            const cc = document.createElement("canvas");
+            composeCutout(cc, cut, { zoom: 1, x: 0, y: 0 });
+            const u = await uploadCanvas("players", slug, cc, `${slug}-cutout.webp`);
+            if (id !== run.current) return;
+            if (!u.ok) throw new Error(u.message ?? "Upload failed.");
+            onUploaded({ path: u.path as string, blob: u.blob as string });
+            cutUpload.current = { cut, src: u.src as string, width: u.width as number, height: u.height as number };
+          }
+          const cu = cutUpload.current;
+          cutout = { src: cu.src, width: cu.width, height: cu.height, alt: alt.current };
         }
         if (id !== run.current) return;
         if (!r.ok) throw new Error(r.message ?? "Upload failed.");
         onUploaded({ path: r.path as string, blob: r.blob as string });
         onChange({ src: r.src as string, width: r.width as number, height: r.height as number, alt: alt.current });
+        onCutout?.(cutout);
         setStatus("");
       } catch (e) {
         if (id !== run.current) return;

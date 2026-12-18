@@ -599,23 +599,77 @@ function softened(src: HTMLCanvasElement, factor: number) {
   return out;
 }
 
+type Adjust = { zoom: number; x: number; y: number };
+
+/** Where the photo lands in the card frame: the head in the same place every time, nudged by `adjust`. */
+function placement(cut: Cutout, adjust: Adjust) {
+  const { width: W, height: H } = FRAME;
+  const f = cut.frame;
+  const scale = f.scale * adjust.zoom;
+  return {
+    dx: W / 2 - f.cx * scale + adjust.x * W,
+    dy: FRAME.headTop * H - f.top * scale + adjust.y * H,
+    dw: cut.photo.width * scale,
+    dh: cut.photo.height * scale,
+  };
+}
+
+/**
+ * The person alone in the card frame: the matte (tightened, and faded out where
+ * the photo ends above the bottom of the frame) and the person on a transparent
+ * layer. `fullMatte` is the matte before that fade (the rim light follows it).
+ */
+function personLayer(cut: Cutout, adjust: Adjust) {
+  const { width: W, height: H } = FRAME;
+  const { dx, dy, dw, dh } = placement(cut, adjust);
+  const matte = canvas(W, H);
+  const mc = matte.getContext("2d")!;
+  mc.imageSmoothingQuality = "high";
+  mc.drawImage(cut.matte, dx, dy, dw, dh);
+  choke(matte);
+  const fullMatte = canvas(W, H);
+  fullMatte.getContext("2d")!.drawImage(matte, 0, 0);
+  const bottom = dy + dh;
+  if (bottom < H + 1) {
+    mc.globalCompositeOperation = "destination-out";
+    const fade = mc.createLinearGradient(0, bottom - H * 0.14, 0, bottom);
+    fade.addColorStop(0, "rgb(0 0 0 / 0)");
+    fade.addColorStop(1, "rgb(0 0 0 / 1)");
+    mc.fillStyle = fade;
+    mc.fillRect(0, bottom - H * 0.14, W, H);
+    mc.globalCompositeOperation = "source-over";
+  }
+  const layer = canvas(W, H);
+  const l = layer.getContext("2d")!;
+  l.imageSmoothingQuality = "high";
+  l.drawImage(cut.photo, dx, dy, dw, dh);
+  l.globalCompositeOperation = "destination-in";
+  l.drawImage(matte, 0, 0);
+  defringe(layer, cut.backdropLum);
+  return { layer, fullMatte };
+}
+
+/**
+ * The cut-out (960×1200): the person on a transparent background, framed
+ * exactly like the card photo. Shown on the player's own page.
+ */
+export function composeCutout(target: HTMLCanvasElement, cut: Cutout, adjust: Adjust) {
+  target.width = FRAME.width;
+  target.height = FRAME.height;
+  const ctx = target.getContext("2d")!;
+  ctx.clearRect(0, 0, target.width, target.height);
+  ctx.drawImage(personLayer(cut, adjust).layer, 0, 0);
+}
+
 /** Paints the card photo (960×1200). `adjust` nudges the automatic framing. */
-export function compose(
-  target: HTMLCanvasElement,
-  cut: Cutout,
-  backdrop: Backdrop,
-  adjust: { zoom: number; x: number; y: number },
-) {
+export function compose(target: HTMLCanvasElement, cut: Cutout, backdrop: Backdrop, adjust: Adjust) {
   const { width: W, height: H } = FRAME;
   target.width = W;
   target.height = H;
   const ctx = target.getContext("2d")!;
   const f = cut.frame;
   const scale = f.scale * adjust.zoom;
-  const dx = W / 2 - f.cx * scale + adjust.x * W;
-  const dy = FRAME.headTop * H - f.top * scale + adjust.y * H;
-  const dw = cut.photo.width * scale;
-  const dh = cut.photo.height * scale;
+  const { dx, dy, dw, dh } = placement(cut, adjust);
 
   if (backdrop === "original") {
     ctx.fillStyle = "#0b0d0c";
@@ -627,34 +681,8 @@ export function compose(
   const look = LOOKS[backdrop];
   ctx.drawImage(studioBackdrop(W, H, look, backdrop === "gold"), 0, 0);
 
-  // The matte at card size.
-  const matte = canvas(W, H);
-  const mc = matte.getContext("2d")!;
-  mc.imageSmoothingQuality = "high";
-  mc.drawImage(cut.matte, dx, dy, dw, dh);
-  choke(matte);
-  const fullMatte = canvas(W, H);
-  fullMatte.getContext("2d")!.drawImage(matte, 0, 0);
-  // If the photo ends above the bottom of the frame, fade the person out there (the backdrop carries on).
-  const bottom = dy + dh;
-  if (bottom < H + 1) {
-    mc.globalCompositeOperation = "destination-out";
-    const fade = mc.createLinearGradient(0, bottom - H * 0.14, 0, bottom);
-    fade.addColorStop(0, "rgb(0 0 0 / 0)");
-    fade.addColorStop(1, "rgb(0 0 0 / 1)");
-    mc.fillStyle = fade;
-    mc.fillRect(0, bottom - H * 0.14, W, H);
-    mc.globalCompositeOperation = "source-over";
-  }
-
-  // The person on their own layer.
-  const layer = canvas(W, H);
-  const l = layer.getContext("2d")!;
-  l.imageSmoothingQuality = "high";
-  l.drawImage(cut.photo, dx, dy, dw, dh);
-  l.globalCompositeOperation = "destination-in";
-  l.drawImage(matte, 0, 0);
-  defringe(layer, cut.backdropLum);
+  // The person on their own layer (matte at card size, tightened, faded where the photo ends).
+  const { layer, fullMatte } = personLayer(cut, adjust);
 
   // Grounding: a soft dark shadow behind the person.
   ctx.save();

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FRAME, STUDIO_HANDOFF, type StudioHandoff } from "@/lib/admin/studio";
 import { PlayerCard } from "@/components/players/PlayerCard";
-import { uploadCanvas } from "./client";
-import { BACKDROPS, compose, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
+import { uploadCanvas, type ApiResult } from "./client";
+import { BACKDROPS, compose, composeCutout, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
 import { Choice, Field, Section, Toggle } from "./fields";
 import s from "./admin.module.css";
 import st from "./studio.module.css";
@@ -88,11 +88,25 @@ export function CardMaker({ players, initialSlug }: { players: MakerPlayer[]; in
       setError(r.message ?? "Upload failed.");
       return;
     }
+    // The person alone, framed the same, for the player's own page.
+    let cu: ApiResult | undefined;
+    if (cut) {
+      const cc = document.createElement("canvas");
+      composeCutout(cc, cut, adjust);
+      cu = await uploadCanvas("players", player.slug, cc, `${player.slug}-cutout.webp`);
+      if (!cu.ok) {
+        setSaving("");
+        setError(cu.message ?? "Upload failed.");
+        return;
+      }
+    }
+    const alt = `${player.name}, studio portrait`;
     const handoff: StudioHandoff = {
       slug: player.slug,
       preview: out.current.toDataURL("image/webp", 0.85),
-      photo: { src: r.src as string, width: r.width as number, height: r.height as number, alt: `${player.name}, studio portrait` },
+      photo: { src: r.src as string, width: r.width as number, height: r.height as number, alt },
       upload: { path: r.path as string, blob: r.blob as string },
+      ...(cu ? { cutout: { src: cu.src as string, width: cu.width as number, height: cu.height as number, alt }, cutoutUpload: { path: cu.path as string, blob: cu.blob as string } } : {}),
     };
     try {
       sessionStorage.setItem(STUDIO_HANDOFF, JSON.stringify(handoff));

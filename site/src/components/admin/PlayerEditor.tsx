@@ -29,6 +29,8 @@ export interface PlayerInitial {
   photo?: ImageValue;
   /** Optional different photo for the International players section. */
   intlPhoto?: ImageValue;
+  /** The person from `photo` on a transparent background, for the player's own page. */
+  cutout?: ImageValue;
   medals?: { gold?: number; silver?: number; bronze?: number };
   results?: Array<{ event: string; year: number; level: string; category?: string; place?: string; medal?: "gold" | "silver" | "bronze"; position?: number }>;
   bio?: string;
@@ -77,6 +79,12 @@ export function PlayerEditor({ initial, isNew: startsNew, districts = [], existi
   const [card, setCard] = useState<"state" | "national" | "international">(initial.card ?? "state");
   const [photo, setPhoto] = useState<ImageValue | undefined>(initial.photo);
   const [intlPhoto, setIntlPhoto] = useState<ImageValue | undefined>(initial.intlPhoto);
+  // The cut-out belongs to one photo: a different photo drops it (the player's page then shows the photo).
+  const [cutout, setCutout] = useState<ImageValue | undefined>(initial.cutout);
+  const changePhoto = (v: ImageValue | undefined) => {
+    if (v?.src !== photo?.src) setCutout(undefined);
+    setPhoto(v);
+  };
   const [manual, setManual] = useState(!!initial.medals);
   const [medals, setMedals] = useState({
     gold: initial.medals?.gold?.toString() ?? "",
@@ -99,7 +107,8 @@ export function PlayerEditor({ initial, isNew: startsNew, districts = [], existi
     const got = h;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off pick-up from sessionStorage after navigation
     setPhoto(got.photo);
-    setUploads((x) => [...x, got.upload]);
+    setCutout(got.cutout);
+    setUploads((x) => [...x, got.upload, ...(got.cutoutUpload ? [got.cutoutUpload] : [])]);
     setStudioPreview(got.preview);
   }, [initial.slug]);
 
@@ -129,6 +138,7 @@ export function PlayerEditor({ initial, isNew: startsNew, districts = [], existi
         card: card === "state" ? undefined : card,
         photo: photo ? { src: photo.src, alt: photo.alt, width: photo.width, height: photo.height } : undefined,
         intlPhoto: intlPhoto ? { src: intlPhoto.src, alt: intlPhoto.alt, width: intlPhoto.width, height: intlPhoto.height } : undefined,
+        cutout: photo && cutout ? { src: cutout.src, alt: photo.alt, width: cutout.width, height: cutout.height } : undefined,
         medals: manual ? { gold: num(medals.gold), silver: num(medals.silver), bronze: num(medals.bronze) } : undefined,
         results: rows.map((r) => ({
           event: r.event,
@@ -206,9 +216,9 @@ export function PlayerEditor({ initial, isNew: startsNew, districts = [], existi
       <Section title="Photo" hint="A clear portrait, head and shoulders. The background is replaced automatically to suit the player's card. Without a photo, the card shows the player's initials.">
         {studioPreview && photo && <p className={`${s.help} ${s.ok}`}>New photo from the Card Maker — press Publish (or Save draft) to put it on the card.</p>}
         {studioPreview ? (
-          <ImageField label="Photo" value={photo} onChange={(v) => (v?.src !== photo?.src && setStudioPreview(undefined), setPhoto(v))} onUploaded={(u) => setUploads((x) => [...x, u])} collection="players" slug={effectiveSlug} withCredit={false} previewSrc={studioPreview} />
+          <ImageField label="Photo" value={photo} onChange={(v) => (v?.src !== photo?.src && setStudioPreview(undefined), changePhoto(v))} onUploaded={(u) => setUploads((x) => [...x, u])} collection="players" slug={effectiveSlug} withCredit={false} previewSrc={studioPreview} />
         ) : (
-          <CardPhotoField label="Photo" value={photo} onChange={setPhoto} onUploaded={(u) => setUploads((x) => [...x, u])} slug={effectiveSlug} card={card} />
+          <CardPhotoField label="Photo" value={photo} onChange={changePhoto} onCutout={setCutout} onUploaded={(u) => setUploads((x) => [...x, u])} slug={effectiveSlug} card={card} />
         )}
         {!isNew && (
           <p className={s.help}>

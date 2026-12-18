@@ -70,8 +70,11 @@ export default async function PlayerPage({ params }: Params) {
           {last || words[0]}
         </span>
         <div className={`container ${styles.heroGrid}`}>
-          <figure className={styles.portrait}>
-            {player.photo ? (
+          {/* The cut-out stands on the page itself (the surname behind it); without one, the card photo. */}
+          <figure className={styles.portrait} data-cutout={player.photo && player.cutout ? "" : undefined}>
+            {player.photo && player.cutout ? (
+              <Image src={player.cutout.src} alt={player.photo.alt} fill sizes="(max-width: 900px) 90vw, 560px" priority />
+            ) : player.photo ? (
               <Image src={player.photo.src} alt={player.photo.alt} fill sizes="(max-width: 900px) 90vw, 460px" priority />
             ) : (
               <span className={styles.initials}>{player.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>
