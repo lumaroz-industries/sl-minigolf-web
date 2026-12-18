@@ -662,5 +662,43 @@
     "remove": [
       "public/updates/state-minigolf-championships-nagpur-2026-27/poster.webp"
     ]
+  },
+  {
+    "once": "national-gold-samiksha-thorat-1",
+    "why": "Samiksha Thorat: National card photo on the gold studio backdrop (like the other National players)",
+    "create": [
+      {
+        "path": "public/players/samiksha-thorat/card-gold.webp",
+        "from": "players/samiksha-thorat/card-gold.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/samiksha-thorat.json",
+    "set": {
+      "photo": {
+        "src": "/players/samiksha-thorat/card-gold.webp",
+        "alt": "Samiksha Thorat",
+        "width": 960,
+        "height": 1200
+      }
+    }
+  },
+  {
+    "once": "national-gold-prakruti-vijay-kailabag-1",
+    "why": "Prakruti Vijay Kailabag: National card photo on the gold studio backdrop (like the other National players)",
+    "create": [
+      {
+        "path": "public/players/prakruti-vijay-kailabag/card-gold.webp",
+        "from": "players/prakruti-vijay-kailabag/card-gold.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/prakruti-vijay-kailabag.json",
+    "set": {
+      "photo": {
+        "src": "/players/prakruti-vijay-kailabag/card-gold.webp",
+        "alt": "Prakruti Vijay Kailabag",
+        "width": 960,
+        "height": 1200
+      }
+    }
   }
 ]
