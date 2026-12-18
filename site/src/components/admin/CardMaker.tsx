@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { FRAME, STUDIO_HANDOFF, type StudioHandoff } from "@/lib/admin/studio";
 import { PlayerCard } from "@/components/players/PlayerCard";
 import { uploadCanvas, type ApiResult } from "./client";
-import { BACKDROPS, compose, composeCutout, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
+import { BACKDROPS, CARD_BACKDROP, compose, composeCutout, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
 import { Choice, Field, Section, Toggle } from "./fields";
 import s from "./admin.module.css";
 import st from "./studio.module.css";
@@ -32,7 +32,14 @@ export function CardMaker({ players, initialSlug }: { players: MakerPlayer[]; in
   const [cut, setCut] = useState<Cutout | null>(null);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
-  const [backdrop, setBackdrop] = useState<Backdrop>("green");
+  // The chosen player's card backdrop (Green, Gold or Black) until one is picked by hand.
+  const [backdrop, setBackdrop] = useState<Backdrop>(player ? CARD_BACKDROP[player.card ?? "state"] : "green");
+  const [backdropPicked, setBackdropPicked] = useState(false);
+  function choosePlayer(next: string) {
+    setSlug(next);
+    const p = players.find((x) => x.slug === next);
+    if (p && !backdropPicked) setBackdrop(CARD_BACKDROP[p.card ?? "state"]);
+  }
   const [adjust, setAdjust] = useState({ zoom: 1, x: 0, y: 0 });
   const [preview, setPreview] = useState<string>();
   const [original, setOriginal] = useState<string>();
@@ -130,7 +137,7 @@ export function CardMaker({ players, initialSlug }: { players: MakerPlayer[]; in
       <Section title="Photo" hint={`Choose the player and upload a clear portrait (front-facing, head and shoulders). The background is removed on this device — the photo is not sent anywhere — and the person is framed for the card (${FRAME.width} × ${FRAME.height}).`}>
         <div className={s.cols}>
           <Field label="Player" optional help="Needed for “Use for this player”; also shows the preview on their own card design.">
-            <select className={s.input} value={slug} onChange={(e) => setSlug(e.target.value)}>
+            <select className={s.input} value={slug} onChange={(e) => choosePlayer(e.target.value)}>
               <option value="">— Choose a player —</option>
               {players.map((p) => (
                 <option key={p.slug} value={p.slug}>
@@ -152,7 +159,7 @@ export function CardMaker({ players, initialSlug }: { players: MakerPlayer[]; in
 
       <div className={st.maker} hidden={!cut}>
         <Section title="Card photo" hint="Pick the background, adjust the framing if needed, and compare with the original.">
-          <Choice<Backdrop> label="Background" value={backdrop} onChange={setBackdrop} options={BACKDROPS.map((b) => ({ value: b.id, label: b.label }))} />
+          <Choice<Backdrop> label="Background" value={backdrop} onChange={(b) => (setBackdropPicked(true), setBackdrop(b))} options={BACKDROPS.map((b) => ({ value: b.id, label: b.label }))} />
           <div className={st.views}>
             <figure>
               <canvas ref={out} className={st.canvas} />

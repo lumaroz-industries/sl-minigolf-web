@@ -441,6 +441,9 @@ export function autoFrame(alpha: Float32Array, w: number, h: number, toPhoto: nu
 
 export type Backdrop = "green" | "black" | "gold" | "champagne" | "ember" | "original";
 
+/** The backdrop each card gets by default: Green studio for International, Gold spotlight for National, Black studio for State. */
+export const CARD_BACKDROP: Record<"state" | "national" | "international", Backdrop> = { international: "green", national: "gold", state: "black" };
+
 export const BACKDROPS: Array<{ id: Backdrop; label: string }> = [
   { id: "green", label: "Green studio" },
   { id: "black", label: "Black studio" },

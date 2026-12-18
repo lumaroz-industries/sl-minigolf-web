@@ -1,22 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BACKDROPS, compose, composeCutout, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
+import { BACKDROPS, CARD_BACKDROP, compose, composeCutout, cutOut, toWebp, type Backdrop, type Cutout } from "./cutout";
 import { api, uploadCanvas, uploadPhoto } from "./client";
 import { TextInput, type ImageValue, type Upload } from "./fields";
 import s from "./admin.module.css";
 
 type Card = "state" | "national" | "international";
 
-/** The background each card design gets by default. */
-const DEFAULT_BACKDROP: Record<Card, Backdrop> = { national: "black", state: "black", international: "green" };
 
 /**
  * A player's card photo. The uploaded portrait is used as it is until
  * "Remove background" is pressed: then the background is removed on this
  * device and the photo is framed for the card on the backdrop that suits the
- * player's card (Black studio for National and State, Green studio for
- * International); another backdrop, or the original photo, can be picked.
+ * player's card (Green studio for International, Gold spotlight for National,
+ * Black studio for State); another backdrop, or the original photo, can be picked.
  * With the background removed, the cut-out (the person on a transparent
  * background, framed like the card) is uploaded too, for the player's own
  * page (`onCutout`); the original photo has none.
@@ -60,7 +58,7 @@ export function CardPhotoField({
   // The card type changed and no background was picked by hand: follow it.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- follow the card type until chosen by hand
-    if (cut && !touched) setBackdrop(DEFAULT_BACKDROP[card]);
+    if (cut && !touched) setBackdrop(CARD_BACKDROP[card]);
   }, [card, touched, cut]);
 
   async function pick(f?: File) {
@@ -92,7 +90,7 @@ export function CardPhotoField({
       setStatus("Removing the background…");
       const c = await cutOut(f, (share) => setStatus(`Getting the background remover ready (first time only)… ${Math.round(share * 100)}%`));
       setTouched(false);
-      setBackdrop(DEFAULT_BACKDROP[card]);
+      setBackdrop(CARD_BACKDROP[card]);
       setCut(c);
       setFile(f);
     } catch {
@@ -167,7 +165,7 @@ export function CardPhotoField({
         <div className={s.form} style={{ gap: 14 }}>
           <p className={s.help}>
             {help ??
-              "Upload a clear front-facing portrait. It is used as it is. To swap the background, press Remove background: it is removed on this device and you can pick the card's studio background (Black for National and State cards, Green for International). The face and skin tone are not changed."}
+              "Upload a clear front-facing portrait. It is used as it is. To swap the background, press Remove background: it is removed on this device and you can pick the card's studio background (Green for International, Gold for National, Black for State). The face and skin tone are not changed."}
           </p>
           {(file || value) && !cut && (
             <div>
