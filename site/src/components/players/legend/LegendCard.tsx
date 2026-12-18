@@ -15,6 +15,8 @@ export interface LegendPlayer {
 }
 
 export const LEVEL_LABEL: Record<Level, string> = { international: "International", national: "National", state: "State" };
+/** The short code shown on the card's tag. */
+export const LEVEL_CODE: Record<Level, string> = { international: "INT", national: "NAT", state: "ST" };
 
 const initialsOf = (name: string) => {
   const w = name.split(/\s+/).filter(Boolean);
@@ -44,7 +46,10 @@ export function LegendCard({ p, variant = "normal", sizes = "(max-width: 640px) 
         <small>{total === 1 ? "Medal" : "Medals"}</small>
       </span>
       <span className={s.tags}>
-        <span className={s.level}>{LEVEL_LABEL[p.level]}</span>
+        <span className={s.level} title={LEVEL_LABEL[p.level]}>
+          <span aria-hidden="true">{LEVEL_CODE[p.level]}</span>
+          <span className="visually-hidden">{LEVEL_LABEL[p.level]}</span>
+        </span>
         {(variant === "top" || p.topSeven) && <span className={s.top}>Top 7</span>}
       </span>
       <span className={s.body}>

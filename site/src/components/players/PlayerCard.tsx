@@ -30,7 +30,7 @@ interface PlayerCardProps {
 const TIERS = {
   state: { tag: "ST", name: "State" },
   national: { tag: "NAT", name: "National" },
-  international: { tag: "INTL", name: "International" },
+  international: { tag: "INT", name: "International" },
 } as const;
 
 const MEDALS: Array<{ kind: MedalKind; label: string }> = [
@@ -88,7 +88,7 @@ export function PlayerCard({ player, revealLabel, large = false, priority = fals
             <span className={styles.badge}>
               <span>{badge}</span>
             </span>
-            {/* The level as a short tag: ST / NAT / INTL. */}
+            {/* The level as a short tag: ST / NAT / INT. */}
             <span className={styles.levelTag} title={`${TIERS[tier].name} level`}>
               <span>{TIERS[tier].tag}</span>
             </span>
