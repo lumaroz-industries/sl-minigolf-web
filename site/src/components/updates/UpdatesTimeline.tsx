@@ -31,25 +31,36 @@ const monthLabel = (iso: string) => {
 export function UpdatesTimeline({ allLabel, types, items, credit }: UpdatesTimelineProps) {
   const [active, setActive] = useState("all");
   const lineRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
+  const ballRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("type");
     if (t && types.some((x) => x.id === t)) setActive(t);
   }, [types]);
 
-  // Ball position follows scroll progress through the timeline.
+  // Ball position follows scroll progress through the timeline. Only the
+  // ball's and the fill's own transforms change (no custom property on the
+  // timeline, which would restyle every card on every frame).
   useEffect(() => {
     const el = lineRef.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
+    let holed = false;
     const update = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
       const anchor = window.innerHeight * 0.45;
       const p = Math.min(1, Math.max(0, (anchor - r.top) / Math.max(1, r.height)));
-      el.style.setProperty("--p", p.toFixed(4));
+      const travel = Math.max(0, r.height - 38);
       // The ball drops into the cup at the end of the line.
-      el.toggleAttribute("data-holed", p > 0.985);
+      const inCup = p > 0.985;
+      if (fillRef.current) fillRef.current.style.transform = `scaleY(${p.toFixed(4)})`;
+      if (ballRef.current) ballRef.current.style.transform = inCup ? `translate3d(0, ${(travel + 5).toFixed(1)}px, 0) scale(0.55)` : `translate3d(0, ${(p * travel).toFixed(1)}px, 0) rotate(${Math.round(p * 1800)}deg)`;
+      if (inCup !== holed) {
+        holed = inCup;
+        el.toggleAttribute("data-holed", inCup);
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -104,8 +115,8 @@ export function UpdatesTimeline({ allLabel, types, items, credit }: UpdatesTimel
 
       <div ref={lineRef} className={styles.timeline}>
         <span className={styles.line} aria-hidden="true" />
-        <span className={styles.lineFill} aria-hidden="true" />
-        <span className={styles.ball} aria-hidden="true" />
+        <span ref={fillRef} className={styles.lineFill} aria-hidden="true" />
+        <span ref={ballRef} className={styles.ball} aria-hidden="true" />
         <ol className={styles.rows}>
           {rows.map((row, i) =>
             row.kind === "month" ? (

@@ -24,36 +24,41 @@ const initialsOf = (name: string) => {
 /**
  * A player card, built to be light: one photo, text, and medals drawn with
  * plain CSS (no SVG per medal), so a page can hold hundreds of them. The
- * level is always written on the card and sets its edge colour. Hover only
- * lifts the card and moves the photo (transform), nothing is redrawn.
- *   variant "top": the larger, gold Top 7 card.
+ * total medal count sits top left like a rating; the level is a coloured tag
+ * and sets the card's edge colour. Hover lifts the card, zooms the photo and
+ * runs the level bar along the bottom (transform only).
+ *   variant "top": the gold Top 7 card.
  */
 export function LegendCard({ p, variant = "normal", sizes = "(max-width: 640px) 46vw, 240px", priority = false, link = true }: { p: LegendPlayer; variant?: "normal" | "top"; sizes?: string; priority?: boolean; /** false: a plain card (no profile page). */ link?: boolean }) {
   const words = p.name.trim().split(/\s+/);
-  const last = words.length > 1 ? words.pop() : "";
+  const last = words.pop();
   const total = (p.medals.gold ?? 0) + (p.medals.silver ?? 0) + (p.medals.bronze ?? 0);
   return (
     <Wrap href={`/players/${p.slug}`} link={link} className={s.card} data-level={p.level} data-variant={variant}>
       <span className={s.photo}>
         {p.photo ? <Image src={p.photo} alt="" fill sizes={sizes} priority={priority} /> : <span className={s.initials}>{initialsOf(p.name)}</span>}
         <span className={s.shade} aria-hidden="true" />
-        <span className={s.level}>
-          <i aria-hidden="true" />
-          {LEVEL_LABEL[p.level]}
-        </span>
-        {variant === "top" && <span className={s.top}>Top 7</span>}
+      </span>
+      <span className={s.rating}>
+        <b className="num">{total}</b>
+        <small>{total === 1 ? "Medal" : "Medals"}</small>
+      </span>
+      <span className={s.tags}>
+        <span className={s.level}>{LEVEL_LABEL[p.level]}</span>
+        {(variant === "top" || p.topSeven) && <span className={s.top}>Top 7</span>}
       </span>
       <span className={s.body}>
         <span className={s.name}>
-          <span>{words.join(" ")}</span>
-          {last && <span className={s.last}>{last}</span>}
+          {words.length > 0 && <span className={s.first}>{words.join(" ")}</span>}
+          <span className={s.last}>{last}</span>
         </span>
-        <span className={s.meta}>{p.district ?? "Maharashtra"}</span>
-        <span className={s.medals} aria-label={`${p.medals.gold ?? 0} gold, ${p.medals.silver ?? 0} silver, ${p.medals.bronze ?? 0} bronze`}>
-          <span data-m="gold">{p.medals.gold ?? 0}</span>
-          <span data-m="silver">{p.medals.silver ?? 0}</span>
-          <span data-m="bronze">{p.medals.bronze ?? 0}</span>
-          <b className="num">{total}</b>
+        <span className={s.foot}>
+          <span className={s.medals} aria-label={`${p.medals.gold ?? 0} gold, ${p.medals.silver ?? 0} silver, ${p.medals.bronze ?? 0} bronze`}>
+            <span data-m="gold">{p.medals.gold ?? 0}</span>
+            <span data-m="silver">{p.medals.silver ?? 0}</span>
+            <span data-m="bronze">{p.medals.bronze ?? 0}</span>
+          </span>
+          <span className={s.meta}>{p.district ?? "Maharashtra"}</span>
         </span>
       </span>
     </Wrap>

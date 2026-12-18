@@ -65,6 +65,10 @@ export default async function PlayerPage({ params }: Params) {
 
       {/* ---------------------------------------------------------- hero */}
       <section className={styles.hero}>
+        {/* The surname, enormous, behind everything. */}
+        <span className={styles.bgName} aria-hidden="true">
+          {last || words[0]}
+        </span>
         <div className={`container ${styles.heroGrid}`}>
           <figure className={styles.portrait}>
             {player.photo ? (

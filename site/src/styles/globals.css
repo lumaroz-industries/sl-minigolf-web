@@ -9,11 +9,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Slim, dark scrollbars that belong to the site. */
-  scrollbar-color: rgb(243 239 230 / 0.18) transparent;
+  scrollbar-color: #2e2e2e transparent;
   /* Keep focused/anchored content clear of the fixed navigation bar. */
-  scroll-padding-top: calc(var(--nav-h) + 40px);
-  /* Phones flash a blue box over whatever is tapped; the site has its own feedback. */
+  scroll-padding-top: calc(var(--nav-h) + 36px);
   -webkit-tap-highlight-color: transparent;
   background: var(--bg);
 }
@@ -21,11 +19,7 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  /* Night turf under a floodlight at the very top (a plain gradient: the
-     cheapest thing to scroll). */
-  background:
-    radial-gradient(90% 60% at 50% -10%, rgb(31 220 148 / 0.06), transparent 60%),
-    var(--bg);
+  background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
   font-size: var(--fs-base);
@@ -34,6 +28,20 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+/* The pitch: two touchlines and a halfway line drawn behind every page —
+   fixed, static, never repainted. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: min(100% - 2 * var(--gutter), var(--max-w) - 2 * var(--gutter));
+  margin-inline: auto;
+  border-inline: 1px solid var(--pitch-line);
+  background: linear-gradient(90deg, transparent calc(50% - 0.5px), var(--pitch-line) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  pointer-events: none;
 }
 
 body[data-scroll-locked] {
@@ -46,23 +54,22 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
   line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-/* The accent word in a display heading: a serif italic, like a signature on
-   the scorecard. (Components may restyle it; this is the house default.) */
+/* The accent word in a heading: the italic cut, in Legend Green. */
 h1 em,
 h2 em,
 h3 em,
+.accent,
 .serif {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: -0.01em;
+  font-weight: inherit;
+  color: var(--accent);
 }
 
 p {
@@ -75,10 +82,25 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
+/* Display type: the expanded black cut, always upper case. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Data label: the condensed cut, small caps-size. */
+.label,
 .mono {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: var(--narrow);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
 }
 
 a {
@@ -104,12 +126,12 @@ button {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--gold-ink);
+  background: var(--volt);
+  color: var(--volt-ink);
 }
 
 .visually-hidden {
@@ -129,11 +151,14 @@ button {
   top: 12px;
   left: 12px;
   z-index: 1000;
-  padding: 10px 16px;
-  border-radius: var(--pill);
-  background: var(--gold);
-  color: var(--gold-ink);
-  font-weight: 700;
+  padding: 12px 18px;
+  background: var(--volt);
+  color: var(--volt-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: var(--fs-xs);
   transform: translateY(-160%);
   transition: transform var(--dur) var(--ease-out);
 }
@@ -142,115 +167,145 @@ button {
 }
 
 .container {
+  position: relative;
   width: 100%;
   max-width: var(--max-w);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-/* Section label: a scorecard caption with a tee marker in front. */
+/* Section label: a green slash, then the words in the condensed cut. */
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.85em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  font-weight: 500;
-  letter-spacing: var(--tracking-caps);
+  gap: 0.75em;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  line-height: 1;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--fg-muted);
+  color: var(--fg);
 }
 .kicker::before {
   content: "";
   flex: none;
-  width: 0.95em;
-  height: 0.95em;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent);
-  box-shadow: inset 0 0 0 2.5px var(--bg), inset 0 0 0 6px var(--accent);
+  width: 0.62em;
+  height: 1.15em;
+  background: var(--accent);
+  transform: skewX(-20deg);
 }
 
 /* ------------------------------------------------------------- buttons */
-/* Stadium-shaped like a lane; the round "ball" nudges forward on hover. */
+/* Hard-edged with a cut corner; a fill wipes across on hover (transform). */
 .btn {
   --btn-bg: transparent;
   --btn-fg: var(--fg);
   --btn-line: var(--line-strong);
+  --btn-wipe: var(--fg);
+  --btn-wipe-fg: var(--bg);
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: 0.85em;
-  min-height: 48px;
-  padding: 0 0.6rem 0 1.4rem;
-  border-radius: var(--pill);
-  border: 1px solid var(--btn-line);
+  gap: 0.9em;
+  min-height: 52px;
+  padding: 0 0.55rem 0 1.35rem;
+  overflow: hidden;
   background: var(--btn-bg);
   color: var(--btn-fg);
-  font-family: var(--font-body);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  box-shadow: inset 0 0 0 1px var(--btn-line);
+  clip-path: var(--clip-cut);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  font-stretch: 110%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur) var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out);
 }
-.btn:hover {
-  transform: translateY(-2px);
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-wipe);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 420ms var(--ease-snap);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--btn-wipe-fg);
 }
 .btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.98);
 }
 .btn-ball {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 38px;
+  height: 38px;
   background: var(--btn-fg);
   color: var(--btn-bg-solid, var(--bg));
-  font-size: 0.95em;
-  transition: transform var(--dur) var(--ease-spring);
+  font-size: 1.05em;
+  transition:
+    transform var(--dur) var(--ease-out),
+    background-color var(--dur-fast),
+    color var(--dur-fast);
 }
-.btn:hover .btn-ball {
-  transform: translateX(3px) rotate(-12deg);
+.btn:hover .btn-ball,
+.btn:focus-visible .btn-ball {
+  background: var(--btn-wipe-fg);
+  color: var(--btn-wipe);
+  transform: translateX(2px);
 }
+/* Primary: Legend Green. (".btn-gold" kept as an alias.) */
+.btn-primary,
 .btn-gold {
-  --btn-bg: var(--gold);
-  --btn-fg: var(--gold-ink);
-  --btn-line: var(--gold);
-  --btn-bg-solid: var(--gold);
-}
-.btn-gold:hover {
-  --btn-bg: var(--gold-soft);
+  --btn-bg: var(--volt);
+  --btn-fg: var(--volt-ink);
+  --btn-line: var(--volt);
+  --btn-bg-solid: var(--volt);
+  --btn-wipe: var(--white);
+  --btn-wipe-fg: var(--black);
 }
 .btn-chalk {
-  --btn-bg: var(--fg);
-  --btn-fg: var(--bg);
-  --btn-line: var(--fg);
-  --btn-bg-solid: var(--fg);
+  --btn-bg: var(--white);
+  --btn-fg: var(--black);
+  --btn-line: var(--white);
+  --btn-bg-solid: var(--white);
+  --btn-wipe: var(--volt);
+  --btn-wipe-fg: var(--volt-ink);
 }
-.btn-ghost:hover {
-  --btn-line: var(--fg);
+.btn-ghost {
+  --btn-wipe: var(--white);
+  --btn-wipe-fg: var(--black);
 }
 .btn-plain {
-  padding-right: 1.4rem;
+  padding-right: 1.35rem;
 }
 
-/* A tee marker with a number (01, 02 …) — holes, steps, sections. */
+/* An index tag: 01, 02 … */
 .tee {
   display: inline-grid;
   place-items: center;
-  min-width: 2.4em;
-  height: 2.4em;
-  padding: 0 0.6em;
-  border-radius: var(--pill);
+  min-width: 2.6em;
+  height: 2em;
+  padding: 0 0.5em;
   border: 1px solid var(--line-strong);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--fs-2xs);
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  letter-spacing: 0.08em;
   color: var(--fg);
   font-variant-numeric: tabular-nums;
 }
@@ -259,8 +314,6 @@ button {
 /* One element slides (transform only); the track is the list twice. */
 .ticker {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .ticker-track {
   display: flex;
@@ -278,13 +331,13 @@ button {
 
 /* Route transition — every page eases in on navigation. */
 .page-enter {
-  animation: page-enter var(--dur-slow) var(--ease-out) both;
+  animation: page-enter 620ms var(--ease-out) both;
 }
 
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
 }
 
@@ -295,10 +348,10 @@ main:focus {
 /* Scroll reveal (see components/ui/Reveal.tsx). */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(34px);
   transition:
-    opacity 900ms var(--ease-out) calc(var(--i, 0) * 80ms),
-    transform 900ms var(--ease-out) calc(var(--i, 0) * 80ms);
+    opacity 800ms var(--ease-out) calc(var(--i, 0) * 70ms),
+    transform 800ms var(--ease-out) calc(var(--i, 0) * 70ms);
 }
 
 [data-reveal][data-visible] {
@@ -306,38 +359,11 @@ main:focus {
   transform: none;
 }
 
-/* Big headings drift a little as they cross the screen — scroll-driven, so
-   the browser runs it off the main thread (and skips it where unsupported). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .drift {
-      animation: drift linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-    @keyframes drift {
-      from {
-        transform: translate3d(-3vw, 0, 0);
-      }
-      to {
-        transform: translate3d(3vw, 0, 0);
-      }
-    }
-    .rise {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 40px, 0) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
+/* Title lines rise into place on load (one span per line, see components). */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
   }
 }
 

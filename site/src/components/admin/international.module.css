@@ -31,7 +31,7 @@
   min-width: 28px;
   height: 28px;
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--line-accent);
   font-size: 0.8rem;
   color: var(--gold);
@@ -58,7 +58,7 @@
   gap: 8px;
   padding: 10px;
   border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 14px;
+  border-radius: 0;
   background: var(--field);
   cursor: grab;
   transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
@@ -91,7 +91,7 @@
 
 .photo {
   aspect-ratio: 4 / 5;
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -147,7 +147,7 @@
   align-items: center;
   gap: 10px;
   padding: 5px 14px 5px 5px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid rgb(255 255 255 / 0.12);
   background: var(--field);
   color: var(--fg);
@@ -189,18 +189,18 @@
 /* A player locked at their position. */
 .tile[data-pinned] {
   cursor: default;
-  border-color: rgb(227 194 122 / 0.7);
-  box-shadow: 0 0 0 1px rgb(227 194 122 / 0.35), 0 0 30px -10px rgb(227 194 122 / 0.5);
+  border-color: rgb(25 240 138 / 0.7);
+  box-shadow: 0 0 0 1px rgb(25 240 138 / 0.35), 0 0 30px -10px rgb(25 240 138 / 0.5);
 }
 
 .tile[data-pinned] .num {
   border-color: var(--gold);
   background: var(--gold);
-  color: #1a1206;
+  color: #00170c;
 }
 
 .lockPill {
-  color: #1a1206;
-  background: var(--gold-grad, #e3c27a);
+  color: #00170c;
+  background: var(--gold-grad, #19f08a);
   border-color: transparent;
 }

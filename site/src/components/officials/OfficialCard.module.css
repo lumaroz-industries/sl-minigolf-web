@@ -1,78 +1,62 @@
-/* An official's card: the size and layout of the people's cards on the
-   Social Media page (full width, details left, photo right; photo on top on
-   phones), dressed as an official credential. Navy-black body, a gold edge,
-   the level's colours (--a1/--a2/--a3 from the section: tricolour for India,
-   saffron for Maharashtra), a guilloché pattern, an embossed seal and a line
-   of microprint. */
+/* An official's card — a credential, broadcast style. Black, hard-edged,
+   the level's colour (--a1/--a2/--a3 from the section: tricolour for India,
+   saffron for Maharashtra; the district colour on district pages) in a bar
+   along the top. Details on the left in big type, the person on the right
+   (photo on top on phones), an "OFFICIAL" seal, and a line of microprint. */
 
 .card {
-  --gold: #e3c27a;
-  --gold-hi: #fbecc4;
-  --gold-lo: #8c6a2e;
+  --acc: var(--a1, var(--c, var(--volt)));
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: clamp(440px, 36vw, 520px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  min-height: clamp(420px, 34vw, 500px);
   overflow: hidden;
   isolation: isolate;
-  border-radius: 24px;
-  border: 1.5px solid transparent;
+  border: 1px solid var(--line-strong);
   background:
-    radial-gradient(90% 80% at 85% 20%, rgb(40 56 92 / 0.45), transparent 60%),
-    linear-gradient(165deg, #0b1020 0%, #070a14 50%, #04060c 100%) padding-box,
-    linear-gradient(140deg, var(--gold-hi), var(--gold) 18%, rgb(140 106 46 / 0.5) 40%, rgb(255 255 255 / 0.08) 60%, var(--gold) 85%, var(--gold-hi)) border-box;
-  box-shadow:
-    0 40px 80px -40px #000,
-    0 0 60px -30px rgb(227 194 122 / 0.35);
+    radial-gradient(60% 80% at 82% 40%, color-mix(in srgb, var(--acc) 16%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--ink-1), var(--ink-0));
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
   transition:
-    transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1),
-    box-shadow 0.4s;
+    transform 0.4s var(--ease-out),
+    border-color 0.25s;
 }
-
 @media (hover: hover) {
   .card:hover {
     transform: translateY(-4px);
-    box-shadow:
-      0 50px 90px -40px #000,
-      0 0 80px -24px rgb(227 194 122 / 0.5);
+    border-color: color-mix(in srgb, var(--acc) 60%, transparent);
   }
 }
 
-/* A fine gold hairline inside the edge, like a certificate. */
+/* The level's colours along the top edge. */
 .card::after {
   content: "";
   position: absolute;
   z-index: 4;
-  inset: 10px;
-  border-radius: 16px;
-  border: 1px solid rgb(227 194 122 / 0.22);
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--a1, var(--acc)) 0 33.3%, var(--a2, var(--acc)) 33.3% 66.6%, var(--a3, var(--acc)) 66.6%);
   pointer-events: none;
 }
 
-/* Guilloché: fine interlaced rosette lines, as on banknotes and certificates. */
+/* A faint ruled texture behind the details (static). */
 .guilloche {
   position: absolute;
   z-index: -1;
-  inset: 0;
-  opacity: 0.6;
-  background:
-    repeating-radial-gradient(circle at 28% 50%, rgb(227 194 122 / 0.045) 0 1px, transparent 1px 8px),
-    repeating-conic-gradient(from 0deg at 28% 50%, rgb(227 194 122 / 0.03) 0 1.2deg, transparent 1.2deg 5deg);
-  -webkit-mask-image: radial-gradient(60% 80% at 28% 50%, #000, transparent 80%);
-  mask-image: radial-gradient(60% 80% at 28% 50%, #000, transparent 80%);
+  inset: 0 45% 0 0;
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 14px);
+  pointer-events: none;
 }
 
-/* Light behind the person, in the level's colour. */
 .glow {
   position: absolute;
   z-index: -1;
-  right: 4%;
-  top: 8%;
-  width: 46%;
+  right: -6%;
+  bottom: -20%;
+  width: 60%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--a1, #e3c27a) 22%, transparent), transparent);
-  filter: blur(10px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--acc) 30%, transparent), transparent);
 }
 
 /* ------------------------------------------------------------------- photo */
@@ -80,12 +64,9 @@
   grid-column: 2;
   grid-row: 1;
   position: relative;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(to top, transparent 0%, #000 14%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(to top, transparent 0%, #000 14%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%);
 }
-
 .photo img {
   position: absolute;
   inset: 0;
@@ -94,7 +75,10 @@
   object-fit: cover;
   object-position: 50% 18%;
 }
-
+.photo[data-cutout] img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
 .monogram {
   position: absolute;
   inset: 0;
@@ -102,273 +86,238 @@
   place-items: center;
   font-family: var(--font-display);
   font-size: clamp(6rem, 13vw, 12rem);
-  font-weight: 600;
+  font-weight: 900;
+  font-stretch: var(--wide);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 2px rgb(227 194 122 / 0.55);
-  background: linear-gradient(180deg, rgb(251 236 196 / 0.16), rgb(140 106 46 / 0.06));
-  -webkit-background-clip: text;
-  background-clip: text;
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--acc) 60%, transparent);
 }
-
 /* An empty card: a faint head-and-shoulders outline. */
 .silhouette {
   position: absolute;
   inset: 16% 22% 0;
   background:
-    radial-gradient(circle at 50% 24%, rgb(227 194 122 / 0.14) 0 19%, transparent 20%),
-    radial-gradient(70% 55% at 50% 100%, rgb(227 194 122 / 0.1) 0 60%, transparent 61%);
+    radial-gradient(circle at 50% 24%, rgb(255 255 255 / 0.1) 0 19%, transparent 20%),
+    radial-gradient(70% 55% at 50% 100%, rgb(255 255 255 / 0.07) 0 60%, transparent 61%);
 }
 
-/* The embossed seal, on the edge between the details and the photo. */
+/* ------------------------------------------------------------------- seal */
 .seal {
   position: absolute;
   z-index: 3;
-  left: 50%;
-  bottom: 13%;
-  width: clamp(86px, 9vw, 116px);
+  right: 18px;
+  top: 22px;
+  width: clamp(74px, 7vw, 96px);
   height: auto;
-  translate: -50% 0;
-  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.8));
 }
-
 .sealRim {
-  fill: #0a0e19;
-  stroke: var(--gold);
-  stroke-width: 2;
+  fill: rgb(0 0 0 / 0.6);
+  stroke: var(--acc);
+  stroke-width: 1.5;
 }
-
 .sealLine {
   fill: none;
-  stroke: rgb(227 194 122 / 0.45);
-  stroke-width: 0.8;
+  stroke: color-mix(in srgb, var(--acc) 50%, transparent);
+  stroke-width: 1;
 }
-
 .sealText {
-  fill: var(--gold-hi);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  font-family: var(--font-display);
+  font-size: 8.4px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  fill: var(--acc);
 }
-
 .sealMark {
-  fill: var(--gold);
+  fill: var(--acc);
 }
-
 .sealPole {
-  stroke: var(--gold-hi);
-  stroke-width: 1.6;
+  stroke: var(--acc);
+  stroke-width: 2;
 }
 
 /* -------------------------------------------------------------------- body */
 .body {
-  grid-column: 1;
-  grid-row: 1;
   position: relative;
   z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  align-items: flex-start;
   gap: 16px;
-  padding: clamp(32px, 4vw, 56px) clamp(24px, 3.2vw, 44px) clamp(40px, 4vw, 56px);
-  min-width: 0;
+  padding: clamp(26px, 3.4vw, 44px) clamp(20px, 3vw, 40px) clamp(30px, 3.4vw, 44px);
 }
-
 .tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
+  gap: 6px;
 }
-
 .badge {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.badge b {
-  padding: 5px 12px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, #b38d45);
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #1a1206;
-  box-shadow: 0 6px 16px -8px rgb(227 194 122 / 0.7);
-}
-
-.badge span {
-  font-size: 0.75rem;
-  font-weight: 800;
+  align-items: stretch;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  font-stretch: 75%;
   letter-spacing: 0.2em;
-  color: var(--gold-hi);
+  text-transform: uppercase;
 }
-
+.badge b {
+  padding: 6px 10px;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 900;
+}
+.badge span {
+  padding: 6px 10px;
+  background: var(--acc);
+  color: #000;
+}
 .level {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  font-size: 0.6875rem;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.2em;
+  font-stretch: 75%;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.8);
+  color: var(--fg-muted);
 }
-
 .level i {
-  width: 16px;
-  height: 11px;
-  border-radius: 2px;
-  background: linear-gradient(var(--a1, #e3c27a) 0 33.3%, var(--a2, #fbecc4) 33.3% 66.6%, var(--a3, #8c6a2e) 66.6%);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4);
+  width: 14px;
+  height: 9px;
+  background: linear-gradient(180deg, var(--a1, var(--acc)) 0 33.3%, var(--a2, var(--acc)) 33.3% 66.6%, var(--a3, var(--acc)) 66.6%);
 }
 
 .name {
-  display: grid;
   margin: 4px 0 0;
+  display: grid;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 1.2rem + 3vw, 3.6rem);
-  font-weight: 600;
-  line-height: 0.95;
+  font-size: clamp(2rem, 1rem + 2.8vw, 3.8rem);
+  font-weight: 900;
+  font-stretch: 122%;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
-
 .name span {
-  background: linear-gradient(180deg, #ffffff 35%, #d9dee8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  display: block;
 }
-
 .name .last {
-  background: linear-gradient(180deg, #fff6dc 10%, #e3c27a 60%, #a77d35);
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: var(--acc);
+  font-style: italic;
 }
-
 .card[data-empty] .name span {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.28));
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: rgb(255 255 255 / 0.3);
 }
 
-/* The position, like a title on a certificate: gold after a rule. */
 .role {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: inline-flex;
   margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 800;
-  letter-spacing: 0.22em;
+}
+.role span {
+  padding: 7px 12px;
+  background: var(--acc);
+  color: #000;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
 }
 
-.role::before {
-  content: "";
-  flex: none;
-  width: 34px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold));
-}
-
-/* ID-style rows. */
 .rows {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px 20px;
-  max-width: 520px;
+  gap: 0;
+  width: 100%;
   margin: 4px 0 0;
-  padding: 14px 0;
-  border-block: 1px dashed rgb(227 194 122 / 0.22);
+  border-top: 1px solid var(--line-strong);
 }
-
 .rows div {
   display: grid;
-  gap: 3px;
+  gap: 4px;
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--line);
 }
-
 .rows dt {
-  font-size: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  font-stretch: 75%;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.45);
+  color: var(--fg-subtle);
 }
-
 .rows dd {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: #eef1f6;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 800;
 }
-
 .bio {
-  max-width: 52ch;
-  margin: 0;
-  color: rgb(255 255 255 / 0.66);
+  max-width: 46ch;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--fg-muted);
 }
 
 .foot {
-  margin-top: 8px;
-  padding-top: 16px;
-  border-top: 1px solid rgb(255 255 255 / 0.08);
-  max-width: 560px;
+  margin-top: auto;
+  padding-top: 6px;
 }
-
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-}
-
-.links {
   align-items: center;
+  gap: 8px;
 }
-
 .links a:not([aria-label*="Instagram"]) {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgb(227 194 122 / 0.45);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--gold-hi);
-  transition: background 0.2s, color 0.2s;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    border-color var(--dur-fast),
+    color var(--dur-fast);
 }
-
 .links a:not([aria-label*="Instagram"]):hover {
-  background: var(--gold);
-  color: #1a1206;
+  border-color: var(--acc);
+  color: var(--acc);
 }
-
 .footNote {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: 75%;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.5);
+  color: var(--fg-subtle);
 }
 
-/* Microprint along the foot of the card. */
+/* A line of microprint along the bottom edge. */
 .micro {
   position: absolute;
-  z-index: 4;
-  left: 22px;
-  right: 22px;
-  bottom: 16px;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 6px;
   overflow: hidden;
   white-space: nowrap;
-  font-size: 0.5rem;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  color: rgb(227 194 122 / 0.3);
-  text-align: center;
+  font-family: var(--font-display);
+  font-size: 7px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.3em;
+  color: rgb(255 255 255 / 0.12);
   pointer-events: none;
 }
 
@@ -376,67 +325,21 @@
 @media (max-width: 760px) {
   .card {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
     min-height: 0;
   }
   .photo {
     grid-column: 1;
     grid-row: 1;
-    height: 320px;
-    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 30%);
-    mask-image: linear-gradient(to top, transparent 0%, #000 30%);
-  }
-  .glow {
-    left: 50%;
-    right: auto;
-    top: 2%;
-    width: 80%;
-    translate: -50% 0;
+    aspect-ratio: 4 / 3.6;
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 24%);
+    mask-image: linear-gradient(to top, transparent 0%, #000 24%);
   }
   .body {
     grid-row: 2;
     margin-top: -40px;
-    padding: 0 22px 44px;
   }
-  .seal {
-    left: auto;
-    right: 18px;
-    top: 186px;
-    bottom: auto;
-    width: 76px;
-    translate: none;
-  }
-  .monogram {
-    font-size: 8rem;
-  }
-  .name {
-    font-size: clamp(1.8rem, 9vw, 2.4rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    transition: none;
-  }
-}
-
-/* A cut-out (transparent background): the person stands on the card from
-   the bottom, like the people's cards on the Social Media page. */
-.photo[data-cutout] {
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 12%);
-  mask-image: linear-gradient(to top, transparent 0%, #000 12%);
-}
-
-.photo[data-cutout] img {
-  inset: 6% 0 0;
-  height: 94%;
-  object-fit: contain;
-  object-position: 50% 100%;
-  filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.6));
-}
-
-@media (max-width: 760px) {
-  .photo[data-cutout] img {
-    inset: 4% 0 0;
-    height: 96%;
+  .guilloche {
+    inset: 0;
   }
 }

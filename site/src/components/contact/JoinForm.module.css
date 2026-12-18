@@ -21,11 +21,12 @@
   place-items: center;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 14px;
-  border: 1px dashed rgb(205 176 122 / 0.55);
-  background: rgb(205 176 122 / 0.05);
+  border: 1px dashed var(--line-accent);
+  background: rgb(25 240 138 / 0.04);
+  font-family: var(--font-display);
   font-size: var(--fs-xs);
-  color: var(--champagne);
+  font-weight: 800;
+  color: var(--accent);
   text-align: center;
   cursor: pointer;
 }
@@ -61,12 +62,14 @@
 .pick {
   justify-self: start;
   margin-top: 4px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  font-family: var(--font-display);
   font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--fg);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
   cursor: pointer;
 }
 
@@ -110,21 +113,21 @@
 
 .medal span::before {
   content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
 }
 
 .medal[data-m="gold"] span::before {
-  background: radial-gradient(circle at 35% 30%, #fff6dc, #e3c27a 45%, #8c6a2e);
+  background: var(--gold);
 }
 
 .medal[data-m="silver"] span::before {
-  background: radial-gradient(circle at 35% 30%, #fff, #c9d1d6 45%, #6f7a80);
+  background: var(--silver);
 }
 
 .medal[data-m="bronze"] span::before {
-  background: radial-gradient(circle at 35% 30%, #ffe0c2, #c98a52 45%, #6b3f1c);
+  background: var(--bronze);
 }
 
 .consent {
@@ -137,7 +140,7 @@
 
 .consent input {
   margin-top: 4px;
-  accent-color: var(--c-emerald);
+  accent-color: var(--volt);
 }
 
 .dm {

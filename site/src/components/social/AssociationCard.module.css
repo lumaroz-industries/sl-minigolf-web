@@ -1,157 +1,145 @@
+/* District associations: compact black cards with the district's name big,
+   the handle, Follow and (when the district has a page) Players. */
 .grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: clamp(12px, 1.6vw, 18px);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
 .card {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  align-content: start;
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   height: 100%;
-  padding: 22px;
-  border-radius: 22px;
-  border: 1px solid transparent;
-  background:
-    radial-gradient(70% 60% at 100% 0%, rgb(111 220 180 / 0.12), transparent 70%) padding-box,
-    linear-gradient(180deg, #101513, #090b0a) padding-box,
-    linear-gradient(140deg, rgb(191 233 216 / 0.55), rgb(111 220 180 / 0.08) 40%, rgb(255 255 255 / 0.05) 65%, rgb(227 194 122 / 0.45)) border-box;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-1);
+  transition:
+    border-color 0.25s,
+    transform 0.4s var(--ease-out);
 }
-
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--lv-district);
+}
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 50px -30px rgb(111 220 180 / 0.55);
+  border-color: var(--lv-district);
+  transform: translateY(-3px);
 }
-
 .shine {
   position: absolute;
-  z-index: -1;
-  inset: -40% -60%;
-  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.06) 50%, transparent 60%);
-  transform: translateX(-30%);
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  inset: 0;
+  background: radial-gradient(70% 60% at 100% 0%, rgb(180 156 255 / 0.14), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--dur);
   pointer-events: none;
 }
-
 .card:hover .shine {
-  transform: translateX(30%);
+  opacity: 1;
 }
-
 .top {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
 }
-
 .emblem {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  padding: 2px;
-  background: conic-gradient(from 210deg, #fbecc4, #8ce2c0, #1d7a57, #e3c27a, #fbecc4);
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--lv-district);
+  color: var(--lv-district);
 }
-
 .emblem span {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #1d2a25, #070908);
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 900;
   letter-spacing: 0.04em;
-  color: #e8fff5;
 }
-
 .ig {
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 11px;
   color: #fff;
   background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
 }
-
 .place {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.7rem;
-  font-weight: 800;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  font-stretch: 75%;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #8ce2c0;
+  color: var(--lv-district);
 }
-
 .name {
+  position: relative;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
-  font-weight: 600;
-  line-height: 1.15;
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-stretch: 108%;
+  line-height: 1.02;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
 }
-
 .handle {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: rgb(255 255 255 / 0.72);
+  position: relative;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--fg-muted);
 }
-
 .actions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
 }
-
 .follow,
 .players {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 15px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  white-space: nowrap;
-  transition: transform 0.2s, background 0.2s, color 0.2s;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    border-color var(--dur-fast);
 }
-
 .follow {
-  color: #062018;
-  background: linear-gradient(135deg, #ffffff, #8ce2c0 55%, #3aa87f);
+  background: var(--lv-district);
+  color: #12002b;
 }
-
 .players {
-  border: 1px solid rgb(227 194 122 / 0.5);
-  color: #fbecc4;
+  border: 1px solid var(--line-strong);
 }
-
-.follow:hover,
+.follow:hover {
+  background: var(--white);
+}
 .players:hover {
-  transform: translateY(-1px);
+  border-color: var(--lv-district);
+  color: var(--lv-district);
 }
-
-.players:hover {
-  background: rgb(227 194 122 / 0.12);
-}
-
-/* On a district page: one card, centred under the official. */
 .single {
   max-width: 420px;
-  margin: 18px auto 0;
 }

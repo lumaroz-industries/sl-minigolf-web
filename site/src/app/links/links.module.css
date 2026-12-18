@@ -1,6 +1,7 @@
 /*
- * The bio link page. One phone screen, no scrolling: a small crest,
- * four action cards in a 2 × 2 grid, then the two people behind the site.
+ * The bio link page. One phone screen, no scrolling: the crest, four action
+ * tiles in a 2 × 2 grid, then the two people behind the site. Black, hard
+ * edges, a colour per tile; transform/opacity only.
  */
 .page {
   position: relative;
@@ -8,21 +9,18 @@
   display: grid;
   place-items: center;
   padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
-  background: var(--midnight);
+  background: var(--ink-0);
   color: var(--fg);
   overflow: hidden;
   isolation: isolate;
 }
-
-/* Light from above (emerald) and below (champagne), and a fine grid fading out. */
 .glow {
   position: absolute;
   inset: -20% -10%;
   z-index: -2;
   background:
-    radial-gradient(42% 32% at 50% 8%, rgb(0 168 107 / 0.22), transparent 70%),
-    radial-gradient(38% 30% at 12% 92%, rgb(205 176 122 / 0.13), transparent 70%),
-    radial-gradient(34% 26% at 92% 70%, rgb(140 190 230 / 0.08), transparent 70%);
+    radial-gradient(42% 32% at 50% 6%, rgb(25 240 138 / 0.2), transparent 70%),
+    radial-gradient(38% 30% at 10% 95%, rgb(255 197 61 / 0.1), transparent 70%);
   animation: drift 18s ease-in-out infinite alternate;
 }
 .grid {
@@ -30,12 +28,11 @@
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(rgb(242 239 232 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(242 239 232 / 0.035) 1px, transparent 1px);
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: radial-gradient(70% 55% at 50% 35%, #000 20%, transparent 80%);
 }
-
 .wrap {
   width: 100%;
   max-width: 420px;
@@ -43,8 +40,6 @@
   flex-direction: column;
   gap: 12px;
 }
-
-/* Everything rises in, one after another. */
 .head,
 .card,
 .divider,
@@ -62,134 +57,129 @@
   padding-bottom: 4px;
 }
 .logo {
+  position: relative;
   display: grid;
   place-items: center;
   width: 64px;
   height: 64px;
   margin-bottom: 12px;
-  border-radius: 50%;
-  /* A thin ring of light that turns slowly around the crest (the border). */
-  position: relative;
-  border: 1.5px solid rgb(243 239 230 / 0.1);
-  background: radial-gradient(circle at 50% 35%, #15201b, #070908 70%);
-  box-shadow: 0 10px 40px -8px rgb(0 168 107 / 0.45);
+  border: 1.5px solid var(--line-strong);
+  background: var(--ink-2);
+  overflow: hidden;
 }
-/* The ring of light: a conic layer that turns with transform (no repaint),
-   masked to a thin ring around the crest. */
+/* A light running round the frame: a conic square turned with transform. */
 .logo::before {
   content: "";
   position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  background: conic-gradient(rgb(242 239 232 / 0.08) 0 50%, var(--champagne) 68%, var(--c-emerald-bright) 80%, rgb(242 239 232 / 0.08) 92%);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  left: 50%;
+  top: 50%;
+  width: 160%;
+  aspect-ratio: 1;
+  background: conic-gradient(transparent 0 70%, var(--volt) 84%, transparent 96%);
+  transform: translate(-50%, -50%);
   will-change: transform;
-  animation: ring 6s linear infinite;
+  animation: ring 5s linear infinite;
+}
+.logo::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: var(--ink-2);
 }
 @keyframes ring {
   to {
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .logo::before {
-    animation: none;
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 .logo img {
+  position: relative;
+  z-index: 1;
   width: 40px;
   height: 40px;
 }
 .kicker {
-  margin: 0 0 6px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: var(--tracking-wide);
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 900;
+  font-stretch: 75%;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
 }
 .name {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.45rem, 1.2rem + 1.2vw, 1.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  background: linear-gradient(180deg, #fff 30%, #cfd6d2);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-weight: 900;
+  font-stretch: 118%;
+  font-size: clamp(1.4rem, 1.1rem + 1.3vw, 1.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 .tagline {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
+  font-family: var(--font-display);
   font-size: 12.5px;
+  font-weight: 800;
   color: var(--fg-muted);
 }
 
-/* ---------- Action cards ---------- */
+/* ---------- Action tiles ---------- */
 .links {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
   margin-top: 4px;
 }
 .card {
-  --tint: 242 239 232;
+  --t: var(--white);
+  --t-ink: var(--black);
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
   min-height: 104px;
-  padding: 13px 13px 12px;
-  border-radius: 18px;
+  padding: 13px;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-1);
   color: var(--fg);
   text-decoration: none;
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgb(var(--tint) / 0.13), transparent 60%),
-    linear-gradient(165deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
-  border: 1px solid rgb(var(--tint) / 0.18);
-  box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.05);
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
   transition:
     transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 0.35s,
-    box-shadow 0.35s;
+    border-color 0.25s;
 }
 .card[data-tone="emerald"] {
-  --tint: 25 209 140;
+  --t: var(--volt);
+  --t-ink: var(--volt-ink);
 }
 .card[data-tone="gold"] {
-  --tint: 227 194 122;
+  --t: var(--gold);
+  --t-ink: var(--gold-ink);
 }
 .card[data-tone="ivory"] {
-  --tint: 242 239 232;
+  --t: var(--white);
+  --t-ink: var(--black);
 }
 .card[data-tone="sky"] {
-  --tint: 160 196 230;
+  --t: var(--lv-intl);
+  --t-ink: #00162b;
 }
-/* A sheen that sweeps across on hover / press. */
-.card::after {
+/* The tile's colour along the top. */
+.card::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.09) 50%, transparent 65%);
-  transform: translateX(-120%);
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  pointer-events: none;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--t);
 }
 .card:hover,
 .card:focus-visible {
   transform: translateY(-3px);
-  border-color: rgb(var(--tint) / 0.45);
-  box-shadow: 0 20px 40px -18px rgb(var(--tint) / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.08);
-}
-.card:hover::after,
-.card:focus-visible::after {
-  transform: translateX(120%);
+  border-color: var(--t);
 }
 .card:active {
   transform: scale(0.97);
@@ -198,52 +188,36 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
-
 .icon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  color: rgb(var(--tint));
-  background: rgb(var(--tint) / 0.1);
-  border: 1px solid rgb(var(--tint) / 0.22);
+  width: 38px;
+  height: 38px;
+  background: var(--t);
+  color: var(--t-ink);
 }
 .icon svg {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* The app card's icon is solid gold: it's the main thing people come for. */
-.card[data-tone="gold"] .icon {
-  color: var(--gold-ink);
-  background: linear-gradient(140deg, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
-  border-color: transparent;
-  box-shadow: 0 6px 18px -6px rgb(227 194 122 / 0.6);
-}
-.card[data-tone="emerald"] .icon {
-  color: #04140d;
-  background: linear-gradient(140deg, #6ff0bd, var(--c-emerald-bright) 45%, var(--c-emerald));
-  border-color: transparent;
-  box-shadow: 0 6px 18px -6px rgb(25 209 140 / 0.6);
-}
-
 .text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .text b {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.06rem;
-  line-height: 1.1;
-  letter-spacing: 0.005em;
+  font-weight: 900;
+  font-stretch: 110%;
+  font-size: 1.02rem;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
 .text span {
   font-size: 11.5px;
@@ -255,7 +229,7 @@
   top: 12px;
   right: 13px;
   font-size: 13px;
-  color: rgb(var(--tint) / 0.7);
+  color: var(--t);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .card:hover .arrow {
@@ -268,9 +242,11 @@
   align-items: center;
   gap: 10px;
   margin: 6px 0 0;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: var(--tracking-wide);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 900;
+  font-stretch: 75%;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--fg-subtle);
 }
@@ -279,19 +255,14 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line-strong));
+  background: var(--line-strong);
 }
-.divider::after {
-  background: linear-gradient(90deg, var(--line-strong), transparent);
-}
-
 .people {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 .person {
-  --edge: linear-gradient(135deg, var(--gold-hi), var(--gold-lo) 40%, var(--gold-hi) 60%, var(--gold-deep));
   --ink: var(--gold);
   position: relative;
   display: flex;
@@ -299,12 +270,10 @@
   justify-content: flex-end;
   min-height: 128px;
   padding: 12px;
-  border-radius: 18px;
-  border: 1px solid transparent;
+  border: 1px solid var(--line-gold);
   background:
-    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--ink) 22%, transparent), transparent 70%) padding-box,
-    linear-gradient(170deg, #121614, #090b0a) padding-box,
-    var(--edge) border-box;
+    radial-gradient(90% 80% at 100% 100%, rgb(255 197 61 / 0.18), transparent 70%),
+    var(--ink-1);
   color: var(--fg);
   text-decoration: none;
   overflow: hidden;
@@ -312,8 +281,9 @@
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .person[data-finish="diamond"] {
-  --edge: linear-gradient(135deg, #f4faff, #8fb6dc 35%, #ffffff 55%, #6f97c0 80%, #dcecff);
-  --ink: #a9cdf0;
+  --ink: var(--dmd-ice);
+  border: 1px solid transparent;
+  background: var(--dmd-facets), var(--dmd-base) padding-box, var(--dmd-edge) border-box;
 }
 .person:hover,
 .person:focus-visible {
@@ -326,7 +296,6 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
-/* The cut-out photo stands in the corner, fading into the card. */
 .photo {
   position: absolute;
   right: -10px;
@@ -336,10 +305,9 @@
   max-width: 62%;
   object-fit: contain;
   object-position: bottom right;
-  mask-image: linear-gradient(180deg, #000 55%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 35%);
-  mask-composite: intersect;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
-  opacity: 0.92;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
+  opacity: 0.94;
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   pointer-events: none;
 }
@@ -351,21 +319,25 @@
 .handle {
   position: relative;
   z-index: 1;
-  text-shadow: 0 2px 12px rgb(0 0 0 / 0.8);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.85);
 }
 .role {
-  margin-bottom: 3px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 900;
+  font-stretch: 75%;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink);
 }
 .pname {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.08rem;
-  line-height: 1.02;
+  font-weight: 900;
+  font-stretch: 112%;
+  font-size: 1.02rem;
+  line-height: 0.98;
+  text-transform: uppercase;
 }
 .handle {
   display: inline-flex;
@@ -373,6 +345,7 @@
   gap: 4px;
   margin-top: 7px;
   font-size: 11px;
+  font-weight: 700;
   color: var(--fg-muted);
 }
 
@@ -386,17 +359,16 @@
   width: max-content;
   max-width: calc(100% - 24px);
   margin: 0;
-  padding: 8px 14px;
-  border-radius: 999px;
+  padding: 9px 14px;
+  font-family: var(--font-display);
   font-size: 12px;
+  font-weight: 800;
   text-align: center;
-  color: var(--gold-ink);
-  background: linear-gradient(140deg, var(--gold-hi), var(--gold));
-  box-shadow: 0 10px 30px -10px rgb(227 194 122 / 0.7);
+  color: var(--volt-ink);
+  background: var(--volt);
   animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Small phones (iPhone SE and similar): tighten so it still fits one screen. */
 @media (max-height: 700px) {
   .wrap {
     gap: 10px;
@@ -419,8 +391,6 @@
     min-height: 112px;
   }
 }
-
-/* Desktop: a little more air. */
 @media (min-width: 720px) {
   .wrap {
     gap: 14px;
@@ -430,17 +400,6 @@
   }
   .person {
     min-height: 140px;
-  }
-}
-
-@property --a {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes turn {
-  to {
-    --a: 360deg;
   }
 }
 @keyframes rise {
@@ -454,17 +413,14 @@
     transform: translate3d(0, -3%, 0) scale(1.06);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .head,
   .card,
   .divider,
   .person,
-  .hint {
-    animation: none;
-  }
+  .hint,
   .glow,
-  .logo {
+  .logo::before {
     animation: none;
   }
 }

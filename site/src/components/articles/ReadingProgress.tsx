@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 import styles from "./Articles.module.css";
 
 /**
- * A thin emerald line along the top with a golf ball rolling across it; the
- * ball drops into the cup when the article is finished.
+ * A thin green line along the top with a golf ball rolling across it; the
+ * ball drops into the cup when the article is finished. Fill and ball move
+ * by transform only.
  */
 export function ReadingProgress({ targetId }: { targetId: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,7 +39,7 @@ export function ReadingProgress({ targetId }: { targetId: string }) {
   }, [targetId]);
 
   return (
-    <div ref={ref} className={styles.progress} aria-hidden="true">
+    <div ref={ref} className={styles.progress} aria-hidden="true" data-reading-progress="">
       <span className={styles.progressTrack} />
       <span className={styles.progressFill} />
       <span className={styles.progressCup} />

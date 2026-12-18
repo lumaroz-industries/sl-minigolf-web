@@ -1,244 +1,246 @@
 /*
- * Light player card. Only transform/opacity animate; no filters, blurs or
- * big animated shadows. `contain` keeps each card's layout and painting to
- * itself, so hundreds of cards scroll smoothly.
+ * Athlete card. Full-bleed photo, the medal total top left like a rating,
+ * the level as a coloured tag, the surname big over the photo, a medal strip
+ * and the district at the foot, and a level-coloured bar that runs along the
+ * bottom on hover. Only transform/opacity animate; `contain` keeps each card's
+ * work to itself, so hundreds of cards scroll smoothly.
  */
 .card {
-  --edge: rgb(0 168 107 / 0.55);
-  --tint: 0 168 107;
-  --ink: #9fe3c4;
+  --lv: var(--lv-state);
+  --lv-ink: var(--volt-ink);
   position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  height: 100%;
-  border-radius: 20px;
+  display: block;
+  aspect-ratio: 3 / 4.25;
   overflow: hidden;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(180deg, #0f1412, #0a0d0c) padding-box,
-    linear-gradient(160deg, var(--edge), rgb(242 239 232 / 0.06) 40%, rgb(242 239 232 / 0.04) 70%, var(--edge)) border-box;
+  background: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
   contain: layout paint style;
-  transition: transform 0.35s var(--ease-out);
+  transition:
+    transform 0.45s var(--ease-out),
+    border-color 0.25s;
 }
-
 .card[data-level="national"] {
-  --edge: rgb(255 153 51 / 0.6);
-  --tint: 255 153 51;
-  --ink: #ffcf9e;
-  background:
-    linear-gradient(180deg, #121310, #0b0c0a) padding-box,
-    linear-gradient(160deg, #ff9933, rgb(242 239 232 / 0.25) 30%, rgb(242 239 232 / 0.05) 55%, #138808) border-box;
+  --lv: var(--lv-nat);
+  --lv-ink: #1a0b00;
 }
-
 .card[data-level="international"] {
-  --edge: rgb(185 225 255 / 0.65);
-  --tint: 185 225 255;
-  --ink: #cfe6f5;
-  background:
-    linear-gradient(180deg, #0e1217, #090b0f) padding-box,
-    linear-gradient(160deg, #f2faff, #5d7383 20%, rgb(242 239 232 / 0.05) 50%, #d9efff 80%, #7f9fb3) border-box;
+  --lv: var(--lv-intl);
+  --lv-ink: #00162b;
+}
+.card[data-variant="top"] {
+  border-color: var(--line-gold);
 }
 
-.card[data-variant="top"] {
-  --ink: #f4dc9f;
-  border-width: 1.5px;
-  background:
-    linear-gradient(180deg, #15120b, #0c0a06) padding-box,
-    linear-gradient(150deg, #fbecc4, #e3c27a 25%, #8c6a2e 55%, #e3c27a 85%, #fbecc4) border-box;
+/* The level bar: a stub at rest, the full width on hover. */
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--lv);
+  transform: scaleX(0.22);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-snap);
 }
 
 @media (hover: hover) {
   .card:hover {
     transform: translateY(-6px);
+    border-color: var(--lv);
   }
   .card:hover .photo img {
-    transform: scale(1.045);
+    transform: scale(1.06);
+  }
+  .card:hover::after {
+    transform: scaleX(1);
   }
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--champagne);
+  outline: 2px solid var(--lv);
   outline-offset: 3px;
 }
 
 /* -------------------------------------------------------------- photo */
 .photo {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: radial-gradient(120% 80% at 50% 0%, rgb(var(--tint) / 0.16), #08100c 70%);
-}
-
-.photo img {
-  object-fit: cover;
-  object-position: 50% 14%;
-  transition: transform 0.6s var(--ease-out);
-}
-
-.initials {
   position: absolute;
   inset: 0;
+  display: block;
+  overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 8%, color-mix(in srgb, var(--lv) 22%, transparent), var(--ink-1) 72%);
+}
+.photo img {
+  object-fit: cover;
+  object-position: 50% 16%;
+  transition: transform 0.7s var(--ease-out);
+}
+.initials {
+  position: absolute;
+  inset: 0 0 30%;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 2.6rem;
-  font-weight: 600;
-  color: rgb(242 239 232 / 0.25);
+  font-size: 3.4rem;
+  font-weight: 900;
+  font-stretch: var(--wide);
+  color: rgb(255 255 255 / 0.18);
 }
-
 .shade {
   position: absolute;
-  inset: 55% 0 0;
-  background: linear-gradient(transparent, rgb(8 10 9 / 0.85));
+  inset: 38% 0 0;
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.72) 45%, rgb(0 0 0 / 0.94));
 }
 
-.level {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 10px 5px 8px;
-  border-radius: 999px;
-  background: rgb(8 10 9 / 0.82);
-  border: 1px solid rgb(var(--tint) / 0.45);
-  font-size: var(--fs-2xs);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.level small {
-  font-size: inherit;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: none;
-  color: rgb(242 239 232 / 0.6);
-}
-
-.level small::before {
-  content: "· ";
-}
-
-.level i {
-  width: 12px;
-  height: 8px;
-  border-radius: 2px;
-  background: rgb(var(--tint));
-}
-
-.card[data-level="national"] .level i {
-  background: linear-gradient(180deg, #ff9933 0 33%, #fff 33% 66%, #138808 66%);
-}
-
-.card[data-level="international"] .level i {
-  width: 9px;
-  height: 9px;
-  border-radius: 1px;
-  transform: rotate(45deg);
-  background: linear-gradient(135deg, #fff, #9fc3da);
-}
-
-.top {
+/* ------------------------------------------------------------- rating */
+.rating {
   position: absolute;
   top: 10px;
-  right: 10px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: var(--fs-2xs);
+  left: 10px;
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.7);
+}
+.rating b {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 0.9vw, 2.2rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+.rating small {
+  font-family: var(--font-display);
+  font-size: 9px;
   font-weight: 800;
+  font-stretch: var(--narrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lv);
+}
+.card[data-variant="top"] .rating b {
+  color: var(--gold);
+}
+
+/* --------------------------------------------------------------- tags */
+.tags {
+  position: absolute;
+  top: 20px;
+  right: 10px;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+.level,
+.top {
+  padding: 4px 7px 3px;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 900;
+  font-stretch: var(--narrow);
+  line-height: 1.2;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #1a1206;
-  background: linear-gradient(180deg, #fbecc4, #e3c27a);
+}
+.level {
+  background: var(--lv);
+  color: var(--lv-ink);
+}
+.top {
+  background: var(--gold);
+  color: var(--gold-ink);
 }
 
 /* --------------------------------------------------------------- body */
 .body {
+  position: absolute;
+  inset: auto 0 0;
   display: grid;
-  align-content: start;
-  gap: 6px;
-  padding: 14px 14px 16px;
+  gap: 10px;
+  padding: 12px 12px 14px;
 }
-
 .name {
   display: grid;
+  gap: 3px;
   font-family: var(--font-display);
-  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
-  font-weight: 600;
-  line-height: 1.05;
   text-transform: uppercase;
 }
-
-.last {
-  color: var(--ink);
+.first {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgb(255 255 255 / 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-
+.last {
+  font-size: clamp(1.15rem, 0.9rem + 0.7vw, 1.55rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
 .card[data-variant="top"] .last {
-  background: linear-gradient(180deg, #fbecc4, #e3c27a 55%, #b38d45);
+  background: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.meta {
-  font-size: var(--fs-xs);
-  color: var(--fg-subtle);
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
 }
-
-/* Medals as small coloured discs (CSS only). */
+/* Medals as small coloured squares (CSS only). */
 .medals {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 4px;
-  font-size: var(--fs-xs);
-  font-weight: 700;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
   color: var(--fg);
 }
-
 .medals span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
-
 .medals span::before {
   content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
 }
-
 .medals [data-m="gold"]::before {
-  background: radial-gradient(circle at 35% 30%, #fff6dc, #e3c27a 45%, #8c6a2e);
+  background: var(--gold);
 }
-
 .medals [data-m="silver"]::before {
-  background: radial-gradient(circle at 35% 30%, #fff, #c9d1d6 45%, #6f7a80);
+  background: var(--silver);
 }
-
 .medals [data-m="bronze"]::before {
-  background: radial-gradient(circle at 35% 30%, #ffe0c2, #c98a52 45%, #6b3f1c);
+  background: var(--bronze);
 }
-
-.medals b {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  font-size: var(--fs-2xs);
+.meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--fg-muted);
-}
-
-/* The bigger Top 7 card. */
-.card[data-variant="top"] .body {
-  padding: 16px 16px 18px;
-}
-
-.card[data-variant="top"] .name {
-  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.45rem);
 }

@@ -132,7 +132,7 @@ export default async function ArticlePage({ params }: Params) {
           </div>
         </header>
 
-        <div className={styles.sheet} data-surface="paper">
+        <div className={styles.sheet}>
           <div className={`container ${styles.layout}`} data-toc={showToc || undefined}>
           {showToc && (
             <aside className={styles.aside}>

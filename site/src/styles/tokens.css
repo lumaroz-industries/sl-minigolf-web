@@ -1,120 +1,160 @@
 /*
  * Design tokens — SL (Super Legends) Mini Golf Association.
  *
- * "Floodlit": a championship course at night. Night-black turf, chalk lane
- * lines and floodlight glows; scorecard paper for data, reading and forms;
- * gold only for honours, emerald for what you can press.
+ * "LEGEND MODE": the site as a live sports broadcast at night. Pure black,
+ * one electric Legend Green, white type set huge in an expanded black face
+ * (Hubot Sans), data in its condensed cut, hairline pitch lines, hard edges
+ * with cut corners, and colour that means something: medals are gold /
+ * silver / bronze; levels are blue (International), saffron (National),
+ * green (State), violet (District), gold (Top 7).
  *
- * Use these instead of raw values. Semantic tokens (--bg, --fg, --line …) are
- * re-mapped inside [data-surface="paper"], so components that use them work on
- * both the night course and the scorecard without extra code.
+ * Everything is dark. There are no light "paper" surfaces anywhere.
+ * Motion only ever moves transform / opacity.
  */
 :root {
   /* ---------------------------------------------------------------- brand */
-  --c-emerald: #00a86b;
-  --c-emerald-bright: #1fdc94;
-  --c-emerald-deep: #007a4c;
-  --c-forest: #062a1d;
-  --c-ink: #071a12;
-  --c-black: #040605;
-  --c-white: #ffffff;
-  --c-gray: #a9b0ac;
+  --brand: #00a86b; /* the slash in the logo */
+  --volt: #19f08a; /* Legend Green: the one accent */
+  --volt-hi: #7dffbf;
+  --volt-lo: #0fbf6b;
+  --volt-deep: #063d24;
+  --volt-ink: #00170c; /* text on green */
+  --volt-a10: rgb(25 240 138 / 0.1);
+  --volt-a20: rgb(25 240 138 / 0.2);
+  --volt-a40: rgb(25 240 138 / 0.4);
 
-  /* Gold — medals, honours, the founder's finish */
-  --gold-hi: #fdf0cc;
-  --gold-soft: #ecd394;
-  --gold: #e6c47c;
-  --gold-lo: #b48c43;
-  --gold-deep: #86662b;
-  --gold-ink: #1a1206;
-  --gold-grad: linear-gradient(100deg, #b48c43 0%, #e6c47c 28%, #fdf0cc 50%, #e6c47c 72%, #b48c43 100%);
+  /* Blacks: neutral, not tinted */
+  --black: #000;
+  --ink-0: #030303;
+  --ink-1: #090909;
+  --ink-2: #0f0f0f;
+  --ink-3: #161616;
+  --ink-4: #202020;
+  --ink-5: #2c2c2c;
+  --white: #fff;
+  --grey-1: #e4e4e4;
+  --grey-2: #a3a3a3;
+  --grey-3: #747474;
 
-  /* Night course */
-  --midnight: #050706;
-  --midnight-2: #0a0e0c;
-  --midnight-3: #111613;
-  --night-4: #171d19;
-  --ivory: #f3efe6;
-  --chalk: #f3efe6;
-  --champagne: #d2b47c;
-  --champagne-soft: rgb(210 180 124 / 0.3);
+  /* Medals */
+  --gold: #ffc53d;
+  --gold-hi: #ffe39a;
+  --gold-lo: #c98f12;
+  --gold-ink: #1a1100;
+  --gold-grad: linear-gradient(100deg, #c98f12 0%, #ffc53d 30%, #ffe9a8 50%, #ffc53d 70%, #c98f12 100%);
+  --silver: #d9e0e6;
+  --bronze: #e8894a;
 
-  /* Scorecard paper */
-  --paper: #efe9dc;
-  --paper-2: #e7e0d0;
-  --paper-3: #ddd4c1;
-  --paper-ink: #0c110e;
-  --paper-ink-2: #39413c;
-  --paper-ink-3: #5f6761;
-  --paper-rule: rgb(12 17 14 / 0.14);
-  --paper-rule-strong: rgb(12 17 14 / 0.28);
+  /* Levels */
+  --lv-top: var(--gold);
+  --lv-intl: #4aa8ff;
+  --lv-nat: #ff9933;
+  --lv-state: var(--volt);
+  --lv-district: #b49cff;
 
-  /* Signal: the flag on the pin — live, new, pinned. Use sparingly. */
-  --flag: #ff5b38;
+  /* Live / new / pinned */
+  --signal: #ff4530;
 
   /* ------------------------------------------------------------ semantic */
-  --bg: var(--midnight);
-  --bg-raised: var(--midnight-2);
-  --surface-1: var(--midnight-2);
-  --surface-2: var(--midnight-3);
-  --surface-3: var(--night-4);
-  --fg: var(--chalk);
-  --fg-muted: #aeb3ad;
+  --bg: var(--ink-0);
+  --bg-raised: var(--ink-1);
+  --surface-1: var(--ink-2);
+  --surface-2: var(--ink-3);
+  --surface-3: var(--ink-4);
+  --fg: var(--white);
+  --fg-muted: #b3b3b3;
   /* Small print and metadata (≥ 5:1 on the background). */
-  --fg-subtle: #8a918b;
-  --accent: var(--c-emerald-bright);
-  --accent-ink: #03140c;
+  --fg-subtle: #8c8c8c;
+  --accent: var(--volt);
+  --accent-ink: var(--volt-ink);
   --honour: var(--gold);
-  --line: rgb(243 239 230 / 0.08);
-  --line-strong: rgb(243 239 230 / 0.16);
-  --line-gold: rgb(230 196 124 / 0.38);
-  --line-accent: rgb(31 220 148 / 0.36);
-  --focus: var(--c-emerald-bright);
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --line-gold: rgb(255 197 61 / 0.45);
+  --line-accent: rgb(25 240 138 / 0.45);
+  --focus: var(--volt);
+  /* The pitch lines drawn behind every page. */
+  --pitch-line: rgb(255 255 255 / 0.045);
 
-  /* Glass (kept small: blur only on the header bar) */
-  --glass-bg: rgb(6 9 7 / 0.84);
-  --glass-bg-strong: rgb(5 7 6 / 0.86);
-  --glass-blur: 14px;
-  --glass-blur-strong: 18px;
+  /* Header bar: solid, no blur (cheapest to scroll under) */
+  --glass-bg: rgb(3 3 3 / 0.92);
+  --glass-bg-strong: rgb(3 3 3 / 0.96);
+  --glass-blur: 0px;
+  --glass-blur-strong: 0px;
+
+  /* --------------------------------------- legacy names (older modules) */
+  --c-emerald: var(--brand);
+  --c-emerald-bright: var(--volt);
+  --c-emerald-deep: var(--volt-lo);
+  --c-forest: var(--volt-deep);
+  --c-ink: var(--ink-1);
+  --c-black: var(--ink-0);
+  --c-white: var(--white);
+  --c-gray: var(--grey-2);
+  --gold-soft: var(--gold-hi);
+  --gold-deep: var(--gold-lo);
+  --midnight: var(--ink-0);
+  --midnight-2: var(--ink-1);
+  --midnight-3: var(--ink-2);
+  --night-4: var(--ink-3);
+  --ivory: var(--white);
+  --chalk: var(--white);
+  --champagne: var(--gold);
+  --champagne-soft: rgb(255 197 61 / 0.3);
+  --flag: var(--signal);
+  /* "Paper" no longer exists: anything still asking for it gets night surfaces. */
+  --paper: var(--ink-2);
+  --paper-2: var(--ink-3);
+  --paper-3: var(--ink-4);
+  --paper-ink: var(--white);
+  --paper-ink-2: var(--grey-1);
+  --paper-ink-3: var(--grey-2);
+  --paper-rule: var(--line);
+  --paper-rule-strong: var(--line-strong);
 
   /* ---------------------------------------------------------- typography */
-  --font-display: var(--font-clash), "Arial Narrow", system-ui, sans-serif;
-  --font-body: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: var(--font-instrument), "Times New Roman", Georgia, serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: var(--font-hubot), "Arial Black", system-ui, sans-serif;
+  --font-body: var(--font-mona), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Former serif / mono accents now speak the display face. */
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-display);
 
-  /* Smallest text on the site (labels, tags). Card faces may go smaller by design. */
   --fs-2xs: 0.6875rem;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-md: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
   --fs-lg: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
-  --fs-xl: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
-  --fs-2xl: clamp(2.5rem, 1.4rem + 4.2vw, 5.5rem);
-  --fs-3xl: clamp(3rem, 1rem + 8vw, 10rem);
-  --fs-mega: clamp(4rem, 0.5rem + 13vw, 16rem);
-  /* Page mastheads that share the row with a panel (Officials, Articles …). */
-  --fs-title: clamp(3rem, 1.1rem + 5.2vw, 7.25rem);
+  --fs-xl: clamp(1.6rem, 1.15rem + 1.9vw, 2.9rem);
+  --fs-2xl: clamp(2.2rem, 1.1rem + 4.4vw, 5.2rem);
+  --fs-3xl: clamp(2.6rem, 0.9rem + 7.4vw, 8.8rem);
+  --fs-mega: clamp(3.4rem, 0.6rem + 11.5vw, 14rem);
+  /* Page titles that share the row with a panel. */
+  --fs-title: clamp(2.6rem, 1rem + 6vw, 7.6rem);
 
-  --tracking-caps: 0.18em;
-  --tracking-wide: 0.3em;
-  --leading-tight: 0.9;
-  --leading-snug: 1.25;
-  --leading-body: 1.65;
+  /* Expanded (headlines) and condensed (data, labels) cuts of the display face. */
+  --wide: 125%;
+  --narrow: 75%;
+
+  --tracking-caps: 0.08em;
+  --tracking-wide: 0.18em;
+  --leading-tight: 0.86;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
 
   /* ------------------------------------------------------ space & layout */
-  --gutter: clamp(1rem, 0.5rem + 2.4vw, 3rem);
-  --section-y: clamp(5rem, 3rem + 8vw, 10rem);
-  --max-w: 1360px;
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 26px;
-  --radius-xl: 38px;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3.25rem);
+  --section-y: clamp(4.5rem, 2.6rem + 7vw, 9rem);
+  --max-w: 1440px;
+  /* Hard edges. */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
   --pill: 999px;
-  --nav-h: 68px;
+  --cut: 14px; /* the cut corner on buttons, tags and cards */
+  --nav-h: 64px;
 
-  /* Spacing scale (4px base) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -126,25 +166,38 @@
   --space-9: 6rem;
 
   /* Elevation (static — never animated) */
-  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 30px -18px rgb(0 0 0 / 0.9);
-  --shadow-2: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 28px 60px -30px rgb(0 0 0 / 0.95);
-  --shadow-paper: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 30px 60px -34px rgb(0 0 0 / 0.7);
-  --glow-emerald: 0 0 0 1px rgb(31 220 148 / 0.35), 0 14px 40px -16px rgb(31 220 148 / 0.45);
-  --glow-gold: 0 0 0 1px rgb(230 196 124 / 0.35), 0 14px 40px -16px rgb(230 196 124 / 0.35);
+  --shadow-1: 0 18px 40px -24px rgb(0 0 0 / 0.9);
+  --shadow-2: 0 36px 70px -36px rgb(0 0 0 / 0.95);
+  --shadow-paper: var(--shadow-2);
+  --glow-emerald: 0 0 0 1px var(--line-accent), 0 18px 50px -24px var(--volt-a40);
+  --glow-gold: 0 0 0 1px var(--line-gold), 0 18px 50px -24px rgb(255 197 61 / 0.35);
 
-  /* Floodlight: the soft pool of light at the top of a section. */
-  --floodlight: radial-gradient(60% 50% at 50% 0%, rgb(255 246 222 / 0.07), transparent 70%);
-  --turf-glow: radial-gradient(70% 55% at 50% 0%, rgb(31 220 148 / 0.12), transparent 70%);
+  /* Light pools (static) */
+  --floodlight: radial-gradient(60% 50% at 50% 0%, rgb(255 255 255 / 0.05), transparent 70%);
+  --turf-glow: radial-gradient(70% 55% at 50% 0%, rgb(25 240 138 / 0.13), transparent 70%);
+
+  /* The cut-corner shapes (clip-path). */
+  --clip-cut: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  --clip-cut-both: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  --clip-cut-br: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
 
   /* -------------------------------------------------------------- motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --dur-fast: 180ms;
-  --dur: 380ms;
-  --dur-slow: 760ms;
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur: 360ms;
+  --dur-slow: 720ms;
 
   color-scheme: dark;
+}
+
+/* Phones: the expanded cut a little narrower, so long words still fit. */
+@media (max-width: 480px) {
+  :root {
+    --wide: 110%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -155,36 +208,8 @@
   }
 }
 
-/* Scorecard paper: the same components, printed on ivory. */
-[data-surface="paper"] {
-  --bg: var(--paper);
-  --bg-raised: var(--paper-2);
-  --surface-1: var(--paper-2);
-  --surface-2: var(--paper-3);
-  --surface-3: #d3c9b4;
-  --fg: var(--paper-ink);
-  --fg-muted: var(--paper-ink-2);
-  --fg-subtle: var(--paper-ink-3);
-  --accent: var(--c-emerald-deep);
-  --accent-ink: #f3efe6;
-  --honour: var(--gold-deep);
-  --line: var(--paper-rule);
-  --line-strong: var(--paper-rule-strong);
-  --line-gold: rgb(134 102 43 / 0.45);
-  --line-accent: rgb(0 122 76 / 0.4);
-  --focus: var(--c-emerald-deep);
-  --glass-bg: rgb(239 233 220 / 0.8);
-  --glass-bg-strong: rgb(239 233 220 / 0.92);
-  color-scheme: light;
-  background-color: var(--bg);
-  color: var(--fg);
-}
-
 /* Diamond + obsidian — the website designer's finish (his card, credits,
-   social row). A near-black volcanic-glass body with a faint glassy
-   reflection, crisp diamond facets with sparkle glints and soft prism light,
-   an obsidian edge that flashes diamond at a few points, cut-crystal text.
-   Use as: background: var(--dmd-facets), var(--dmd-base) padding-box, var(--dmd-edge) border-box. */
+   social row). Use as: background: var(--dmd-facets), var(--dmd-base) padding-box, var(--dmd-edge) border-box. */
 :root {
   --dmd-facets:
     radial-gradient(circle at 14% 18%, rgb(255 255 255 / 0.55) 0 0.8px, transparent 1.8px) padding-box,
@@ -193,12 +218,8 @@
     radial-gradient(circle at 36% 82%, rgb(255 230 245 / 0.35) 0 0.6px, transparent 1.5px) padding-box,
     linear-gradient(118deg, transparent 38%, rgb(255 255 255 / 0.03) 46%, rgb(185 225 255 / 0.045) 50%, transparent 58%) padding-box,
     repeating-linear-gradient(60deg, rgb(200 230 255 / 0.03) 0 1px, transparent 1px 24px) padding-box,
-    repeating-linear-gradient(-60deg, rgb(200 230 255 / 0.03) 0 1px, transparent 1px 24px) padding-box,
-    radial-gradient(55% 60% at 6% 0%, rgb(255 180 230 / 0.06), transparent 70%) padding-box,
-    radial-gradient(55% 60% at 98% 0%, rgb(150 220 255 / 0.08), transparent 70%) padding-box;
-  --dmd-base:
-    radial-gradient(120% 80% at 30% -10%, #0c1015 0%, transparent 55%),
-    linear-gradient(160deg, #050607 0%, #020203 45%, #06080a 62%, #010101 100%);
+    repeating-linear-gradient(-60deg, rgb(200 230 255 / 0.03) 0 1px, transparent 1px 24px) padding-box;
+  --dmd-base: linear-gradient(160deg, #060708 0%, #020203 45%, #07090b 62%, #010101 100%);
   --dmd-edge: linear-gradient(145deg, #f2faff 0%, #5d7383 8%, #0b0e12 22%, #161e25 38%, #d9efff 49%, #ffffff 50%, #0b0e12 61%, #1d2730 76%, #ffd6ef 88%, #0b0e12 100%);
   --dmd-ring: conic-gradient(from 210deg, #ffffff, #0b0e12 18%, #9fc3da 32%, #0b0e12 48%, #ffd6ef 62%, #0b0e12 78%, #ffffff);
   --dmd-shadow: 0 30px 70px -26px #000, 0 0 0 1px rgb(0 0 0 / 0.7), 0 0 70px -30px rgb(185 225 255 / 0.4);

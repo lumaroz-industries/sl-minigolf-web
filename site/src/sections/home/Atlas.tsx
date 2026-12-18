@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getDistrictsContent, getOfficialsPageContent, getPlayers, getSectionPlayers } from "@/content/repository";
 import { medalTotals, totalMedals } from "@/lib/players";
+import { CountUp } from "@/components/ui/CountUp";
 import s from "./Atlas.module.css";
 
 const TICKER = ["Super Legends", "Mini Golf Association", "Maharashtra", "India", "Beyond the green", "Beyond boundaries"];
@@ -31,15 +32,15 @@ export async function Atlas() {
 
   return (
     <div className={s.atlas}>
-      {/* The association's name running past like a stadium board. */}
+      {/* The association's name running past, huge, like a stadium board. */}
       <div className={`ticker ${s.ticker}`} aria-hidden="true">
         <div className="ticker-track">
           {[0, 1].map((k) => (
             <span key={k} className={s.tickerRun}>
               {TICKER.map((w, i) => (
-                <span key={i} className={s.tickerItem} data-serif={i % 2 === 1 || undefined}>
+                <span key={i} className={s.tickerItem} data-alt={i % 2 === 1 || undefined}>
                   {w}
-                  <i className={s.tickerBall} />
+                  <i className={s.tickerStar}>✦</i>
                 </span>
               ))}
             </span>
@@ -48,7 +49,7 @@ export async function Atlas() {
       </div>
 
       {/* ---------------------------------------------------------- numbers */}
-      <section className={s.numbers} data-surface="paper" aria-labelledby="numbers-title">
+      <section className={s.numbers} aria-labelledby="numbers-title">
         <div className="container">
           <header className={s.head}>
             <span className="kicker">Scorecard · Super Legends Mini Golf Association</span>
@@ -57,21 +58,26 @@ export async function Atlas() {
             </h2>
             <p className={s.lede}>Counted live from the website&apos;s own records — every player, medal and official on the site.</p>
           </header>
-          <ul className={s.statGrid} style={{ "--cols": stats.length } as React.CSSProperties}>
+          {/* A leaderboard: one row per number, the number huge on the right. */}
+          <ol className={s.board}>
             {stats.map((x, i) => (
-              <li key={x.label} className={s.cell} style={{ "--i": i } as React.CSSProperties}>
+              <li key={x.label} className={s.row}>
                 <Link href={x.href} className={s.stat} data-gold={x.gold || undefined}>
                   <span className={s.statHole}>{String(i + 1).padStart(2, "0")}</span>
-                  <span className={s.statLabel}>{x.label}</span>
-                  <b className={`num ${s.statNum}`}>{x.n.toLocaleString("en-IN")}</b>
-                  <span className={s.statSub}>{x.sub}</span>
+                  <span className={s.statText}>
+                    <span className={s.statLabel}>{x.label}</span>
+                    <span className={s.statSub}>{x.sub}</span>
+                  </span>
+                  <CountUp value={x.n} className={`num ${s.statNum}`} />
                   <span className={s.statGo} aria-hidden="true">
-                    →
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" />
+                    </svg>
                   </span>
                 </Link>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
     </div>

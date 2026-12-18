@@ -7,7 +7,7 @@
 .frame {
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
+  border-radius: 0;
   overflow: hidden;
   border: 1px solid var(--line-accent);
   background:

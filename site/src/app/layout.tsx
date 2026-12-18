@@ -1,40 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import { Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
+import { Hubot_Sans, Mona_Sans } from "next/font/google";
 import { getSiteSettings } from "@/content/repository";
 import { getBaseUrl } from "@/lib/site-url";
 import "@/styles/globals.css";
 
-const clash = localFont({
-  src: [
-    { path: "../fonts/ClashDisplay-500.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/ClashDisplay-600.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/ClashDisplay-700.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-clash",
+/** Display: Hubot Sans — expanded black for headlines, condensed for data. */
+const hubot = Hubot_Sans({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  style: ["normal", "italic"],
+  variable: "--font-hubot",
   display: "swap",
 });
 
-const manrope = Manrope({
+/** Text: Mona Sans, Hubot's sister face. */
+const mona = Mona_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-/** Accent words in headings: a serif italic, like a signature on the scorecard. */
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic", "normal"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-/** Scorecard labels, numbers and data. */
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-jetbrains",
+  variable: "--font-mona",
   display: "swap",
 });
 
@@ -64,13 +46,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#050706",
+  themeColor: "#030303",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${clash.variable} ${manrope.variable} ${instrument.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${hubot.variable} ${mona.variable}`} suppressHydrationWarning>
       <body id="top">
         {/* A refreshed or reopened page always starts at the top (browsers would
             otherwise jump back to where you were). Links to a #section still work. */}

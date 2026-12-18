@@ -1,66 +1,63 @@
+/* Gallery — album cards, the justified photo wall, the lightbox. Hard
+   edges, a green frame on hover; transform/opacity only. */
+
 /* ============================================================== chips */
 .wallWrap {
   display: grid;
   gap: 24px;
 }
-
 .chips {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
   margin-inline: calc(var(--gutter) * -1);
   padding: 2px var(--gutter);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
 }
-
 .chips::-webkit-scrollbar {
   display: none;
 }
-
 .filter {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  gap: 10px;
+  height: 44px;
+  padding: 0 8px 0 16px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--fg-muted);
-  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    border-color var(--dur-fast);
 }
-
 .filter:hover {
   color: var(--fg);
-  border-color: var(--line-accent);
+  border-color: var(--accent);
 }
-
 .filter[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--c-black);
+  color: var(--accent-ink);
 }
-
 .filterCount {
   display: grid;
   place-items: center;
-  min-width: 22px;
-  height: 22px;
+  min-width: 26px;
+  height: 26px;
   padding: 0 6px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.07);
-  font-size: var(--fs-2xs);
+  background: rgb(255 255 255 / 0.08);
+  font-size: 11px;
   letter-spacing: 0;
 }
-
 .filter[aria-pressed="true"] .filterCount {
-  background: rgb(5 8 7 / 0.18);
+  background: rgb(0 0 0 / 0.16);
 }
 
 .albumBar {
@@ -70,35 +67,39 @@
   justify-content: space-between;
   gap: 12px 24px;
   padding: 16px 20px;
-  border: 1px solid var(--line-accent);
-  border-radius: var(--radius);
-  background: rgb(0 168 107 / 0.05);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent);
+  background: var(--ink-1);
 }
-
 .albumBarTitle {
   font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: 600;
+  font-weight: 900;
+  font-stretch: 112%;
   text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 1;
 }
-
 .albumBarMeta {
-  margin-top: 4px;
+  margin-top: 6px;
   font-size: var(--fs-sm);
   color: var(--fg-muted);
 }
-
 .albumBarLink {
-  font-size: var(--fs-xs);
-  font-weight: 700;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast);
 }
-
 .albumBarLink:hover {
-  color: var(--c-emerald-bright);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ======================================================= justified wall
@@ -107,7 +108,7 @@
    The trailing pseudo-element stops the last row from stretching. */
 .wall {
   --row-h: 280px;
-  --gap: 8px;
+  --gap: 6px;
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap);
@@ -115,105 +116,88 @@
   padding: 0;
   list-style: none;
 }
-
 .wall::after {
   content: "";
   flex-grow: 999999;
 }
-
 @media (max-width: 1080px) {
   .wall {
     --row-h: 220px;
   }
 }
-
 @media (max-width: 640px) {
   .wall {
     --row-h: 150px;
-    --gap: 5px;
+    --gap: 4px;
   }
 }
-
 .tile {
   flex: var(--a) 1 calc(var(--a) * var(--row-h));
   aspect-ratio: var(--a);
   min-width: 0;
 }
-
 /* With JavaScript, rows are sized exactly (see justify() in PhotoWall). */
 .wall[data-justified]::after {
   display: none;
 }
-
 .wall[data-justified] .tile {
   flex: none;
   aspect-ratio: auto;
 }
-
 .tileBtn {
   position: relative;
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
   overflow: hidden;
-  background-color: #0a120f;
+  background-color: #0b0b0b;
   background-size: cover;
   background-position: center;
   cursor: zoom-in;
 }
-
-@media (max-width: 640px) {
-  .tileBtn {
-    border-radius: 8px;
-  }
-}
-
+/* The green frame on hover (opacity only). */
 .tileBtn::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
-  transition: box-shadow var(--dur) var(--ease-out);
+  box-shadow: inset 0 0 0 3px var(--accent);
+  opacity: 0;
+  transition: opacity var(--dur-fast);
   pointer-events: none;
 }
-
 .tileImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.9s var(--ease-out), filter var(--dur) var(--ease-out);
+  transition: transform 0.9s var(--ease-out);
 }
-
 .tileCaption {
   position: absolute;
   inset: auto 0 0;
-  padding: 28px 14px 12px;
-  background: linear-gradient(to top, rgb(2 4 3 / 0.85), transparent);
+  padding: 30px 14px 12px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.88), transparent);
+  font-family: var(--font-display);
   font-size: var(--fs-sm);
-  font-weight: 600;
+  font-weight: 800;
   text-align: left;
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
 }
-
 @media (hover: hover) {
   .tileBtn:hover .tileImg {
-    transform: scale(1.045);
+    transform: scale(1.05);
   }
-
   .tileBtn:hover::after {
-    box-shadow: inset 0 0 0 2px var(--accent);
+    opacity: 1;
   }
-
   .tileBtn:hover .tileCaption {
     opacity: 1;
     transform: none;
   }
 }
-
 .tileBtn:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
@@ -234,24 +218,19 @@
   color: var(--fg);
   overflow: hidden;
 }
-
 .lightbox::backdrop {
-  background: rgb(2 4 3 / calc(0.96 * var(--fade, 1)));
-  backdrop-filter: blur(10px);
+  background: rgb(0 0 0 / calc(0.97 * var(--fade, 1)));
 }
-
 .lightbox[open] {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   animation: lbIn var(--dur) var(--ease-out);
 }
-
 @keyframes lbIn {
   from {
     opacity: 0;
   }
 }
-
 .lbBar {
   position: relative;
   z-index: 2;
@@ -260,59 +239,58 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px var(--gutter);
+  border-bottom: 1px solid var(--line);
 }
-
 .lbCount {
-  font-size: var(--fs-xs);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
   letter-spacing: 0.14em;
-  color: var(--fg-muted);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-
 .lbTools {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
-
 .lbBtn {
-  height: 40px;
+  height: 44px;
   padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  font-size: var(--fs-xs);
-  font-weight: 700;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--fg-muted);
-  transition: color var(--dur-fast), border-color var(--dur-fast);
+  transition:
+    color var(--dur-fast),
+    border-color var(--dur-fast);
 }
-
 .lbBtn:hover {
   color: var(--fg);
-  border-color: var(--line-accent);
+  border-color: var(--accent);
 }
-
 .lbClose,
 .lbNav {
   display: grid;
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: rgb(5 9 8 / 0.6);
-  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+  border: 1px solid var(--line-strong);
+  background: rgb(0 0 0 / 0.7);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    border-color var(--dur-fast);
 }
-
 .lbClose:hover,
 .lbNav:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--c-black);
+  color: var(--accent-ink);
 }
-
 .lbStage {
   position: relative;
   display: grid;
@@ -323,50 +301,39 @@
   user-select: none;
   cursor: zoom-in;
 }
-
 .lbStage[data-zoomed] {
   cursor: grab;
 }
-
 .lbImg {
-  /* Whole photo on screen: a real height limit (top bar + caption take ~170px),
-     since a percentage of the grid row doesn't resolve. */
   max-width: 100%;
   max-height: calc(100dvh - 170px);
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 6px;
   background-size: cover;
   transition: transform 0.35s var(--ease-out);
   will-change: transform;
 }
-
 .lbNav {
   position: absolute;
   z-index: 2;
   top: 50%;
   transform: translateY(-50%);
 }
-
 .lbPrev {
   left: clamp(8px, 2vw, 24px);
 }
-
 .lbNext {
   right: clamp(8px, 2vw, 24px);
 }
-
 @media (max-width: 640px) {
   .lbNav {
     display: none; /* swipe instead */
   }
-
   .lbStage {
     padding: 0;
   }
 }
-
 .lbInfo {
   position: relative;
   z-index: 2;
@@ -376,13 +343,12 @@
   padding: 14px var(--gutter) max(18px, env(safe-area-inset-bottom));
   text-align: center;
 }
-
 .lbCaption {
   max-width: 60ch;
+  font-family: var(--font-display);
   font-size: var(--fs-md);
-  font-weight: 600;
+  font-weight: 800;
 }
-
 .lbMeta {
   display: flex;
   flex-wrap: wrap;
@@ -391,17 +357,13 @@
   font-size: var(--fs-sm);
   color: var(--fg-muted);
 }
-
 .lbAlbum {
   color: var(--accent);
-  font-weight: 700;
+  font-weight: 800;
 }
-
 a.lbAlbum:hover {
-  color: var(--c-emerald-bright);
+  color: var(--fg);
 }
-
-/* Shared-element transition between tile and viewer. */
 ::view-transition-group(gallery-photo) {
   animation-duration: 0.42s;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -412,57 +374,48 @@ a.lbAlbum:hover {
   display: grid;
   gap: 28px;
 }
-
 .emptyWall {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
-
 .emptyWall span {
   flex: var(--a) 1 calc(var(--a) * 150px);
   aspect-ratio: var(--a);
-  border-radius: 12px;
-  border: 1px dashed rgb(255 255 255 / 0.1);
-  background: linear-gradient(110deg, rgb(255 255 255 / 0.02) 30%, rgb(0 168 107 / 0.07) 50%, rgb(255 255 255 / 0.02) 70%) 0 0 / 300% 100%;
-  animation: shimmer 3.2s linear infinite;
+  border: 1px dashed var(--line-strong);
+  background: rgb(25 240 138 / 0.04);
+  animation: pulse 3.2s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.15s);
 }
-
-@keyframes shimmer {
-  to {
-    background-position: -150% 0;
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
   }
 }
-
 .emptyText {
   display: grid;
   gap: 10px;
   max-width: 560px;
 }
-
 .emptyTitle {
   font-family: var(--font-display);
   font-size: var(--fs-xl);
-  font-weight: 600;
-  line-height: 1.05;
+  font-weight: 900;
+  font-stretch: 118%;
+  line-height: 1;
   text-transform: uppercase;
 }
-
 .emptyBody {
   color: var(--fg-muted);
 }
-
 .emptyBody a {
   color: var(--fg);
-  border-bottom: 1px solid var(--line-accent);
+  border-bottom: 2px solid var(--accent);
 }
-
 @media (prefers-reduced-motion: reduce) {
   .emptyWall span {
     animation: none;
   }
-
   .lightbox[open] {
     animation: none;
   }
@@ -471,101 +424,110 @@ a.lbAlbum:hover {
 /* =========================================================== browser */
 .browser {
   display: grid;
-  gap: 28px;
+  gap: 26px;
 }
-
-/* Bigger album cards: up to ~520px each, filling the row. */
 .albumGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 520px));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
 .albumCell {
   display: grid;
   animation: albumIn var(--dur-slow) var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 60ms);
 }
-
 @keyframes albumIn {
   from {
     opacity: 0;
     transform: translateY(14px);
   }
 }
-
 .albumCard {
+  position: relative;
   display: grid;
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  background: var(--bg-raised);
-  transition: border-color var(--dur-fast), transform var(--dur) var(--ease-out);
+  border: 1px solid var(--line-strong);
+  background: var(--ink-1);
+  transition:
+    border-color var(--dur-fast),
+    transform var(--dur) var(--ease-out);
 }
-
+.albumCard::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-snap);
+}
 .albumCard:hover {
-  border-color: var(--line-accent);
+  border-color: var(--accent);
   transform: translateY(-3px);
 }
-
+.albumCard:hover::after {
+  transform: scaleX(1);
+}
 .albumCard:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
-
 .albumCover {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: #0c1411 center / cover no-repeat;
+  background: #0b0b0b center / cover no-repeat;
 }
-
 .albumCover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform var(--dur-slow) var(--ease-out);
 }
-
 .albumCard:hover .albumCover img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
-
 .albumCount {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgb(5 8 7 / 0.72);
-  backdrop-filter: blur(6px);
-  font-size: var(--fs-2xs);
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  right: 0;
+  bottom: 0;
+  padding: 7px 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-
 .albumInfo {
   display: grid;
-  gap: 6px;
-  padding: 16px 18px 18px;
+  gap: 8px;
+  padding: 16px 18px 20px;
 }
-
 .albumTitle {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.15;
+  font-size: 1.3rem;
+  font-weight: 900;
+  font-stretch: 110%;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
-
 .albumMeta {
-  font-size: var(--fs-xs);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--fg-muted);
 }
-
 @media (prefers-reduced-motion: reduce) {
   .albumCell {
     animation: none;

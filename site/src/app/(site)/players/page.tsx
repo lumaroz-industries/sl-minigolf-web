@@ -55,9 +55,11 @@ export default async function PlayersPage() {
   // Each section shown is a hole on the course, numbered in page order (the Top 7 is hole 01).
   const holeOf = (id: string) => 2 + jumps.findIndex((j) => j.id === id);
   const jumps = [
-    ...SHOWN.filter((_, i) => sectionLists[i].length > 0).map((s) => ({ id: s, label: LABELS[s] })),
-    ...(districts.districts.length ? [{ id: "districts", label: "District" }] : []),
+    ...SHOWN.map((s, i) => ({ id: s, label: LABELS[s], count: `${sectionLists[i].length} players` })).filter((_, i) => sectionLists[i].length > 0),
+    ...(districts.districts.length ? [{ id: "districts", label: "District", count: `${districts.districts.length} districts` }] : []),
   ];
+  // The number in the heading ("Top 7"), drawn huge behind the line-up.
+  const topNumber = content.heading.match(/(\d+)\s*$/)?.[1];
 
   const directory = players.map((p) => {
     const medals = medalTotals(p);
@@ -80,6 +82,11 @@ export default async function PlayersPage() {
     <div className={styles.page}>
       {/* Maharashtra's Top 7: the original line-up and its animation, on the gold section. */}
       <section className={`${ls.section} ${styles.featured}`} data-theme="top" aria-labelledby="top-title">
+        {topNumber && (
+          <span className={styles.giant} aria-hidden="true">
+            {topNumber}
+          </span>
+        )}
         <header className={`container ${styles.header}`}>
           <span className={styles.kicker}>{content.kicker}</span>
           <h1 id="top-title" className={styles.title}>
@@ -93,10 +100,16 @@ export default async function PlayersPage() {
         <p className={`container ${styles.note}`}>{content.note}</p>
         {jumps.length > 0 && (
           <nav className={`container ${styles.jump}`} aria-label="Jump to a section" style={{ "--n": jumps.length } as React.CSSProperties}>
-            {jumps.map((j) => (
+            {jumps.map((j, i) => (
               <a key={j.id} href={`#${j.id}`} className={styles.jumpLink} data-theme={j.id}>
-                {j.label}
-                <span aria-hidden="true">↓</span>
+                <span className={styles.jumpNo} aria-hidden="true">
+                  {String(i + 2).padStart(2, "0")}
+                </span>
+                <span className={styles.jumpLabel}>{j.label}</span>
+                <span className={styles.jumpCount}>{j.count}</span>
+                <span className={styles.jumpArrow} aria-hidden="true">
+                  ↓
+                </span>
               </a>
             ))}
           </nav>

@@ -18,12 +18,11 @@ interface PeopleSectionProps {
 }
 
 /**
- * 05 — The people behind the platform: black premium collectible cards in
- * each person's finish (gold for the founder, diamond for the designer) —
- * an obsidian body with a metal edge, their cut-out rising into light with
- * their name drawn large behind them, and the name in a metal finish.
- * A person without a real photo gets a reserved branded frame — never a
- * generated face.
+ * The people behind the platform: two tall portrait panels side by side, in
+ * each person's finish (gold for the founder, diamond for the designer) — the
+ * name drawn huge behind their cut-out, a light rising from the floor, the
+ * name in a metal finish on the plate. A person without a real photo gets a
+ * reserved branded frame — never a generated face.
  */
 export function PeopleSection({ content, people, instagram = {}, style = {}, credits }: PeopleSectionProps) {
   return (
@@ -46,66 +45,60 @@ export function PeopleSection({ content, people, instagram = {}, style = {}, cre
             const emblem = isDev ? "Designer" : isOwner ? "Founder" : person.role.split(/[\s&]+/)[0];
             const signature = isDev ? "Designed & built this website" : isOwner ? "Founder of SL Mini Golf Association" : undefined;
             const roles = person.role.split(/\s*&\s*/);
+            const ghost = person.nickname ?? first;
             return (
               <Reveal as="li" key={person.id} index={i} className={styles.item}>
                 <figure className={styles.card} data-finish={look.finish ?? "silver"}>
-                  <span className={styles.edge} aria-hidden="true" />
-                  <div className={styles.body}>
-                    <span className={styles.facets} aria-hidden="true" />
-                    <span className={styles.rays} aria-hidden="true" />
-                    <span className={styles.halo} aria-hidden="true" />
-                    <span className={styles.ghost} aria-hidden="true" style={{ "--len": (person.nickname ?? first).length } as React.CSSProperties}>
-                      {person.nickname ?? first}
-                    </span>
+                  <span className={styles.ghost} aria-hidden="true" style={{ "--len": ghost.length } as React.CSSProperties}>
+                    {ghost}
+                  </span>
+                  <span className={styles.glow} aria-hidden="true" />
+                  <span className={styles.photoWrap}>
                     {photo ? (
                       <Image
                         src={photo.src}
                         alt={person.portrait?.alt ?? person.name}
                         width={photo.width}
                         height={photo.height}
-                        sizes="(max-width: 720px) 80vw, 460px"
+                        sizes="(max-width: 720px) 90vw, 560px"
                         quality={92}
                         className={look.cutout ? styles.cutout : styles.photo}
                       />
                     ) : (
-                      <div className={styles.reserved} role="img" aria-label={`Portrait of ${person.name} coming soon`}>
+                      <span className={styles.reserved} role="img" aria-label={`Portrait of ${person.name} coming soon`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/brand/slmga-icon-dark.svg" alt="" width={120} height={40} className={styles.reservedMark} />
                         <span className={styles.reservedText}>Portrait coming soon</span>
-                      </div>
+                      </span>
                     )}
-                    <span className={styles.fade} aria-hidden="true" />
-                    <span className={styles.shine} aria-hidden="true" />
-                    <span className={styles.frame} aria-hidden="true" />
-                    <span className={styles.corners} aria-hidden="true" />
+                  </span>
+                  <span className={styles.fade} aria-hidden="true" />
 
-                    <div className={styles.top} aria-hidden="true">
-                      <span className={styles.number}>{String(i + 1).padStart(2, "0")}</span>
-                      <span className={styles.emblem}>
-                        <i>◆</i>
-                        {emblem}
-                      </span>
-                    </div>
-
-                    <figcaption className={styles.plate}>
-                      <span className={styles.name}>
-                        <span className={styles.first}>{first}</span>
-                        {rest.length > 0 && <span className={styles.last}>{rest.join(" ")}</span>}
-                      </span>
-                      <span className={styles.rule} aria-hidden="true" />
-                      <span className={styles.chips}>
-                        {roles.map((r) => (
-                          <span key={r} className={styles.chip}>
-                            {r}
-                          </span>
-                        ))}
-                      </span>
-                      <span className={styles.foot}>
-                        {instagram[person.id] && <InstagramHandle {...instagram[person.id]} name={person.name} />}
-                        {signature && <span className={styles.signature}>{signature}</span>}
-                      </span>
-                    </figcaption>
+                  <div className={styles.top} aria-hidden="true">
+                    <span className={styles.number}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={styles.emblem}>
+                      <i>◆</i>
+                      {emblem}
+                    </span>
                   </div>
+
+                  <figcaption className={styles.plate}>
+                    <span className={styles.name}>
+                      <span className={styles.first}>{first}</span>
+                      {rest.length > 0 && <span className={styles.last}>{rest.join(" ")}</span>}
+                    </span>
+                    <span className={styles.chips}>
+                      {roles.map((r) => (
+                        <span key={r} className={styles.chip}>
+                          {r}
+                        </span>
+                      ))}
+                    </span>
+                    <span className={styles.foot}>
+                      {instagram[person.id] && <InstagramHandle {...instagram[person.id]} name={person.name} />}
+                      {signature && <span className={styles.signature}>{signature}</span>}
+                    </span>
+                  </figcaption>
                 </figure>
               </Reveal>
             );

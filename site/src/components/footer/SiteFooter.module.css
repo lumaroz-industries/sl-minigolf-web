@@ -1,381 +1,359 @@
 /*
- * Footer — the closing call under the floodlights, then the official
- * scorecard printed on paper, with SUPER LEGENDS across its foot.
+ * Footer — crossing tape, the closing call in giant type, a ruled grid of
+ * facts, the founder's (gold) and designer's (diamond) plates, and SUPER
+ * LEGENDS cut off at the very bottom. All dark.
  */
 .footer {
   position: relative;
-  margin-top: clamp(40px, 6vw, 96px);
-}
-
-/* --------------------------------------------------------------- the call */
-.cta {
-  position: relative;
-  padding-block: clamp(56px, 8vw, 120px) clamp(48px, 6vw, 88px);
-  border-top: 1px solid var(--line);
-  background: var(--floodlight);
+  margin-top: clamp(64px, 9vw, 140px);
   overflow: hidden;
 }
 
-.cta::after {
-  /* the putt line that runs into the scorecard */
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 2px;
-  height: 44px;
-  background: repeating-linear-gradient(180deg, var(--gold) 0 4px, transparent 4px 10px);
-  opacity: 0.7;
+/* ----------------------------------------------------------------- CTA */
+.cta {
+  display: grid;
+  justify-items: start;
+  gap: clamp(20px, 2.4vw, 32px);
+  padding-block: clamp(40px, 6vw, 88px) clamp(48px, 6vw, 96px);
 }
-
 .ctaTitle {
-  margin-top: 20px;
-  max-width: 15ch;
   font-family: var(--font-display);
-  font-size: var(--fs-3xl);
-  font-weight: 600;
-  line-height: 0.88;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.2rem, 0.6rem + 6.2vw, 7.6rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
-
+.ctaTitle span,
 .ctaTitle em {
   display: block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: -0.02em;
-  background: var(--gold-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-bottom: 0.08em;
 }
-
+.ctaTitle em {
+  font-style: italic;
+  color: var(--accent);
+}
 .ctaActions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: clamp(28px, 4vw, 44px);
 }
 
-/* ---------------------------------------------------------- the scorecard */
-.card {
-  position: relative;
-  overflow: hidden;
-  border-radius: clamp(22px, 3vw, 44px) clamp(22px, 3vw, 44px) 0 0;
-  box-shadow: 0 -1px 0 rgb(255 255 255 / 0.5) inset;
-}
-
-.cardInner {
-  position: relative;
-  z-index: 1;
-  padding-top: clamp(32px, 4vw, 56px);
-}
-
-.cardHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 18px;
-  border-bottom: 3px solid var(--fg);
-}
-
-.logoLink {
-  display: inline-block;
-  border-radius: 8px;
-}
-
-.logoLink img {
-  width: clamp(170px, 20vw, 230px);
-  height: auto;
-}
-
-.stamp {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  border: 1.5px solid var(--fg);
-  border-radius: var(--pill);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  transform: rotate(-2deg);
-}
-
-.stamp b {
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.top {
+/* ---------------------------------------------------------------- grid */
+.grid {
   display: grid;
-  gap: clamp(28px, 4vw, 56px);
-  padding-block: clamp(28px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 1px solid var(--line-strong);
 }
-
-@media (min-width: 900px) {
-  .top {
-    grid-template-columns: 1.1fr 1fr 1fr;
-  }
+.grid > * {
+  padding: clamp(28px, 3vw, 44px) clamp(20px, 2.4vw, 36px) clamp(32px, 3.4vw, 48px);
+}
+.grid > :first-child {
+  padding-left: 0;
+}
+.grid > * + * {
+  border-left: 1px solid var(--line);
+}
+.grid > :last-child {
+  padding-right: 0;
 }
 
 .heading {
   display: flex;
-  justify-content: space-between;
-  margin: 0 0 14px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line-strong);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  line-height: 1;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--fg-subtle);
+  color: var(--fg-muted);
+}
+.heading::before {
+  content: "";
+  width: 7px;
+  height: 13px;
+  background: var(--accent);
+  transform: skewX(-20deg);
 }
 
+.about {
+  display: grid;
+  align-content: start;
+}
+.logoLink {
+  display: inline-block;
+  justify-self: start;
+  margin-bottom: clamp(26px, 3vw, 40px);
+}
+.logoLink img {
+  width: clamp(220px, 22vw, 300px);
+  height: auto;
+}
 .description {
-  max-width: 42ch;
-  font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
-  line-height: 1.35;
-  color: var(--fg);
+  max-width: 46ch;
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  color: var(--fg-muted);
 }
 
 .col {
-  display: grid;
-  align-content: start;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
 }
-
 .col .heading {
-  margin-bottom: 0;
+  margin-bottom: 2px;
 }
 
 .links {
-  margin: -16px 0 0;
-  padding: 0;
   list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
 }
-
-.links li {
-  border-bottom: 1px solid var(--line);
+.links li + li {
+  border-top: 1px solid var(--line);
 }
-
 .link {
   display: grid;
-  grid-template-columns: 40px 1fr auto;
+  grid-template-columns: 2.6em 1fr auto;
   align-items: center;
-  gap: 8px;
-  padding-block: 10px;
-  font-weight: 700;
+  padding: 9px 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  font-stretch: 108%;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transition: color var(--dur-fast);
 }
-
-.hole {
-  font-family: var(--font-mono);
+.linkNo {
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  letter-spacing: 0.12em;
   color: var(--fg-subtle);
 }
-
-.linkLabel {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  transition: transform var(--dur) var(--ease-out);
-}
-
 .linkArrow {
-  color: var(--accent);
   opacity: 0;
-  transform: translateX(-6px);
+  transform: translateX(-10px);
+  color: var(--accent);
   transition:
-    opacity var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast),
     transform var(--dur) var(--ease-out);
 }
-
-.link:hover .linkLabel {
-  transform: translateX(6px);
+.link:hover {
+  color: var(--accent);
 }
-
 .link:hover .linkArrow {
   opacity: 1;
   transform: none;
 }
 
 .email {
+  display: inline-flex;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
   font-weight: 700;
-  word-break: break-all;
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
 }
-
-.email:hover {
-  text-decoration-color: currentColor;
+.emailText {
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 3px;
+  transition: color var(--dur-fast);
+}
+.email:hover .emailText {
+  color: var(--accent);
 }
 
 .app {
-  margin-top: 4px;
+  width: 100%;
+}
+.app > a {
+  width: 100%;
 }
 
 .pending {
-  font-size: var(--fs-sm);
   color: var(--fg-muted);
 }
 
-/* -------------------------------------------- the founder's and designer's plaques */
+/* ------------------------------------------------------------- credits */
 .credits {
   display: grid;
-  gap: 14px;
-  padding-top: clamp(8px, 2vw, 20px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 18px);
+  padding-block: clamp(8px, 1vw, 12px) clamp(28px, 3vw, 40px);
 }
-
-@media (min-width: 760px) {
-  .credits {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 .credit {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 4px 16px;
-  padding: 20px 22px;
-  border-radius: var(--radius-lg);
-  color: var(--chalk);
-  border: 1.5px solid transparent;
+  justify-items: start;
+  gap: 10px;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--line-strong);
   overflow: hidden;
+  clip-path: var(--clip-cut);
 }
-
 .credit[data-finish="gold"] {
-  background:
-    radial-gradient(80% 120% at 0% 0%, rgb(230 196 124 / 0.18), transparent 60%) padding-box,
-    linear-gradient(160deg, #15110a, #0a0805) padding-box,
-    var(--gold-grad) border-box;
+  border-color: var(--line-gold);
+  background: linear-gradient(120deg, rgb(255 197 61 / 0.12), rgb(255 197 61 / 0) 55%), var(--ink-1);
 }
-
 .credit[data-finish="diamond"] {
+  border: 1px solid transparent;
   background: var(--dmd-facets), var(--dmd-base) padding-box, var(--dmd-edge) border-box;
-  box-shadow: var(--dmd-shadow);
 }
-
 .creditRole {
-  grid-column: 1 / -1;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: var(--narrow);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgb(243 239 230 / 0.6);
 }
-
+.credit[data-finish="gold"] .creditRole {
+  color: var(--gold);
+}
+.credit[data-finish="diamond"] .creditRole {
+  color: var(--dmd-ice);
+}
 .creditName {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
-  font-weight: 600;
-  line-height: 1.05;
+  font-size: clamp(1.5rem, 0.8rem + 2.4vw, 3rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
 }
-
 .credit[data-finish="gold"] .creditName {
   background: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-
 .credit[data-finish="diamond"] .creditName {
   background: var(--dmd-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-
 .creditHandle {
-  --fg: var(--chalk);
-  --line-strong: rgb(243 239 230 / 0.2);
+  margin-top: 4px;
 }
 
-/* ------------------------------------------------------------- the foot */
+/* -------------------------------------------------------------- bottom */
 .bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 10px 24px;
-  margin-top: clamp(24px, 3vw, 40px);
   padding-block: 18px;
-  border-top: 1px solid var(--line-strong);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: var(--fg-muted);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  color: var(--fg-subtle);
 }
-
 .independent {
-  flex: 1;
+  color: var(--fg-subtle);
 }
-
 .toTop {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--fg);
 }
-
-.ball {
-  position: relative;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #e8e3d8 55%, #b9b2a3 100%);
-  box-shadow: 0 6px 12px -4px rgb(0 0 0 / 0.4);
-  transition: transform var(--dur) var(--ease-spring);
-}
-
-.ball::after {
-  content: "↑";
-  position: absolute;
-  inset: 0;
+.toTopIcon {
   display: grid;
   place-items: center;
-  font-family: var(--font-body);
-  font-size: 13px;
-  color: var(--paper-ink);
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  font-size: 15px;
+  transition:
+    transform var(--dur) var(--ease-out),
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.toTop:hover .toTopIcon {
+  transform: translateY(-3px);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
-.toTop:hover .ball {
-  transform: translateY(-4px) rotate(-20deg);
-}
-
-/* SUPER LEGENDS, printed across the foot of the card. */
-.wordmark {
-  display: block;
-  margin-top: clamp(4px, 1vw, 12px);
-  margin-bottom: -0.16em;
-  padding-inline: 0.04em;
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 0.3rem + 10.2vw, 14rem);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--fg);
+/* ------------------------------------------------------------ wordmark */
+.wordmarkWrap {
+  display: flex;
+  justify-content: center;
+  height: 7.2vw;
+  overflow: hidden;
+  pointer-events: none;
   user-select: none;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 9.7vw;
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 30%, #1a1a1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --------------------------------------------------------------- small */
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .about {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+  }
+  .grid > * {
+    padding-inline: 0;
+  }
+  .grid > :nth-child(2) {
+    padding-right: 24px;
+    border-left: 0;
+  }
+  .grid > :nth-child(3) {
+    padding-left: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid > :nth-child(2),
+  .grid > :nth-child(3) {
+    padding-inline: 0;
+    border-left: 0;
+  }
+  .grid > :nth-child(3) {
+    border-top: 1px solid var(--line);
+  }
+  .credits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

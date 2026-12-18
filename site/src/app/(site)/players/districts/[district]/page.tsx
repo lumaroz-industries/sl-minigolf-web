@@ -70,7 +70,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ distr
 
       <section className="container" aria-labelledby="district-players">
         <h2 id="district-players" className={d.sub}>
-          Players from {district.name}
+          Players from <em>{district.name}</em>
         </h2>
         <MedalDefs />
         <DistrictPlayers players={cards} district={district.name} />

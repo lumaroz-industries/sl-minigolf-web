@@ -1,244 +1,196 @@
+/* Social Media — giant title beside the handle wall, then the groups. */
 .page {
   position: relative;
-  padding-block: calc(var(--nav-h) + clamp(48px, 7vw, 96px)) var(--section-y);
+  padding-block: calc(var(--nav-h) + clamp(28px, 5vw, 72px)) var(--section-y);
   overflow: clip;
   isolation: isolate;
 }
-
 .glow {
   position: absolute;
   z-index: -1;
-  right: -20%;
-  top: -25%;
-  width: min(1200px, 160vw);
-  aspect-ratio: 1.2;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 168 107 / 0.15), transparent 72%);
+  inset: 0 0 auto;
+  height: 900px;
+  background:
+    radial-gradient(40% 50% at 90% 10%, rgb(214 36 159 / 0.12), transparent 70%),
+    radial-gradient(40% 50% at 0% 0%, rgb(25 240 138 / 0.1), transparent 70%);
   pointer-events: none;
 }
-
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 64px);
+  align-items: end;
+  gap: clamp(28px, 4vw, 64px);
+  padding-bottom: clamp(36px, 5vw, 64px);
+  margin-bottom: clamp(36px, 5vw, 64px);
+  border-bottom: 1px solid var(--line-strong);
 }
-
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
-
 .heroText {
   display: grid;
-  gap: 22px;
+  justify-items: start;
+  gap: 20px;
 }
-
 .title {
   font-size: var(--fs-title);
-  font-weight: 600;
-  line-height: 0.86;
-  letter-spacing: -0.04em;
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
 }
-
+.titleOutline {
+  font-style: italic;
+  color: var(--accent);
+}
 .intro {
-  max-width: 46ch;
-  font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
-  line-height: 1.35;
+  max-width: 48ch;
+  font-size: var(--fs-md);
+  line-height: 1.5;
   color: var(--fg-muted);
 }
-
 .stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  border: 1px solid var(--line-strong);
 }
-
 .stat {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgb(255 255 255 / 0.03);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--fg-muted);
 }
-
+.stat + .stat {
+  border-left: 1px solid var(--line-strong);
+}
 .stat b {
-  color: var(--fg);
+  font-size: 1.9em;
+  font-weight: 900;
+  font-stretch: var(--wide);
+  letter-spacing: -0.02em;
+  color: var(--accent);
 }
-
 .cards {
-  margin-top: clamp(40px, 6vw, 80px);
   display: grid;
-  gap: 28px;
+  gap: clamp(48px, 6vw, 80px);
 }
-
 .empty {
-  max-width: 560px;
-  padding: 28px;
-  border: 1px dashed rgb(255 255 255 / 0.14);
-  border-radius: var(--radius-lg);
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
+  padding: 40px;
+  border: 1px dashed var(--line-strong);
+  color: var(--fg-muted);
 }
-
 .note {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   color: var(--fg-subtle);
 }
-
-/* ================================================================ groups */
-.group + .group {
-  margin-top: clamp(48px, 6vw, 80px);
+.group {
+  display: grid;
+  gap: 24px;
 }
-
 .groupHead {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: end;
   justify-content: space-between;
-  gap: 6px 24px;
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid transparent;
-  border-image: linear-gradient(90deg, rgb(0 168 107 / 0.7), rgb(227 194 122 / 0.35) 40%, rgb(255 255 255 / 0.04)) 1;
+  gap: 10px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-strong);
 }
-
 .groupNo {
-  font-family: var(--font-display);
-  font-size: 0.8em;
-  font-weight: 600;
-  background: linear-gradient(180deg, #fbecc4, #b38d45);
-  -webkit-background-clip: text;
-  background-clip: text;
+  margin-right: 16px;
+  font-size: 1.2em;
+  font-style: italic;
   color: transparent;
+  -webkit-text-stroke: 1.2px var(--accent);
 }
-
 .groupTitle {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: clamp(1.8rem, 1rem + 2.6vw, 3.4rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
-
 .groupCount {
-  display: inline-grid;
-  place-items: center;
-  min-width: 28px;
-  height: 28px;
-  padding: 0 8px;
-  border-radius: 999px;
-  border: 1px solid rgb(0 168 107 / 0.4);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent);
+  align-self: center;
+  padding: 4px 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 900;
+  font-stretch: 75%;
+  letter-spacing: 0.08em;
 }
-
 .groupNote {
-  margin: 0;
-  color: var(--fg-muted);
+  max-width: 46ch;
   font-size: var(--fs-sm);
+  color: var(--fg-muted);
 }
-
-/* ================================================================ invite */
 .invite {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px 28px;
-  margin-top: clamp(48px, 6vw, 80px);
-  padding: clamp(22px, 3vw, 34px);
-  border-radius: var(--radius-lg);
-  border: 1px solid transparent;
+  gap: 20px 32px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent);
   background:
-    radial-gradient(60% 120% at 0% 0%, rgb(0 168 107 / 0.14), transparent 60%) padding-box,
-    linear-gradient(160deg, #0d1411, #060908) padding-box,
-    linear-gradient(135deg, rgb(0 168 107 / 0.6), rgb(255 255 255 / 0.06) 45%, rgb(227 194 122 / 0.45)) border-box;
+    radial-gradient(60% 100% at 100% 0%, rgb(25 240 138 / 0.1), transparent 70%),
+    var(--ink-1);
 }
-
 .inviteKicker {
-  font-size: var(--fs-2xs);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  font-stretch: 75%;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent);
 }
-
 .inviteTitle {
-  margin: 6px 0 4px;
+  margin-top: 8px;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.1;
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
   text-transform: uppercase;
 }
-
 .inviteBody {
-  margin: 0;
+  margin-top: 8px;
   color: var(--fg-muted);
-  font-size: var(--fs-sm);
 }
-
 .inviteBtn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 24px;
-  border-radius: 999px;
+  min-height: 52px;
+  padding: 0 22px;
   background: var(--accent);
-  color: #03140d;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: transform var(--dur-fast), box-shadow var(--dur-fast);
+  color: var(--accent-ink);
+  clip-path: var(--clip-cut);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-fast);
 }
-
 .inviteBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgb(0 168 107 / 0.35);
-}
-
-/* The last word of the title, outlined (as on the homepage). */
-.titleOutline {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: -0.02em;
-  background: var(--gold-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.06em;
-}
-
-@keyframes titleSweep {
-  0%,
-  60% {
-    background-position: 100% 0;
-  }
-  100% {
-    background-position: 0% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .titleOutline {
-    animation: none;
-  }
+  background: var(--white);
 }

@@ -1,3 +1,7 @@
+/*
+ * Players — the Top 7 line-up in front of a giant gold numeral, then a
+ * channel bar that jumps to each level section below.
+ */
 .page {
   position: relative;
   padding-block: 0 var(--section-y);
@@ -5,25 +9,49 @@
   isolation: isolate;
 }
 
-.glow {
+/* ---------------------------------------------------------------- top 7 */
+.featured {
+  position: relative;
+  display: grid;
+  gap: clamp(18px, 2.6vw, 32px);
+  padding-top: calc(var(--nav-h) + clamp(28px, 4vw, 56px)) !important;
+}
+/* Gold light from above (static). */
+.featured::after {
+  content: "";
   position: absolute;
   z-index: -1;
-  left: 50%;
-  top: 8%;
-  width: min(1400px, 180vw);
-  aspect-ratio: 1.6;
-  transform: translateX(-50%);
-  border-radius: 50%;
+  inset: 0 0 auto;
+  height: 100%;
   background:
-    radial-gradient(closest-side, rgb(31 220 148 / 0.14), transparent 70%),
-    radial-gradient(30% 30% at 50% 45%, rgb(230 196 124 / 0.06), transparent);
+    radial-gradient(50% 40% at 50% 46%, rgb(255 197 61 / 0.14), transparent 70%),
+    radial-gradient(80% 50% at 50% 0%, rgb(255 197 61 / 0.08), transparent 70%);
   pointer-events: none;
 }
 
-/* Top 7: the championship podium under a gold floodlight. */
-.featured {
-  display: grid;
-  gap: clamp(20px, 3vw, 36px);
+/* The number from the heading, enormous, behind the cards. */
+.giant {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: clamp(260px, 30vw, 420px);
+  font-family: var(--font-display);
+  font-size: clamp(20rem, 46vw, 44rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  font-style: italic;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(255 197 61 / 0.42);
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 760px) {
+  .giant {
+    top: 300px;
+    font-size: 30rem;
+  }
 }
 
 .header {
@@ -34,58 +62,46 @@
   gap: 18px;
   text-align: center;
 }
-
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  font-family: var(--font-mono);
+  gap: 12px;
+  padding: 7px 12px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-family: var(--font-display);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.3em;
+  font-weight: 900;
+  font-stretch: 75%;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
 }
-
-.kicker::before,
-.kicker::after {
-  content: "";
-  width: 42px;
-  height: 1px;
-  background: repeating-linear-gradient(90deg, var(--gold) 0 3px, transparent 3px 7px);
-}
-
 .title {
   max-width: 100%;
-  font-size: clamp(2.6rem, 10vw, 9rem);
-  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: clamp(1.9rem, 0.2rem + 8.2vw, 9.5rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
   text-transform: uppercase;
   line-height: 0.84;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
-
-/* The 7: a serif italic in gold foil. */
+/* The 7: italic, in gold. */
 .foilNumber {
   display: inline-block;
-  margin-left: 0.04em;
-  font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
-  font-size: 1.25em;
-  line-height: 0.7;
   background: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   padding-right: 0.08em;
 }
-
 .intro {
   max-width: 52ch;
-  font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
-  line-height: 1.35;
+  font-size: var(--fs-md);
+  line-height: 1.5;
   color: var(--fg-muted);
 }
 
@@ -96,96 +112,137 @@
 
 .note {
   text-align: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-xs);
   color: var(--fg-subtle);
   max-width: 70ch;
 }
 
-/* Under the Top 7: the course card — one cell per section below. */
+/* ------------------------------------------------------- channel bar */
 .jump {
   display: grid;
   grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
-  width: min(100%, 760px);
-  margin-top: clamp(28px, 4vw, 44px);
-  border: 1px solid rgb(230 196 124 / 0.4);
-  border-radius: 20px;
-  overflow: hidden;
-  background: rgb(5 7 6 / 0.5);
+  margin-top: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line-strong);
+  background: var(--ink-1);
 }
-
 .jumpLink {
-  --c: 230 196 124;
+  --c: var(--gold);
+  --c-ink: var(--gold-ink);
   position: relative;
+  isolation: isolate;
   display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 16px 10px 14px;
-  border-right: 1px solid rgb(230 196 124 / 0.22);
-  font-family: var(--font-display);
-  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: var(--chalk);
-  text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 6px;
+  padding: clamp(14px, 1.6vw, 22px) clamp(14px, 1.6vw, 22px);
+  overflow: hidden;
+  border-right: 1px solid var(--line-strong);
+  color: var(--fg);
+  transition: color 260ms var(--ease-out);
 }
-
 .jumpLink:last-child {
   border-right: 0;
 }
-
-/* the little ball that drops into the section */
-.jumpLink span {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1px solid rgb(var(--c) / 0.7);
-  color: rgb(var(--c));
-  font-size: 12px;
-  transition:
-    transform var(--dur) var(--ease-spring),
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+/* The level colour along the top; fills the cell on hover. */
+.jumpLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c);
+  transform: scaleY(0.04);
+  transform-origin: top;
+  transition: transform 460ms var(--ease-snap);
 }
-
+.jumpLink:hover::before,
+.jumpLink:focus-visible::before {
+  transform: scaleY(1);
+}
 .jumpLink:hover,
 .jumpLink:focus-visible {
-  background: rgb(var(--c) / 0.1);
+  color: var(--c-ink);
 }
-
-.jumpLink:hover span,
-.jumpLink:focus-visible span {
+.jumpNo {
+  grid-row: 1 / 3;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1rem + 1.6vw, 2.6rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.8;
+  color: var(--c);
+  transition: color 260ms;
+}
+.jumpLink:hover .jumpNo,
+.jumpLink:focus-visible .jumpNo {
+  color: var(--c-ink);
+}
+.jumpLabel {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.8rem + 0.5vw, 1.25rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.jumpCount {
+  grid-column: 2;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.jumpArrow {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid currentColor;
+  font-size: 14px;
+  transition: transform var(--dur) var(--ease-out);
+}
+.jumpLink:hover .jumpArrow {
   transform: translateY(3px);
-  background: rgb(var(--c));
-  color: #050706;
 }
-
 .jumpLink[data-theme="international"] {
-  --c: 150 196 246;
+  --c: var(--lv-intl);
+  --c-ink: #00162b;
 }
 .jumpLink[data-theme="national"] {
-  --c: 255 153 51;
+  --c: var(--lv-nat);
+  --c-ink: #1a0b00;
 }
 .jumpLink[data-theme="state"] {
-  --c: 70 214 150;
+  --c: var(--lv-state);
+  --c-ink: var(--volt-ink);
 }
 .jumpLink[data-theme="districts"] {
-  --c: 230 196 124;
+  --c: var(--lv-district);
+  --c-ink: #12002b;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 860px) {
   .jump {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .jumpLink:nth-child(2) {
+  .jumpLink:nth-child(2n) {
     border-right: 0;
   }
   .jumpLink:nth-child(-n + 2) {
-    border-bottom: 1px solid rgb(230 196 124 / 0.22);
+    border-bottom: 1px solid var(--line-strong);
+  }
+}
+@media (max-width: 480px) {
+  .jumpArrow {
+    display: none;
+  }
+  .jumpLink {
+    grid-template-columns: auto 1fr;
   }
 }

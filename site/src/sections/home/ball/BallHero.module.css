@@ -85,34 +85,25 @@
 .tagline {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1rem + 1.4vw, 2.2rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.01em;
+  font-size: clamp(1.4rem, 0.9rem + 2vw, 2.8rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--chalk);
+  color: var(--white);
 }
 
 .tagline span + span {
-  font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  background: var(--gold-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.08em;
+  color: var(--volt);
 }
 
 .supporting {
   max-width: 46ch;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  line-height: 1.8;
+  font-size: var(--fs-md);
+  line-height: 1.5;
   color: var(--fg-muted);
 }
 
@@ -125,12 +116,13 @@
   display: grid;
   justify-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: var(--narrow);
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: rgb(243 239 230 / 0.75);
+  color: rgb(255 255 255 / 0.8);
   transition: opacity 0.6s var(--ease-out);
 }
 
@@ -140,9 +132,9 @@
 }
 
 .cue i {
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(#ffb46b, transparent);
+  width: 2px;
+  height: 44px;
+  background: linear-gradient(var(--volt), transparent);
   animation: cue 1.6s var(--ease-in-out) infinite;
   transform-origin: top;
 }
@@ -202,11 +194,11 @@
   position: absolute;
   left: max(var(--gutter), calc(50% - 640px));
   bottom: clamp(96px, 14vh, 150px);
-  width: min(600px, 44vw);
+  width: min(640px, 46vw);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: 22px;
+  gap: 24px;
   opacity: var(--o);
   visibility: hidden;
   transform: translate3d(0, calc((1 - var(--o)) * 22px), 0);
@@ -223,36 +215,36 @@
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.72), transparent);
 }
 
-/* The chapter number: a tee marker — a gold ring with the hole inside. */
+/* The chapter number: a solid green block, like a broadcast graphic. */
 .num {
   position: relative;
   display: grid;
   place-items: center;
   align-content: center;
-  width: clamp(78px, 5vw + 40px, 104px);
+  width: clamp(74px, 4vw + 40px, 100px);
   aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1.5px solid rgb(230 196 124 / 0.85);
-  box-shadow: inset 0 0 0 6px rgb(5 7 6 / 0.55), inset 0 0 0 7px rgb(230 196 124 / 0.35);
+  background: var(--volt);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 1.3rem + 1.4vw, 2.6rem);
-  font-weight: 600;
+  font-size: clamp(1.9rem, 1.3rem + 1.5vw, 2.8rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
   line-height: 1;
-  color: var(--chalk);
+  color: var(--volt-ink);
   text-shadow: none;
-  background: rgb(5 7 6 / 0.45);
 }
 
 .num::before {
-  content: "Hole";
+  content: "Chapter";
   display: block;
-  margin-bottom: 4px;
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 500;
-  letter-spacing: 0.3em;
+  margin-bottom: 5px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--volt-ink);
 }
 
 .noteText {
@@ -265,47 +257,48 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+  font-stretch: var(--narrow);
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--volt);
 }
 
 .kicker::after {
   content: "";
-  width: 46px;
-  height: 1px;
-  background: repeating-linear-gradient(90deg, rgb(230 196 124 / 0.8) 0 3px, transparent 3px 7px);
+  width: 52px;
+  height: 2px;
+  background: var(--volt);
 }
 
 .kicker b {
   order: 2;
-  font-weight: 500;
-  color: rgb(243 239 230 / 0.6);
+  font-weight: 800;
+  color: rgb(255 255 255 / 0.65);
   letter-spacing: 0.14em;
 }
 
 .noteTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.1rem + 3vw, 4rem);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 0.9rem + 3.4vw, 4.6rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: var(--chalk);
+  color: var(--white);
   text-wrap: balance;
 }
 
 .noteBody {
   margin: 0;
   max-width: 44ch;
-  color: rgb(243 239 230 / 0.86);
-  font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 0.95rem + 0.5vw, 1.4rem);
-  line-height: 1.4;
+  color: rgb(255 255 255 / 0.88);
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  line-height: 1.5;
 }
 
 /* ---- chapter rail (right edge) */
@@ -336,7 +329,7 @@
   --f: 0;
   position: relative;
   display: grid;
-  grid-template-columns: 2px auto;
+  grid-template-columns: 3px auto;
   align-items: center;
   column-gap: 12px;
   height: 34px;
@@ -348,18 +341,17 @@
   content: "";
   grid-row: 1;
   grid-column: 1;
-  width: 2px;
+  width: 3px;
   height: 100%;
-  border-radius: 1px;
 }
 
 .seg::before {
-  background: rgb(243 239 230 / 0.16);
+  background: rgb(255 255 255 / 0.18);
 }
 
 .segFill {
   display: block;
-  background: linear-gradient(var(--gold-hi), var(--gold));
+  background: var(--volt);
   transform-origin: top;
   transform: scaleY(var(--f));
 }
@@ -367,11 +359,12 @@
 .segNum {
   grid-row: 1;
   grid-column: 2;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: var(--narrow);
   letter-spacing: 0.12em;
-  color: rgb(243 239 230 / 0.4);
+  color: rgb(255 255 255 / 0.42);
   transition: color 0.3s;
 }
 
@@ -380,12 +373,15 @@
   position: absolute;
   right: calc(100% + 14px);
   white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  padding: 4px 8px;
+  background: var(--white);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 900;
+  font-stretch: var(--narrow);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--chalk);
+  color: var(--black);
   opacity: 0;
   transform: translateX(6px);
   transition:
@@ -394,7 +390,7 @@
 }
 
 .seg[data-on] .segNum {
-  color: var(--gold);
+  color: var(--volt);
 }
 
 .seg[data-on] .segLabel {
@@ -413,7 +409,7 @@
     gap: 14px;
   }
   .num {
-    width: 64px;
+    width: 60px;
     font-size: 1.5rem;
   }
   .num::before {

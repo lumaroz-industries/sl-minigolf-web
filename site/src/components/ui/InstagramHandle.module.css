@@ -2,22 +2,24 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   width: fit-content;
-  padding: 6px 12px 6px 6px;
-  border-radius: 999px;
+  padding: 5px 12px 5px 5px;
   border: 1px solid var(--line-strong);
   background: transparent;
+  font-family: var(--font-display);
   font-size: var(--fs-sm);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--fg);
-  transition: border-color var(--dur-fast), background var(--dur-fast), transform var(--dur) var(--ease-out);
+  transition:
+    border-color var(--dur-fast),
+    background-color var(--dur-fast);
 }
 
 .handle[data-size="sm"] {
-  gap: 6px;
-  padding: 4px 10px 4px 4px;
+  gap: 7px;
+  padding: 3px 10px 3px 3px;
   font-size: var(--fs-xs);
 }
 
@@ -27,7 +29,6 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: 50%;
   color: #fff;
   background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
 }
@@ -38,9 +39,8 @@
 }
 
 .handle:hover {
-  border-color: rgb(214 36 159 / 0.55);
-  background: rgb(214 36 159 / 0.08);
-  transform: translateY(-1px);
+  border-color: rgb(214 36 159 / 0.6);
+  background: rgb(214 36 159 / 0.1);
 }
 
 .handle:focus-visible {

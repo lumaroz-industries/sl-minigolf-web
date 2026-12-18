@@ -2,15 +2,16 @@
 
 .shell {
   /* Admin palette (overrides the site's emerald accents inside the admin). */
-  --gold: #e3c27a;
-  --gold-hi: #fbecc4;
-  --gold-lo: #8c6a2e;
-  --gold-grad: linear-gradient(135deg, #fbecc4 0%, #e3c27a 38%, #b38d45 72%, #e9cf8a 100%);
+  --gold: var(--volt);
+  --gold-hi: var(--volt-hi);
+  --gold-lo: var(--volt-lo);
+  --gold-ink: var(--volt-ink);
+  --gold-grad: linear-gradient(135deg, #c9ffe4 0%, #19f08a 38%, #0fbf6b 72%, #7dffbf 100%);
   --silver: #c9ced1;
   --green: #1f8a5f;
   --green-deep: #0b3d2a;
   --accent: var(--gold);
-  --line-accent: rgb(227 194 122 / 0.38);
+  --line-accent: rgb(25 240 138 / 0.38);
   --focus: var(--gold-hi);
   --bg: #050505;
   --bg-raised: #0b0b0c;
@@ -19,7 +20,7 @@
   min-height: 100svh;
   color: var(--fg);
   background:
-    radial-gradient(70% 45% at 50% -8%, rgb(227 194 122 / 0.09), transparent 62%),
+    radial-gradient(70% 45% at 50% -8%, rgb(25 240 138 / 0.09), transparent 62%),
     radial-gradient(60% 40% at 100% 100%, rgb(11 61 42 / 0.22), transparent 70%),
     var(--bg);
   background-attachment: fixed;
@@ -34,7 +35,7 @@
   gap: 18px;
   height: 64px;
   padding: 0 var(--gutter);
-  border-bottom: 1px solid rgb(227 194 122 / 0.16);
+  border-bottom: 1px solid rgb(25 240 138 / 0.16);
   background: rgb(5 5 5 / 0.88);
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.6);
   backdrop-filter: blur(14px);
@@ -67,7 +68,7 @@
 
 .nav a {
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--fg-muted);
@@ -77,8 +78,8 @@
 .nav a:hover,
 .nav a[aria-current="page"] {
   color: var(--gold-hi);
-  background: rgb(227 194 122 / 0.1);
-  box-shadow: inset 0 0 0 1px rgb(227 194 122 / 0.28);
+  background: rgb(25 240 138 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(25 240 138 / 0.28);
 }
 
 .barEnd {
@@ -107,9 +108,9 @@
     gap: 10px;
     margin-left: 4px;
     padding: 8px 14px;
-    border: 1px solid rgb(227 194 122 / 0.38);
-    border-radius: 999px;
-    background: rgb(227 194 122 / 0.08);
+    border: 1px solid rgb(25 240 138 / 0.38);
+    border-radius: 0;
+    background: rgb(25 240 138 / 0.08);
     color: var(--gold-hi);
     font: 600 var(--fs-sm) / 1 inherit;
     font-family: inherit;
@@ -145,7 +146,7 @@
     display: grid;
     gap: 4px;
     padding: 10px;
-    border: 1px solid rgb(227 194 122 / 0.28);
+    border: 1px solid rgb(25 240 138 / 0.28);
     border-radius: 16px;
     background: linear-gradient(180deg, #0e0d0b, #070707);
     box-shadow: 0 24px 60px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(251 236 196 / 0.08);
@@ -162,7 +163,7 @@
   }
   .menu > a[aria-current="page"] {
     color: var(--gold-hi);
-    background: rgb(227 194 122 / 0.1);
+    background: rgb(25 240 138 / 0.1);
   }
   .menu > a span {
     color: var(--gold);
@@ -179,7 +180,7 @@
     gap: 8px;
     margin-top: 6px;
     padding-top: 12px;
-    border-top: 1px solid rgb(227 194 122 / 0.16);
+    border-top: 1px solid rgb(25 240 138 / 0.16);
   }
   .menuEnd > * {
     flex: 1;
@@ -260,7 +261,7 @@
   gap: 8px;
   height: 44px;
   padding: 0 20px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--line);
   background: rgb(255 255 255 / 0.04);
   color: var(--fg);
@@ -282,8 +283,8 @@
 .primary {
   background: var(--gold-grad);
   border-color: transparent;
-  color: #1a1206;
-  box-shadow: 0 8px 22px -10px rgb(227 194 122 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.45);
+  color: #00170c;
+  box-shadow: 0 8px 22px -10px rgb(25 240 138 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.45);
 }
 
 .primary:hover {
@@ -321,13 +322,13 @@
   border: 1px solid transparent;
   background:
     linear-gradient(180deg, #0d0d0e, #080808) padding-box,
-    linear-gradient(150deg, rgb(251 236 196 / 0.35), rgb(227 194 122 / 0.08) 35%, rgb(255 255 255 / 0.05) 65%, rgb(227 194 122 / 0.22)) border-box;
+    linear-gradient(150deg, rgb(251 236 196 / 0.35), rgb(25 240 138 / 0.08) 35%, rgb(255 255 255 / 0.05) 65%, rgb(25 240 138 / 0.22)) border-box;
   box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.9);
   transition: border-color var(--dur-fast), transform var(--dur) var(--ease-out);
 }
 
 a.tile:hover {
-  box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(227 194 122 / 0.35);
+  box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(25 240 138 / 0.35);
   transform: translateY(-2px);
 }
 
@@ -442,7 +443,7 @@ a.tile:hover {
 
 .pill {
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--line);
   font-size: 0.6875rem;
   font-weight: 700;
@@ -488,7 +489,7 @@ a.tile:hover {
   border: 1px solid transparent;
   background:
     linear-gradient(180deg, #0d0d0e, #080808) padding-box,
-    linear-gradient(150deg, rgb(251 236 196 / 0.35), rgb(227 194 122 / 0.08) 35%, rgb(255 255 255 / 0.05) 65%, rgb(227 194 122 / 0.22)) border-box;
+    linear-gradient(150deg, rgb(251 236 196 / 0.35), rgb(25 240 138 / 0.08) 35%, rgb(255 255 255 / 0.05) 65%, rgb(25 240 138 / 0.22)) border-box;
   box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.9);
 }
 
@@ -559,7 +560,7 @@ a.tile:hover {
 .select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(227 194 122 / 0.18);
+  box-shadow: 0 0 0 3px rgb(25 240 138 / 0.18);
 }
 
 .input[readonly] {
@@ -583,7 +584,7 @@ a.tile:hover {
 
 .slugRow:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(227 194 122 / 0.18);
+  box-shadow: 0 0 0 3px rgb(25 240 138 / 0.18);
 }
 
 .slugPrefix {
@@ -636,7 +637,7 @@ a.tile:hover {
   align-items: center;
   height: 38px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid rgb(255 255 255 / 0.12);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -645,7 +646,7 @@ a.tile:hover {
 
 .choice input:checked + span {
   border-color: var(--gold);
-  background: rgb(227 194 122 / 0.12);
+  background: rgb(25 240 138 / 0.12);
   color: var(--fg);
 }
 
@@ -732,7 +733,7 @@ a.tile:hover {
 }
 
 .tool[aria-pressed="true"] {
-  background: rgb(227 194 122 / 0.16);
+  background: rgb(25 240 138 / 0.16);
   color: var(--fg);
 }
 
@@ -843,7 +844,7 @@ a.tile:hover {
   position: absolute;
   inset: auto 8px 8px auto;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgb(0 0 0 / 0.7);
   font-size: 0.6875rem;
   font-weight: 700;
@@ -901,7 +902,7 @@ a.tile:hover {
   border: 1px solid transparent;
   background:
     linear-gradient(180deg, #0d0d0e, #080808) padding-box,
-    linear-gradient(150deg, rgb(251 236 196 / 0.35), rgb(227 194 122 / 0.08) 35%, rgb(255 255 255 / 0.05) 65%, rgb(227 194 122 / 0.22)) border-box;
+    linear-gradient(150deg, rgb(251 236 196 / 0.35), rgb(25 240 138 / 0.08) 35%, rgb(255 255 255 / 0.05) 65%, rgb(25 240 138 / 0.22)) border-box;
   box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.9);
 }
 
@@ -939,19 +940,19 @@ a.tile:hover {
    buttons. Placed last so it refines the styles above.
    ====================================================================== */
 .shell {
-  --edge: linear-gradient(140deg, rgb(251 236 196 / 0.55), rgb(227 194 122 / 0.12) 28%, rgb(255 255 255 / 0.08) 55%, rgb(227 194 122 / 0.35) 85%, rgb(251 236 196 / 0.5));
+  --edge: linear-gradient(140deg, rgb(251 236 196 / 0.55), rgb(25 240 138 / 0.12) 28%, rgb(255 255 255 / 0.08) 55%, rgb(25 240 138 / 0.35) 85%, rgb(251 236 196 / 0.5));
   --panel: linear-gradient(180deg, #0f0e0c 0%, #090909 45%, #060606 100%);
   background:
-    radial-gradient(60% 40% at 50% -6%, rgb(227 194 122 / 0.13), transparent 62%),
+    radial-gradient(60% 40% at 50% -6%, rgb(25 240 138 / 0.13), transparent 62%),
     radial-gradient(40% 30% at 0% 30%, rgb(255 255 255 / 0.025), transparent 70%),
-    radial-gradient(50% 40% at 100% 100%, rgb(227 194 122 / 0.06), transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, rgb(25 240 138 / 0.06), transparent 70%),
     radial-gradient(circle, rgb(255 255 255 / 0.018) 0 1px, transparent 1.6px) 0 0 / 14px 14px,
     #040404;
   background-attachment: fixed;
 }
 
 .shell ::selection {
-  background: rgb(227 194 122 / 0.35);
+  background: rgb(25 240 138 / 0.35);
   color: #fff;
 }
 
@@ -969,7 +970,7 @@ a.tile:hover {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(227 194 122 / 0.55) 20%, #fbecc4 50%, rgb(227 194 122 / 0.55) 80%, transparent);
+  background: linear-gradient(90deg, transparent, rgb(25 240 138 / 0.55) 20%, #c9ffe4 50%, rgb(25 240 138 / 0.55) 80%, transparent);
   opacity: 0.7;
 }
 
@@ -989,10 +990,10 @@ a.tile:hover {
 }
 
 .nav a[aria-current="page"] {
-  color: #1a1206;
+  color: #00170c;
   background: var(--gold-grad);
   box-shadow:
-    0 6px 18px -8px rgb(227 194 122 / 0.7),
+    0 6px 18px -8px rgb(25 240 138 / 0.7),
     inset 0 1px 0 rgb(255 255 255 / 0.5);
 }
 
@@ -1010,7 +1011,7 @@ a.tile:hover {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, rgb(227 194 122 / 0.6), rgb(255 255 255 / 0.08) 45%, transparent);
+  background: linear-gradient(90deg, rgb(25 240 138 / 0.6), rgb(255 255 255 / 0.08) 45%, transparent);
 }
 
 .kicker {
@@ -1033,7 +1034,7 @@ a.tile:hover {
   background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #f3dfb0 75%, #d6b066 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(0 6px 24px rgb(227 194 122 / 0.12));
+  filter: drop-shadow(0 6px 24px rgb(25 240 138 / 0.12));
 }
 
 /* ---- panels: metal edge and a light streak along the top */
@@ -1093,7 +1094,7 @@ a.tile:hover {
   height: 18px;
   border-radius: 2px;
   background: var(--gold-grad);
-  box-shadow: 0 0 12px rgb(227 194 122 / 0.5);
+  box-shadow: 0 0 12px rgb(25 240 138 / 0.5);
 }
 
 .tile {
@@ -1104,8 +1105,8 @@ a.tile:hover {
   transform: translateY(-3px);
   box-shadow:
     0 30px 60px -30px #000,
-    0 0 0 1px rgb(227 194 122 / 0.45),
-    0 0 50px -16px rgb(227 194 122 / 0.35);
+    0 0 0 1px rgb(25 240 138 / 0.45),
+    0 0 50px -16px rgb(25 240 138 / 0.35);
 }
 
 .tileTitle {
@@ -1121,11 +1122,11 @@ a.tile:hover {
 .row:hover {
   box-shadow:
     0 20px 40px -30px #000,
-    0 0 0 1px rgb(227 194 122 / 0.35);
+    0 0 0 1px rgb(25 240 138 / 0.35);
 }
 
 .rowThumb {
-  box-shadow: 0 0 0 1px rgb(227 194 122 / 0.25);
+  box-shadow: 0 0 0 1px rgb(25 240 138 / 0.25);
 }
 
 .empty {
@@ -1147,7 +1148,7 @@ a.tile:hover {
 .textarea:hover,
 .select:hover,
 .slugRow:hover {
-  border-color: rgb(227 194 122 / 0.3);
+  border-color: rgb(25 240 138 / 0.3);
 }
 
 .input:focus,
@@ -1157,8 +1158,8 @@ a.tile:hover {
   border-color: var(--gold);
   box-shadow:
     inset 0 2px 6px rgb(0 0 0 / 0.6),
-    0 0 0 3px rgb(227 194 122 / 0.16),
-    0 0 24px -6px rgb(227 194 122 / 0.35);
+    0 0 0 3px rgb(25 240 138 / 0.16),
+    0 0 24px -6px rgb(25 240 138 / 0.35);
 }
 
 .slugRow .input {
@@ -1187,9 +1188,9 @@ a.tile:hover {
 }
 
 .btn:hover:not(:disabled) {
-  border-color: rgb(227 194 122 / 0.55);
+  border-color: rgb(25 240 138 / 0.55);
   color: var(--gold-hi);
-  background: linear-gradient(180deg, rgb(227 194 122 / 0.12), rgb(227 194 122 / 0.04));
+  background: linear-gradient(180deg, rgb(25 240 138 / 0.12), rgb(25 240 138 / 0.04));
 }
 
 .btn:active:not(:disabled) {
@@ -1199,10 +1200,10 @@ a.tile:hover {
 .primary,
 .primary:hover:not(:disabled) {
   border-color: transparent;
-  color: #1a1206;
-  background: linear-gradient(135deg, #fff6dc 0%, #e9cf8a 28%, #c79a4e 62%, #f0d796 100%);
+  color: #00170c;
+  background: linear-gradient(135deg, #fff6dc 0%, #7dffbf 28%, #c79a4e 62%, #f0d796 100%);
   box-shadow:
-    0 10px 28px -10px rgb(227 194 122 / 0.65),
+    0 10px 28px -10px rgb(25 240 138 / 0.65),
     inset 0 1px 0 rgb(255 255 255 / 0.6),
     inset 0 -1px 0 rgb(120 84 28 / 0.4);
 }
@@ -1234,21 +1235,21 @@ a.tile:hover {
 }
 
 .choice label:hover span {
-  border-color: rgb(227 194 122 / 0.4);
+  border-color: rgb(25 240 138 / 0.4);
   color: #fff;
 }
 
 .choice input:checked + span {
   border-color: transparent;
   background: var(--gold-grad);
-  color: #1a1206;
-  box-shadow: 0 6px 16px -8px rgb(227 194 122 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: #00170c;
+  box-shadow: 0 6px 16px -8px rgb(25 240 138 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.5);
 }
 
 .pill {
-  border-color: rgb(227 194 122 / 0.4);
+  border-color: rgb(25 240 138 / 0.4);
   color: var(--gold-hi);
-  background: rgb(227 194 122 / 0.06);
+  background: rgb(25 240 138 / 0.06);
 }
 
 .pillDraft {
@@ -1271,25 +1272,25 @@ a.tile:hover {
 
 /* ---- image drop zone, editor and publish bar */
 .drop {
-  border-color: rgb(227 194 122 / 0.3);
+  border-color: rgb(25 240 138 / 0.3);
   background:
-    radial-gradient(60% 60% at 50% 40%, rgb(227 194 122 / 0.06), transparent 70%),
+    radial-gradient(60% 60% at 50% 40%, rgb(25 240 138 / 0.06), transparent 70%),
     #050505;
 }
 
 .toolbar {
-  border-color: rgb(227 194 122 / 0.22);
+  border-color: rgb(25 240 138 / 0.22);
   background: linear-gradient(180deg, #121110, #0a0a0a);
 }
 
 .tool[aria-pressed="true"] {
   background: var(--gold-grad);
-  color: #1a1206;
+  color: #00170c;
 }
 
 .editor,
 .preview {
-  border-color: rgb(227 194 122 / 0.22);
+  border-color: rgb(25 240 138 / 0.22);
 }
 
 .publish {
@@ -1307,13 +1308,13 @@ a.tile:hover {
   right: 0;
   top: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(227 194 122 / 0.6) 20%, #fbecc4 50%, rgb(227 194 122 / 0.6) 80%, transparent);
+  background: linear-gradient(90deg, transparent, rgb(25 240 138 / 0.6) 20%, #c9ffe4 50%, rgb(25 240 138 / 0.6) 80%, transparent);
 }
 
 /* ---- phone menu */
 @media (max-width: 1400px) {
   .menuBtn {
-    background: linear-gradient(180deg, rgb(227 194 122 / 0.14), rgb(227 194 122 / 0.05));
+    background: linear-gradient(180deg, rgb(25 240 138 / 0.14), rgb(25 240 138 / 0.05));
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
   }
   .menu[data-open] {
@@ -1323,11 +1324,11 @@ a.tile:hover {
       var(--edge) border-box;
   }
   .menu > a[aria-current="page"] {
-    color: #1a1206;
+    color: #00170c;
     background: var(--gold-grad);
   }
   .menu > a[aria-current="page"] span {
-    color: #1a1206;
+    color: #00170c;
   }
 }
 
@@ -1336,7 +1337,7 @@ a.tile:hover {
   padding: 40px;
   box-shadow:
     0 40px 90px -40px #000,
-    0 0 80px -30px rgb(227 194 122 / 0.3),
+    0 0 80px -30px rgb(25 240 138 / 0.3),
     inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
@@ -1358,11 +1359,11 @@ a.tile:hover {
   font-size: 2.6rem;
   font-weight: 600;
   line-height: 1;
-  background: linear-gradient(180deg, #fff6dc 10%, #e3c27a 60%, #a77d35);
+  background: linear-gradient(180deg, #fff6dc 10%, #19f08a 60%, #a77d35);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 4px 14px rgb(227 194 122 / 0.25));
+  filter: drop-shadow(0 4px 14px rgb(25 240 138 / 0.25));
 }
 
 .tileGo {
@@ -1371,7 +1372,7 @@ a.tile:hover {
   gap: 8px;
   margin-top: 6px;
   padding-top: 14px;
-  border-top: 1px solid rgb(227 194 122 / 0.14);
+  border-top: 1px solid rgb(25 240 138 / 0.14);
   font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: 0.2em;
@@ -1400,7 +1401,7 @@ a.tile:hover .tileGo svg {
   width: 70%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(227 194 122 / 0.16), transparent);
+  background: radial-gradient(closest-side, rgb(25 240 138 / 0.16), transparent);
   opacity: 0;
   transition: opacity var(--dur) var(--ease-out);
   pointer-events: none;
@@ -1412,84 +1413,155 @@ a.tile:hover::after {
 
 
 /* =====================================================================
-   FLOODLIT — the admin as the clubhouse office: the night course outside,
-   scorecard paper for notes and sign-in, chalk lines and tee markers.
-   (Appended last, so it sets the look; layout and behaviour are unchanged.)
+   LEGEND MODE — the admin as the broadcast control room: black, hard
+   edges, Hubot Sans, Legend Green for what you can press. No light
+   surfaces anywhere. (Appended last, so it sets the look; layout and
+   behaviour are unchanged.)
    ===================================================================== */
 .shell {
-  --edge: linear-gradient(var(--line-strong), var(--line-strong));
-  --panel: linear-gradient(180deg, var(--midnight-2), var(--midnight-2));
+  --accent: var(--volt);
+  --accent-ink: var(--volt-ink);
+  --line-accent: rgb(25 240 138 / 0.45);
+  --focus: var(--volt);
+  --bg: var(--ink-0);
+  --bg-raised: var(--ink-1);
+  --field: var(--ink-0);
+  --fg-muted: #b3b3b3;
   background:
-    radial-gradient(70% 45% at 50% -8%, rgb(31 220 148 / 0.08), transparent 62%),
-    var(--midnight);
-  /* scrolls with the page: a fixed background repaints on every scroll */
+    radial-gradient(60% 40% at 50% -10%, rgb(25 240 138 / 0.08), transparent 62%),
+    var(--ink-0);
   background-attachment: scroll;
 }
-
 .shell ::selection {
-  background: var(--gold);
-  color: var(--gold-ink);
+  background: var(--volt);
+  color: var(--volt-ink);
+}
+.shell .tile,
+.shell .section,
+.shell .row,
+.shell .photo,
+.shell .dialog,
+.shell .empty,
+.shell .list,
+.shell .btn,
+.shell .input,
+.shell .select,
+.shell .textarea,
+.shell .pill,
+.shell .pillDraft,
+.shell .pillLive,
+.shell .pillWarn,
+.shell .notice,
+.shell .loginCard,
+.shell .choice,
+.shell .tool,
+.shell .drop,
+.shell .imageBox,
+.shell .preview,
+.shell .menuBtn,
+.shell .menu,
+.shell .photoImg,
+.shell .rowThumb,
+.shell .editor,
+.shell .publish,
+.shell .help,
+.shell .issues,
+.shell .field,
+.shell .nav a,
+.shell .choice > *,
+.shell .toolbar > * {
+  border-radius: 0;
 }
 
 /* ---- top bar */
 .bar {
-  background: rgb(5 7 6 / 0.94);
+  height: 64px;
+  background: rgb(3 3 3 / 0.96);
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
-
 .bar::after {
-  background: var(--line-strong);
-  opacity: 1;
+  display: none;
 }
-
-.nav a {
-  font-family: var(--font-mono);
+.brand {
+  font-family: var(--font-display);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 900;
+  font-stretch: 75%;
+  letter-spacing: 0.24em;
+  color: var(--volt);
+}
+.nav {
+  gap: 0;
+}
+.nav a {
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--fg-muted);
+  box-shadow: none;
 }
-
 .nav a:hover {
   color: var(--fg);
-  background: rgb(243 239 230 / 0.06);
+  background: rgb(255 255 255 / 0.05);
   box-shadow: none;
 }
-
 .nav a[aria-current="page"] {
-  color: var(--gold-ink);
-  background: var(--gold);
+  color: var(--volt-ink);
+  background: var(--volt);
   box-shadow: none;
+}
+.menuBtn {
+  border: 0 !important;
+  background: var(--volt) !important;
+  color: var(--volt-ink) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.menu {
+  border: 1px solid var(--line-strong);
+  background: #070707;
 }
 
 /* ---- page heading */
 .head::after {
-  height: 3px;
-  background: var(--fg);
-  opacity: 0.9;
+  width: 120px;
+  height: 4px;
+  background: var(--volt);
+  opacity: 1;
 }
-
 .kicker {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  font-stretch: 75%;
   letter-spacing: 0.22em;
-  color: var(--gold);
+  text-transform: uppercase;
+  color: var(--volt);
 }
-
 .kicker::before {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  background: none;
-  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 6px currentColor;
+  width: 0.62em;
+  height: 1.2em;
+  border: 0;
+  border-radius: 0;
+  background: var(--volt);
+  box-shadow: none;
+  transform: skewX(-20deg);
 }
-
 .title {
-  font-size: clamp(2.4rem, 1.4rem + 3vw, 4.4rem);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.2rem + 3.6vw, 5rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   background: none;
   -webkit-background-clip: border-box;
@@ -1497,15 +1569,14 @@ a.tile:hover::after {
   color: var(--fg);
   filter: none;
 }
-
 .lede {
-  font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
-  line-height: 1.4;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.5;
   color: var(--fg-muted);
 }
 
-/* ---- panels: flat night cards with a chalk line (no metal, no streak) */
+/* ---- panels */
 .tile,
 .section,
 .row,
@@ -1513,197 +1584,198 @@ a.tile:hover::after {
 .dialog,
 .empty {
   border: 1px solid var(--line-strong);
-  background: var(--midnight-2);
+  background: var(--ink-1);
   box-shadow: none;
 }
-
 .tile {
-  border-radius: 20px;
   transition:
     border-color var(--dur-fast) var(--ease-out),
     transform var(--dur) var(--ease-out);
 }
-
+.tile::before {
+  display: none;
+}
 .tile:hover {
-  border-color: var(--gold);
+  border-color: var(--volt);
   transform: translateY(-3px);
 }
-
+.tileNum {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  color: var(--volt);
+}
 .tileTitle {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 900;
+  font-stretch: 110%;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
-
 .sectionTitle {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  font-stretch: 75%;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--volt);
 }
 
-/* ---- lists: a ruled scorecard table */
+/* ---- lists: a ruled table */
 .list {
   gap: 0;
   border: 1px solid var(--line-strong);
-  border-radius: 20px;
   overflow: hidden;
 }
-
 .row {
   border: 0;
   border-bottom: 1px solid var(--line);
-  border-radius: 0;
   background: transparent;
   transition: background-color var(--dur-fast) var(--ease-out);
 }
-
 .row:last-child {
   border-bottom: 0;
 }
-
 .row:hover {
-  background: rgb(243 239 230 / 0.035);
+  background: rgb(255 255 255 / 0.035);
 }
-
 .rowTitle {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-weight: 800;
 }
-
 .pill,
 .pillDraft,
 .pillLive,
 .pillWarn {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 75%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pillLive {
+  border-color: var(--volt);
+  background: var(--volt);
+  color: var(--volt-ink);
 }
 
-/* ---- buttons: lane-shaped pills */
+/* ---- buttons: hard-edged blocks */
 .btn {
-  border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--fg);
-  font-family: var(--font-body);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   box-shadow: none;
 }
-
 .btn:hover {
   border-color: var(--fg);
-  background: rgb(243 239 230 / 0.05);
+  background: rgb(255 255 255 / 0.06);
 }
-
 .primary {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--gold-ink);
+  border-color: var(--volt);
+  background: var(--volt);
+  color: var(--volt-ink);
   box-shadow: none;
 }
-
 .primary:hover {
-  border-color: var(--gold-soft);
-  background: var(--gold-soft);
-  color: var(--gold-ink);
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--black);
 }
-
 .danger {
-  border-color: rgb(255 91 56 / 0.55);
-  color: #ff9a82;
+  border-color: rgb(255 69 48 / 0.6);
+  color: #ff8f80;
 }
-
 .danger:hover {
-  border-color: var(--flag);
-  background: rgb(255 91 56 / 0.1);
+  border-color: var(--signal);
+  background: rgb(255 69 48 / 0.12);
 }
 
 /* ---- fields */
 .label {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  font-stretch: 75%;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--fg-muted);
 }
-
 .input,
 .select,
 .textarea {
-  border-radius: 12px;
   border: 1px solid var(--line-strong);
-  background: var(--midnight);
+  background: var(--ink-0);
+  color: var(--fg);
 }
-
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(31 220 148 / 0.16);
+  border-color: var(--volt);
+  box-shadow: inset 0 -2px 0 var(--volt);
 }
 
-/* ---- notes are pinned to the board on scorecard paper */
+/* ---- notes: a dark panel with a gold edge */
 .notice {
-  border: 2px solid var(--paper-ink);
-  border-radius: 16px;
-  background: var(--paper);
-  color: var(--paper-ink);
-  box-shadow: var(--shadow-paper);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--gold-c, #ffc53d);
+  background: var(--ink-2);
+  color: var(--fg);
+  box-shadow: none;
 }
-
 .notice code {
-  background: var(--paper-2);
-  color: var(--paper-ink);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--fg);
 }
 
-/* ---- sign in: the scorecard you sign */
+/* ---- sign in: a black panel with the green bar */
 .loginCard {
-  --fg: var(--paper-ink);
-  --fg-muted: var(--paper-ink-2);
-  --fg-subtle: var(--paper-ink-3);
-  --line: var(--paper-rule);
-  --line-strong: var(--paper-rule-strong);
-  border: 2px solid var(--paper-ink);
-  border-radius: 26px;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 35px, rgb(12 17 14 / 0.05) 35px 36px),
-    var(--paper);
-  color: var(--paper-ink);
-  box-shadow: var(--shadow-paper);
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-1);
+  color: var(--fg);
+  box-shadow: none;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
 }
-
-.loginCard::before,
+.loginCard::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--volt);
+}
 .loginCard::after {
   display: none;
 }
-
 .loginCard .input {
-  background: transparent;
-  border: 0;
-  border-bottom: 1.5px solid var(--paper-ink);
-  border-radius: 0;
-  color: var(--paper-ink);
+  border: 1px solid var(--line-strong);
+  background: var(--ink-0);
+  color: var(--fg);
 }
-
 .loginCard .input:focus {
-  border-color: var(--c-emerald-deep);
-  box-shadow: 0 2px 0 0 var(--c-emerald-deep);
+  border-color: var(--volt);
+  box-shadow: inset 0 -2px 0 var(--volt);
 }
-
 .loginCard .primary {
-  border-color: var(--paper-ink);
-  background: var(--paper-ink);
-  color: var(--paper);
+  border-color: var(--volt);
+  background: var(--volt);
+  color: var(--volt-ink);
 }
-
 .loginCard .primary:hover {
-  border-color: var(--c-emerald-deep);
-  background: var(--c-emerald-deep);
-  color: var(--paper);
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--black);
+}
+.shell .slugRow,
+.shell .slugPrefix {
+  border-radius: 0;
+}
+.shell .slugRow:focus-within {
+  border-color: var(--volt);
+  box-shadow: inset 0 -2px 0 var(--volt);
 }

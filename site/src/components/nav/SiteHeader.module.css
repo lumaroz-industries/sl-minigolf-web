@@ -1,46 +1,40 @@
-/*
- * Site header — a scoreboard strip across the top of the course.
- * Transparent over the floodlight; once the page scrolls it settles onto a
- * dark glass bar with a chalk line under it (blur only on this 68px strip).
- */
+/* Header: a broadcast bar. Transparent over the top of the page, solid black
+   once you scroll; quick links that roll to green on hover; the green MENU
+   block; and a green line along the bottom that grows with the scroll. */
 .header {
   position: fixed;
-  inset: 0 0 auto;
+  inset: 0 0 auto 0;
   z-index: 60;
   height: var(--nav-h);
-  pointer-events: none;
 }
 
-/* A soft shade so the bar reads over bright pages before it turns solid. */
+/* Shade at the very top so the bar reads over photos (static). */
 .header::before {
   content: "";
   position: absolute;
-  inset: 0 0 -24px;
-  background: linear-gradient(180deg, rgb(5 7 6 / 0.7), rgb(5 7 6 / 0));
+  inset: 0 0 -28px 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0));
   pointer-events: none;
   transition: opacity var(--dur) var(--ease-out);
 }
 
+/* Solid bar once scrolled (opacity only). */
 .header::after {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
   border-bottom: 1px solid var(--line);
   opacity: 0;
-  transition: opacity var(--dur) var(--ease-out);
   pointer-events: none;
+  transition: opacity var(--dur) var(--ease-out);
 }
-
 .header[data-scrolled]::after {
   opacity: 1;
 }
 .header[data-scrolled]::before {
   opacity: 0;
 }
-
 .header[data-menu-open]::after,
 .header[data-menu-open]::before {
   opacity: 0;
@@ -51,227 +45,243 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 28px);
+  gap: clamp(10px, 1.4vw, 20px);
   height: 100%;
-  max-width: calc(var(--max-w) + 120px);
+  max-width: var(--max-w);
   margin-inline: auto;
   padding-inline: var(--gutter);
-  pointer-events: auto;
 }
 
-/* --------------------------------------------------------------- brand */
+/* ------------------------------------------------------------- brand */
 .brand {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 14px;
-  flex: none;
-  min-height: 44px;
+  min-width: 0;
+  margin-right: auto;
 }
-
 .mark {
   width: auto;
   height: 26px;
-  transition: transform var(--dur) var(--ease-spring);
+  flex: none;
 }
-
-.brand:hover .mark {
-  transform: rotate(-4deg) scale(1.04);
-}
-
 .brandText {
   display: grid;
+  gap: 3px;
   padding-left: 14px;
   border-left: 1px solid var(--line-strong);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  line-height: 1;
+  white-space: nowrap;
+}
+.brandText b {
+  font-size: 12px;
+  font-weight: 900;
+  font-stretch: 112%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.brandText span {
   font-size: 9.5px;
-  font-weight: 500;
-  line-height: 1.5;
+  font-weight: 700;
+  font-stretch: var(--narrow);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--fg-muted);
-  white-space: nowrap;
 }
 
-.brandText b {
-  font-weight: 700;
-  color: var(--gold);
-}
-
-/* ---------------------------------------------------------- quick links */
+/* ------------------------------------------------------- quick links */
 .links {
   display: none;
-  align-items: center;
-  gap: 2px;
-  margin-inline: auto;
-  padding: 5px;
-  border-radius: var(--pill);
-  border: 1px solid var(--line);
-  background: rgb(5 7 6 / 0.35);
-  counter-reset: hole 1;
 }
-
-.quick {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 9px 14px;
-  border-radius: var(--pill);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--fg-muted);
-  white-space: nowrap;
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
-}
-
-/* The hole number, scorecard style. */
-.quick::before {
-  counter-increment: hole;
-  content: counter(hole, decimal-leading-zero);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--fg-subtle);
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.quick:hover {
-  color: var(--fg);
-  background: rgb(243 239 230 / 0.06);
-}
-
-.quick[aria-current="page"] {
-  color: var(--gold-ink);
-  background: var(--gold);
-}
-
-.quick[aria-current="page"]::before {
-  color: rgb(26 18 6 / 0.6);
-}
-
-/* --------------------------------------------------------------- right */
-.app {
-  display: none;
-  flex: none;
-}
-
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  flex: none;
-  margin-left: auto;
-  min-height: 44px;
-  padding: 0 6px 0 18px;
-  border-radius: var(--pill);
-  border: 1px solid var(--line-strong);
-  background: rgb(5 7 6 / 0.4);
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
-}
-
-.toggle:hover {
-  border-color: var(--fg);
-}
-
-.header[data-menu-open] .toggle {
-  background: var(--chalk);
-  color: var(--paper-ink);
-  border-color: var(--chalk);
-}
-
-.toggleLabel {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
-/* A hole cup: two lines that close into a cross. */
-.toggleIcon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--fg);
-}
-
-.header[data-menu-open] .toggleIcon {
-  background: var(--paper-ink);
-}
-
-.toggleIcon span {
-  position: absolute;
-  width: 13px;
-  height: 1.6px;
-  border-radius: 2px;
-  background: var(--bg);
-  transition: transform var(--dur) var(--ease-out);
-}
-
-.header[data-menu-open] .toggleIcon span {
-  background: var(--chalk);
-}
-
-.toggleIcon span:first-child {
-  transform: translateY(-3px);
-}
-.toggleIcon span:last-child {
-  transform: translateY(3px) scaleX(0.6);
-  transform-origin: right;
-}
-
-.header[data-menu-open] .toggleIcon span:first-child {
-  transform: rotate(45deg);
-}
-.header[data-menu-open] .toggleIcon span:last-child {
-  transform: rotate(-45deg);
-  transform-origin: center;
-}
-
-@media (min-width: 720px) {
-  .app {
-    display: inline-flex;
-  }
-  .toggle {
-    margin-left: 0;
-  }
-}
-
 @media (min-width: 1180px) {
   .links {
     display: flex;
+    align-items: stretch;
+    height: 100%;
   }
 }
-
-@media (max-width: 1179px) {
-  .app {
-    margin-left: auto;
-  }
+.quick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(9px, 0.95vw, 15px);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  font-stretch: 104%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  transition: color var(--dur-fast);
+}
+/* The label rolls up to its green twin on hover (transform only). */
+.quickText {
+  display: block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.quickText > span {
+  display: block;
+  transition: transform 460ms var(--ease-snap);
+}
+.quickText > span::after {
+  content: attr(data-text);
+  display: block;
+  color: var(--accent);
+}
+.quick:hover .quickText > span,
+.quick:focus-visible .quickText > span {
+  transform: translateY(-50%);
+}
+.quick:hover {
+  color: var(--fg);
+}
+.quick[aria-current="page"] {
+  color: var(--fg);
+}
+.quick[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: clamp(9px, 0.95vw, 15px);
+  right: clamp(9px, 0.95vw, 15px);
+  bottom: 12px;
+  height: 3px;
+  background: var(--accent);
+  transform: skewX(-20deg);
 }
 
-@media (max-width: 719px) {
+/* ---------------------------------------------------------- app pill */
+.app {
+  flex: none;
+}
+
+/* ------------------------------------------------------- menu toggle */
+.toggle {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 14px 0 18px;
+  overflow: hidden;
+  background: var(--volt);
+  color: var(--volt-ink);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 900;
+  font-stretch: 112%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 420ms var(--ease-snap);
+}
+.toggle:hover::before,
+.toggle[aria-expanded="true"]::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.toggle[aria-expanded="true"] {
+  color: var(--black);
+}
+.toggleLabel {
+  min-width: 3.2em;
+  text-align: left;
+}
+.toggleIcon {
+  position: relative;
+  width: 18px;
+  height: 12px;
+}
+.toggleIcon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: currentColor;
+  transition: transform 420ms var(--ease-snap);
+}
+.toggleIcon span:first-child {
+  top: 0;
+}
+.toggleIcon span:last-child {
+  bottom: 0;
+  width: 66%;
+  left: auto;
+  right: 0;
+}
+.toggle[aria-expanded="true"] .toggleIcon span:first-child {
+  transform: translateY(4.75px) rotate(45deg);
+}
+.toggle[aria-expanded="true"] .toggleIcon span:last-child {
+  width: 100%;
+  transform: translateY(-4.75px) rotate(-45deg);
+}
+
+/* ------------------------------------------------- scroll progress */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 2;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+    animation: progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+.header[data-menu-open] .progress {
+  opacity: 0;
+}
+/* Article pages have their own reading line (with the ball). */
+:global(body:has([data-reading-progress])) .progress {
+  display: none;
+}
+
+/* ------------------------------------------------------------- small */
+@media (max-width: 1360px) and (min-width: 1180px) {
   .brandText {
     display: none;
   }
 }
-
-/* Laptop widths: the quick links need the room — the brand keeps its mark only. */
-@media (min-width: 1180px) and (max-width: 1439px) {
-  .brandText {
+@media (max-width: 640px) {
+  .brandText span {
     display: none;
   }
-  .quick {
-    padding: 9px 11px;
+  .brandText {
+    padding-left: 12px;
   }
-  .bar {
-    gap: 14px;
+  .mark {
+    height: 22px;
+  }
+}
+@media (max-width: 400px) {
+  .brandText {
+    display: none;
   }
 }

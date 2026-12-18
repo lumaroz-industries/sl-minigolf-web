@@ -72,7 +72,7 @@ export function SiteHeader({ siteName, tagline, email, social }: SiteHeaderProps
             <img src="/brand/slmga-icon-dark.svg" alt="" width={84} height={28} className={styles.mark} />
             <span className={styles.brandText} aria-hidden="true">
               <b>Super Legends</b>
-              Mini Golf Association
+              <span>Mini Golf Association</span>
             </span>
           </Link>
 
@@ -82,7 +82,9 @@ export function SiteHeader({ siteName, tagline, email, social }: SiteHeaderProps
               .filter((n) => n.href !== "/")
               .map((n) => (
                 <Link key={n.href} href={n.href} className={styles.quick} aria-current={isActive(pathname, n.href) ? "page" : undefined}>
-                  {n.label}
+                  <span className={styles.quickText}>
+                    <span data-text={n.label}>{n.label}</span>
+                  </span>
                 </Link>
               ))}
           </nav>
@@ -104,6 +106,8 @@ export function SiteHeader({ siteName, tagline, email, social }: SiteHeaderProps
             </span>
           </button>
         </div>
+        {/* How far down the page you are: a green line that grows with the scroll. */}
+        <span className={styles.progress} aria-hidden="true" />
       </header>
 
       <MenuOverlay id="site-menu" open={open} onNavigate={close} pathname={pathname} tagline={tagline} email={email} social={social} />

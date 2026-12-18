@@ -1,5 +1,5 @@
 /*
- * Homepage opening — rebuilt for smoothness.
+ * Homepage opening — Legend Mode: green enter block, focus frames, expanded type.
  *
  * Rule for everything in this file: animations only change `transform` and
  * `opacity`. Gradients, text effects and shadows are painted once and then
@@ -18,7 +18,7 @@
   inset: 0;
   z-index: 1000;
   overflow: hidden;
-  background: #020403;
+  background: #030303;
   color: #fff;
   cursor: pointer;
   contain: strict;
@@ -90,9 +90,10 @@
   display: grid;
   place-items: center;
   background:
-    radial-gradient(48% 38% at 50% 44%, rgb(255 246 222 / 0.1), transparent 70%),
-    radial-gradient(90% 70% at 50% 120%, rgb(31 220 148 / 0.1), transparent 70%),
-    #030504;
+    radial-gradient(60% 46% at 50% 108%, rgb(25 240 138 / 0.16), transparent 70%),
+    linear-gradient(90deg, transparent calc(50% - 0.5px), rgb(255 255 255 / 0.05) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(0deg, transparent calc(44% - 0.5px), rgb(255 255 255 / 0.05) calc(44% - 0.5px) calc(44% + 0.5px), transparent calc(44% + 0.5px)),
+    #030303;
   transition:
     opacity 0.35s var(--ease-io),
     visibility 0.35s;
@@ -120,8 +121,7 @@
   top: -12vmin;
   width: 68vmin;
   height: 24vmin;
-  border-radius: 50%;
-  border: 1px solid rgb(243 239 230 / 0.42);
+  border: 1px solid rgb(25 240 138 / 0.55);
   opacity: 0;
   will-change: transform, opacity;
   animation: ripple 6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
@@ -173,12 +173,13 @@
   position: relative;
   margin: 0;
   padding-left: 0.42em; /* balances the trailing letter-spacing */
-  font-family: var(--font-mono);
-  font-size: clamp(0.625rem, 0.58rem + 0.2vw, 0.75rem);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem);
+  font-weight: 800;
+  font-stretch: 75%;
   letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--volt);
 }
 
 .gate .legend {
@@ -191,18 +192,17 @@
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  height: 58px;
-  padding: 0 8px 0 30px;
-  border-radius: 999px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.32em;
+  height: 62px;
+  padding: 0 9px 0 32px;
+  background: var(--volt);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  font-stretch: var(--wide);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-ink);
-  box-shadow: 0 18px 50px -18px rgb(230 196 124 / 0.55);
+  color: var(--volt-ink);
   animation: rise 0.8s var(--ease) 0.5s both;
   transition:
     transform 0.2s var(--ease),
@@ -210,48 +210,44 @@
 }
 
 .enterBtn > span:first-child {
-  padding-left: 0.32em;
+  padding-left: 0.22em;
 }
 
 /* The arrow in a gold disc. */
 .enterIcon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  width: 42px;
-  height: 42px;
-  color: var(--gold);
-  background: var(--gold-ink);
+  width: 44px;
+  height: 44px;
+  color: var(--volt);
+  background: var(--volt-ink);
   transition: transform 0.3s var(--ease);
 }
 
 .enterBtn::after {
   content: "";
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  border: 1px solid rgb(205 176 122 / 0.7);
-  will-change: transform, opacity;
-  animation: ring 2.6s ease-out 1.6s infinite;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  will-change: transform;
+  animation: btnShine 2.8s var(--ease-io) 1.6s infinite;
   pointer-events: none;
 }
 
-@keyframes ring {
-  from {
-    opacity: 0.8;
-    transform: scale(1);
+@keyframes btnShine {
+  0% {
+    transform: translateX(-120%);
   }
-  to {
-    opacity: 0;
-    transform: scale(1.18, 1.5);
+  45%,
+  100% {
+    transform: translateX(120%);
   }
 }
 
 @media (hover: hover) {
   .enterBtn:hover {
-    background: var(--gold-soft);
+    background: #ffffff;
   }
   .enterBtn:hover .enterIcon {
     transform: translateX(3px);
@@ -268,12 +264,13 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgb(243 239 230 / 0.55);
+  color: rgb(255 255 255 / 0.55);
   animation: rise 0.8s var(--ease) 0.7s both;
 }
 
@@ -304,14 +301,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
+  height: 40px;
   padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  background: rgb(10 12 12 / 0.7);
-  font-size: var(--fs-2xs);
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: rgb(3 3 3 / 0.8);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgb(255 255 255 / 0.8);
   opacity: 0;
@@ -341,7 +339,7 @@
   place-items: center;
   opacity: 0;
   overflow: hidden;
-  background: #020403;
+  background: #030303;
 }
 
 /* ----------------------------------------------------- act 1: the brand */
@@ -374,7 +372,7 @@
   width: 110vmax;
   height: 110vmax;
   margin: -55vmax 0 0 -55vmax;
-  background: radial-gradient(closest-side, rgb(0 168 107 / 0.16), rgb(227 194 122 / 0.05) 45%, transparent 75%);
+  background: radial-gradient(closest-side, rgb(25 240 138 / 0.18), rgb(25 240 138 / 0.04) 45%, transparent 75%);
   opacity: 0;
 }
 
@@ -458,7 +456,7 @@
 .rule {
   width: min(220px, 50vw);
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: var(--volt);
   transform: scaleX(0);
 }
 
@@ -477,12 +475,14 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.4em;
+  gap: 0 0.4em;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.8rem);
-  font-weight: 600;
+  font-size: clamp(1.2rem, 0.8rem + 1.7vw, 2.4rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 1;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
 .tagline span {
@@ -490,11 +490,8 @@
 }
 
 .tagline span + span {
-  font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  color: var(--gold);
+  color: var(--volt);
 }
 
 .acts[data-run] .tagline span {
@@ -595,13 +592,15 @@
   top: 50%;
   margin-top: -0.5em;
   font-family: var(--font-display);
-  font-size: clamp(5rem, 17vw, 17rem);
-  font-weight: 700;
+  font-size: clamp(5rem, 19vw, 19rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
   line-height: 1;
+  letter-spacing: -0.03em;
   white-space: nowrap;
   text-transform: uppercase;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(var(--glow) / 0.16);
+  -webkit-text-stroke: 1.5px rgb(var(--glow) / 0.2);
   opacity: 0;
 }
 
@@ -734,9 +733,10 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  font-stretch: 75%;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--mid);
@@ -744,11 +744,10 @@
 }
 
 .kicker i {
-  width: 2px;
+  width: 0.62em;
   height: 1.2em;
-  border-radius: 1px;
   background: currentColor;
-  transform: skewX(-22deg);
+  transform: skewX(-20deg);
 }
 
 .acts[data-run] .kicker {
@@ -759,10 +758,11 @@
   margin: 0;
   display: grid;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 1.2rem + 5vw, 6.25rem);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.8rem, 0.9rem + 5.6vw, 7.4rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
@@ -806,12 +806,14 @@
 }
 
 .chip {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid rgb(var(--glow) / 0.4);
-  background: rgb(var(--glow) / 0.08);
-  font-size: var(--fs-sm);
-  font-weight: 600;
+  padding: 8px 14px;
+  border: 1px solid rgb(var(--glow) / 0.45);
+  background: rgb(var(--glow) / 0.1);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--hi);
   opacity: 0;
 }
@@ -821,8 +823,9 @@
 }
 
 .handle {
+  font-family: var(--font-display);
   font-size: var(--fs-sm);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
   color: rgb(255 255 255 / 0.62);
   opacity: 0;
@@ -834,8 +837,10 @@
 
 .entering {
   margin-top: 18px;
-  font-size: var(--fs-2xs);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: 75%;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: rgb(214 236 250 / 0.6);
@@ -855,7 +860,7 @@
   width: 30vw;
   min-width: 220px;
   height: 140vh;
-  background: linear-gradient(90deg, transparent, rgb(0 168 107 / 0.9) 30%, #19d18c 50%, rgb(227 194 122 / 0.9) 70%, transparent);
+  background: linear-gradient(90deg, transparent, rgb(25 240 138 / 0.85) 22%, #19f08a 50%, rgb(25 240 138 / 0.85) 78%, transparent);
   opacity: 0;
   transform: translateX(-140vw) skewX(-22deg);
 }
@@ -945,7 +950,6 @@
 
 /* Keyboard focus: a champagne ring that follows the pill shape. */
 .enterBtn:focus-visible {
-  outline: 2px solid var(--champagne);
+  outline: 2px solid #fff;
   outline-offset: 4px;
-  border-radius: 999px;
 }

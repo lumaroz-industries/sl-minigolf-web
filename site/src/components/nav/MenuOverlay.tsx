@@ -19,8 +19,9 @@ interface MenuOverlayProps {
 }
 
 /**
- * The full menu: the site laid out as a course — every page is a hole on the
- * card, with the scorecard (contact, socials, app) beside it.
+ * The full menu: every page as a giant line of type. Hover a line and a
+ * green band wipes across it (transform only); the page you are on is green.
+ * Contact, socials and the app sit in the side column.
  */
 export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, social }: MenuOverlayProps) {
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -35,32 +36,15 @@ export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, so
 
   return (
     <div id={id} className={styles.overlay} data-open={open || undefined} inert={!open}>
-      <div className={styles.glow} aria-hidden="true" />
-      {/* The course: a putt line winding past every hole (drawn once, static). */}
-      <div className={styles.grid} aria-hidden="true">
-        <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className={styles.course}>
-          <path d="M-20 690 C 180 690 220 520 380 520 S 600 640 720 560 S 860 300 1010 330 S 1180 470 1240 240" className={styles.path} />
-          <path d="M-20 160 C 160 120 300 260 470 210 S 760 60 900 120 S 1120 200 1240 90" className={styles.path} />
-          {[
-            [380, 520],
-            [720, 560],
-            [1010, 330],
-            [470, 210],
-            [900, 120],
-          ].map(([x, y], i) => (
-            <g key={i} transform={`translate(${x} ${y})`} className={styles.cup}>
-              <circle r="15" />
-              <circle r="5" />
-            </g>
-          ))}
-        </svg>
-      </div>
+      {/* The SL mark, huge and faint, behind everything (static). */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={styles.watermark} src="/brand/slmga-icon-dark.svg" alt="" width={840} height={280} aria-hidden="true" />
 
       <div className={styles.inner}>
         <nav aria-label="Main" className={styles.nav}>
           <p className={styles.navHead} style={{ "--i": 0 } as React.CSSProperties}>
-            <span>Hole</span>
-            <span>Course · {navigation.length} holes</span>
+            <span>Menu</span>
+            <span>{navigation.length} pages</span>
           </p>
           <ol className={styles.list}>
             {navigation.map((item, i) => {
@@ -74,17 +58,20 @@ export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, so
                     aria-current={active ? "page" : undefined}
                     onClick={onNavigate}
                   >
-                    <span className={styles.meta}>
-                      <span className={styles.index} aria-hidden="true">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      {item.status === "coming-soon" && <span className={styles.soon}>Soon</span>}
+                    <span className={styles.index} aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className={styles.label} data-text={item.label}>
-                      {item.label}
+                    <span className={styles.labelClip}>
+                      <span className={styles.label}>{item.label}</span>
                     </span>
-                    <span className={styles.summary}>{item.summary}</span>
+                    {item.status === "coming-soon" && <span className={styles.soon}>Soon</span>}
                     {active && <span className={styles.here}>You are here</span>}
+                    <span className={styles.summary}>{item.summary}</span>
+                    <span className={styles.arrow} aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="22" height="22">
+                        <path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" />
+                      </svg>
+                    </span>
                   </Link>
                 </li>
               );
@@ -92,21 +79,15 @@ export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, so
           </ol>
         </nav>
 
-        <aside className={styles.aside} data-surface="paper" style={{ "--i": navigation.length + 1 } as React.CSSProperties}>
-          <p className={styles.cardHead}>
-            <span>Scorecard</span>
-            <span>SL · MGA</span>
-          </p>
+        <aside className={styles.aside} style={{ "--i": navigation.length + 1 } as React.CSSProperties}>
           <p className={styles.tagline}>
-            {tagline[0]}
-            <br />
-            <em>{tagline[1]}</em>
+            {tagline[0]} <em>{tagline[1]}</em>
           </p>
           <p className={styles.note}>Super Legends Mini Golf Association: an independent mini-golf community platform.</p>
           {email && (
             <a className={styles.email} href={`mailto:${email}`}>
               <span className={styles.emailLabel}>Write to us</span>
-              {email}
+              <span className={styles.emailAddress}>{email}</span>
             </a>
           )}
           {social.length > 0 && <SocialLinks links={social} className={styles.social} />}
