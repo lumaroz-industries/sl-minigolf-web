@@ -8,7 +8,7 @@ import { AssociationCard } from "@/components/social/AssociationCard";
 import assoc from "@/components/social/AssociationCard.module.css";
 import type { SocialPlatform } from "@/content/schema";
 import { ChannelFeature } from "@/components/social/ChannelFeature";
-import { HandleWall } from "@/components/social/HandleWall";
+import { Orbit } from "@/components/social/Orbit";
 import { ProfileCard } from "@/components/social/ProfileCard";
 import { Spotlight } from "@/components/social/Spotlight";
 import styles from "./page.module.css";
@@ -125,7 +125,11 @@ export default async function SocialMediaPage() {
   ];
 
   const platforms = [...new Set(cards.map((c) => (c.kind === "channel" ? "youtube" : c.platform)))].map((p) => PLATFORMS[p].label);
-  const wall = cards.map((c) => ({ id: c.id, name: c.name, handle: c.handle, platform: c.kind === "channel" ? ("youtube" as const) : c.platform, finish: c.kind === "profile" ? c.spotlight : undefined }));
+  const planets = cards.map((c) =>
+    c.kind === "channel"
+      ? { id: c.id, name: c.name, handle: c.handle, platform: "youtube" as const, channel: true }
+      : { id: c.id, name: c.name, handle: c.handle, platform: c.platform, finish: c.spotlight, portrait: c.portrait, whole: c.wholePhoto },
+  );
 
   return (
     <div className={styles.page}>
@@ -155,7 +159,7 @@ export default async function SocialMediaPage() {
             </p>
           )}
         </div>
-        <HandleWall items={wall} />
+        <Orbit items={planets} />
       </section>
 
       <div className={`container ${styles.cards}`}>
