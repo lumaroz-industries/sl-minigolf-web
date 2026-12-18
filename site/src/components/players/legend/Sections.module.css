@@ -289,10 +289,17 @@
 
 @media (max-width: 640px) {
   .section::after {
-    font-size: 4.4rem;
+    font-size: 3.6rem;
     top: 18px;
   }
-  .head {
-    padding-right: 76px;
+  .kicker {
+    padding-right: 84px;
   }
+  .title {
+    font-size: clamp(2rem, 0.4rem + 8.4vw, 3rem);
+  }
+}
+.title {
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
