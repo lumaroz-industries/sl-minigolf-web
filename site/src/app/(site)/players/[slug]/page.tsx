@@ -35,6 +35,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 const LEVEL_TEXT = { international: "International", national: "National · India", state: "State · Maharashtra" } as const;
 const LEVEL_ORDER = ["international", "national", "state", "district"];
 
+/** Widths (in em) of the capitals in the surname's cut (display face, Black,
+ *  125% wide, −0.05em tracking), measured in the browser. Their sum sizes the
+ *  surname so it always fits across the page: font-size = width / --em. */
+const SURNAME_EM: Record<string, number> = {
+  A: 0.956, B: 0.837, C: 0.901, D: 0.885, E: 0.77, F: 0.751, G: 0.925, H: 0.933, I: 0.732, J: 0.496, K: 0.903, L: 0.719, M: 1.124,
+  N: 0.923, O: 0.936, P: 0.814, Q: 0.936, R: 0.88, S: 0.798, T: 0.826, U: 0.877, V: 0.963, W: 1.243, X: 0.988, Y: 0.907, Z: 0.794,
+  "'": 0.184, "-": 0.377, ".": 0.246,
+};
+const surnameEm = (s: string) => [...s.toUpperCase()].reduce((t, c) => t + (SURNAME_EM[c] ?? 0.95), 0) * 1.01;
+
 export default async function PlayerPage({ params }: Params) {
   const { slug } = await params;
   const [player, content, base, top] = await Promise.all([getPlayer(slug), getPlayersPageContent(), getBaseUrl(), getTopSeven()]);
@@ -48,6 +58,14 @@ export default async function PlayerPage({ params }: Params) {
   const paragraphs = player.bio?.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) ?? [];
   const words = player.name.trim().split(/\s+/);
   const last = words.length > 1 ? words.pop() : "";
+  const cutout = player.photo && player.cutout ? { src: player.cutout.src, alt: player.photo.alt } : undefined;
+  // The surname, enormous, sized to fit across the page: behind the player's
+  // head when there's a cut-out, otherwise across the top of the hero.
+  const surname = (
+    <span className={styles.bgName} aria-hidden="true" style={{ "--em": surnameEm(last || words[0]).toFixed(3) } as React.CSSProperties}>
+      {last || words[0]}
+    </span>
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -65,15 +83,13 @@ export default async function PlayerPage({ params }: Params) {
 
       {/* ---------------------------------------------------------- hero */}
       <section className={styles.hero}>
-        {/* The surname, enormous, behind everything. */}
-        <span className={styles.bgName} aria-hidden="true">
-          {last || words[0]}
-        </span>
         <div className={`container ${styles.heroGrid}`}>
-          {/* The cut-out stands on the page itself (the surname behind it); without one, the card photo. */}
-          <figure className={styles.portrait} data-cutout={player.photo && player.cutout ? "" : undefined}>
-            {player.photo && player.cutout ? (
-              <Image src={player.cutout.src} alt={player.photo.alt} fill sizes="(max-width: 900px) 90vw, 560px" priority />
+          {!cutout && surname}
+          {/* The cut-out stands on the page itself (the surname behind its head); without one, the card photo. */}
+          <figure className={styles.portrait} data-cutout={cutout ? "" : undefined}>
+            {cutout && surname}
+            {cutout ? (
+              <Image src={cutout.src} alt={cutout.alt} fill sizes="(max-width: 900px) 90vw, 560px" priority />
             ) : player.photo ? (
               <Image src={player.photo.src} alt={player.photo.alt} fill sizes="(max-width: 900px) 90vw, 460px" priority />
             ) : (

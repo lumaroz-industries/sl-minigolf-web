@@ -1822,5 +1822,260 @@
         "height": 1200
       }
     }
+  },
+  {
+    "once": "cutout-clean-aayush-bante-1",
+    "why": "Aayush Bante: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/aayush-bante/cutout-2.webp",
+        "from": "players/aayush-bante/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/aayush-bante.json",
+    "ifEquals": {
+      "cutout.src": "/players/aayush-bante/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/aayush-bante/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-amithi-rakhade-1",
+    "why": "Amithi Rakhade: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/amithi-rakhade/cutout-2.webp",
+        "from": "players/amithi-rakhade/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/amithi-rakhade.json",
+    "ifEquals": {
+      "cutout.src": "/players/amithi-rakhade/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/amithi-rakhade/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-anushka-pullarwar-1",
+    "why": "Anushka Pullarwar: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/anushka-pullarwar/cutout-2.webp",
+        "from": "players/anushka-pullarwar/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/anushka-pullarwar.json",
+    "ifEquals": {
+      "cutout.src": "/players/anushka-pullarwar/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/anushka-pullarwar/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-dhruv-patil-1",
+    "why": "Dhruv Patil: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/dhruv-patil/cutout-2.webp",
+        "from": "players/dhruv-patil/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/dhruv-patil.json",
+    "ifEquals": {
+      "cutout.src": "/players/dhruv-patil/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/dhruv-patil/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-ishika-hanwat-1",
+    "why": "Ishika Hanwat: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/ishika-hanwat/cutout-2.webp",
+        "from": "players/ishika-hanwat/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/ishika-hanwat.json",
+    "ifEquals": {
+      "cutout.src": "/players/ishika-hanwat/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/ishika-hanwat/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-kaushik-sonwane-1",
+    "why": "Kaushik Sonwane: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/kaushik-sonwane/cutout-2.webp",
+        "from": "players/kaushik-sonwane/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/kaushik-sonwane.json",
+    "ifEquals": {
+      "cutout.src": "/players/kaushik-sonwane/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/kaushik-sonwane/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-lucky-mahendra-sain-1",
+    "why": "Lucky Mahendra Sain: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/lucky-mahendra-sain/cutout-2.webp",
+        "from": "players/lucky-mahendra-sain/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/lucky-mahendra-sain.json",
+    "ifEquals": {
+      "cutout.src": "/players/lucky-mahendra-sain/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/lucky-mahendra-sain/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-nehal-bagmar-1",
+    "why": "Nehal Bagmar: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/nehal-bagmar/cutout-2.webp",
+        "from": "players/nehal-bagmar/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/nehal-bagmar.json",
+    "ifEquals": {
+      "cutout.src": "/players/nehal-bagmar/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/nehal-bagmar/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-pranjali-surduse-1",
+    "why": "Pranjali Surduse: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/pranjali-surduse/cutout-2.webp",
+        "from": "players/pranjali-surduse/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/pranjali-surduse.json",
+    "ifEquals": {
+      "cutout.src": "/players/pranjali-surduse/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/pranjali-surduse/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-sakshi-lahane-1",
+    "why": "Sakshi Lahane: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/sakshi-lahane/cutout-2.webp",
+        "from": "players/sakshi-lahane/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/sakshi-lahane.json",
+    "ifEquals": {
+      "cutout.src": "/players/sakshi-lahane/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/sakshi-lahane/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-saurabh-pise-1",
+    "why": "Saurabh Pise: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/saurabh-pise/cutout-2.webp",
+        "from": "players/saurabh-pise/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/saurabh-pise.json",
+    "ifEquals": {
+      "cutout.src": "/players/saurabh-pise/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/saurabh-pise/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-shivani-soni-1",
+    "why": "Shivani Soni: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/shivani-soni/cutout-2.webp",
+        "from": "players/shivani-soni/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/shivani-soni.json",
+    "ifEquals": {
+      "cutout.src": "/players/shivani-soni/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/shivani-soni/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-sofid-shaikh-1",
+    "why": "Sofid Shaikh: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/sofid-shaikh/cutout-2.webp",
+        "from": "players/sofid-shaikh/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/sofid-shaikh.json",
+    "ifEquals": {
+      "cutout.src": "/players/sofid-shaikh/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/sofid-shaikh/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-suyash-lahane-1",
+    "why": "Suyash Lahane: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/suyash-lahane/cutout-2.webp",
+        "from": "players/suyash-lahane/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/suyash-lahane.json",
+    "ifEquals": {
+      "cutout.src": "/players/suyash-lahane/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/suyash-lahane/cutout-2.webp"
+    }
+  },
+  {
+    "once": "cutout-clean-swayam-khadke-1",
+    "why": "Swayam Khadke: cut-out without the green studio light",
+    "create": [
+      {
+        "path": "public/players/swayam-khadke/cutout-2.webp",
+        "from": "players/swayam-khadke/cutout-2.webp"
+      }
+    ],
+    "path": "src/content/sources/local/players/swayam-khadke.json",
+    "ifEquals": {
+      "cutout.src": "/players/swayam-khadke/cutout.webp"
+    },
+    "set": {
+      "cutout.src": "/players/swayam-khadke/cutout-2.webp"
+    }
   }
 ]
