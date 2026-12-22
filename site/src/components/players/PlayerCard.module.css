@@ -156,26 +156,6 @@
   text-transform: uppercase;
 }
 
-/* The level running down the left edge. */
-.side {
-  position: absolute;
-  z-index: 3;
-  left: 10px;
-  top: 64px;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  white-space: nowrap;
-  font-family: var(--font-display);
-  font-size: calc(var(--w) * 0.034);
-  font-weight: 900;
-  font-stretch: 75%;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: rgb(var(--m) / 0.75);
-  max-height: 44%;
-  overflow: hidden;
-}
-
 /* National: the tricolour along the top of the plate. */
 .tricolour {
   position: absolute;

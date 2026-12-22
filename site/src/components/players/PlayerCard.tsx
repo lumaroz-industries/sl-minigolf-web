@@ -42,8 +42,8 @@ const MEDALS: Array<{ kind: MedalKind; label: string }> = [
 /**
  * Legend card (Top 7): a tall black card with cut corners and a metal edge in
  * the player's level colour — green State, saffron National (with the
- * tricolour), ice International. The photo fills the top, the level runs
- * down the side, the name is set big on the plate with the three medal
+ * tricolour), ice International. The photo fills the top, the level is the
+ * short tag at the top right, the name is set big on the plate with the three medal
  * counts and the designer's credit line. The card in front gets a running
  * light round its edge (rotated with transform, so the compositor does the
  * work). Cards without an announced player show the SL mark and "Reveal soon".
@@ -78,10 +78,6 @@ export function PlayerCard({ player, revealLabel, large = false, priority = fals
             <span className={styles.photoFade} aria-hidden="true" />
           </div>
 
-          {/* The level, running down the side of the card. */}
-          <span className={styles.side} aria-hidden="true">
-            {TIERS[tier].name} · {TIERS[tier].name} · {TIERS[tier].name}
-          </span>
           {tier === "national" && <span className={styles.tricolour} aria-hidden="true" />}
 
           <div className={styles.top} aria-hidden="true">
