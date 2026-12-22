@@ -2,10 +2,14 @@ name: Export players data
 
 # Started by hand only. Copies the players' content out of the content store
 # (every player's record, the Top 7 line-up, the sections and districts, and
-# the players' photos) as a private download that GitHub deletes after a day.
+# the players' photos) as one archive on a temporary, private release of this
+# (private) repository, to be downloaded and then deleted.
 # Read-only: nothing on the website or in the store changes.
 on:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   export:
@@ -28,10 +32,9 @@ jobs:
         run: node scripts/wrangler-config.mjs
       - name: Pull content
         run: node scripts/pull-content.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: players-data
-          path: |
-            site/src/content/sources/local/
-            site/public/players/
-          retention-days: 1
+      - name: Package
+        run: tar -czf players-data.tgz site/src/content/sources/local site/public/players
+      - name: Hand over (temporary private release; delete it after downloading)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "players-data-${{ github.run_id }}" players-data.tgz --prerelease --title "Players data export (temporary)" --notes "Private and temporary: delete after downloading."
