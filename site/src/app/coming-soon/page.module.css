@@ -1,0 +1,45 @@
+/* Coming soon: the SL logo and the words, centred on the dark page. */
+.page {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  overflow: hidden;
+  background: var(--bg, #030303);
+  isolation: isolate;
+}
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(46% 36% at 50% 46%, color-mix(in srgb, var(--volt) 16%, transparent), transparent 72%),
+    radial-gradient(80% 40% at 50% 0%, color-mix(in srgb, var(--volt) 7%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.inner {
+  display: grid;
+  justify-items: center;
+  gap: clamp(28px, 5vw, 56px);
+  text-align: center;
+}
+.logo {
+  width: min(78vw, 560px);
+  height: auto;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 1rem + 9vw, 9rem);
+  font-weight: 900;
+  font-stretch: var(--wide);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--fg, #fff);
+}
+.title span {
+  font-style: italic;
+  color: var(--volt);
+}

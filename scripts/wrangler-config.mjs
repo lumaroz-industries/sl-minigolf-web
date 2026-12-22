@@ -15,16 +15,22 @@ if (!sub.result?.subdomain) {
   if (!made.success) { console.error("workers.dev subdomain:", JSON.stringify(made.errors)); process.exit(1); }
   console.log("workers.dev subdomain:", made.result.subdomain);
 } else console.log("workers.dev subdomain:", sub.result.subdomain);
+// Close the website: every public page shows the one "Coming soon" page and
+// nothing else, while the admin, its API, the app download and the files the
+// admin uses keep working (worker/src/coming-soon.ts). Nothing is removed.
+// Set to false to open the website again.
+const COMING_SOON = true;
 const config = {
   $schema: "node_modules/wrangler/config-schema.json",
   name: NAME,
   main: "src/index.ts",
   compatibility_date: "2026-11-01",
   compatibility_flags: ["nodejs_compat"],
-  // The built site (site/out). The Worker runs first only for the API and downloads;
-  // other paths reach it only when no static file matched.
-  assets: { directory: process.env.ASSETS_DIR || "../site/out", binding: "ASSETS", run_worker_first: ["/api/*", "/download", "/download/*"] },
-  vars: { GITHUB_REPO: process.env.GITHUB_REPOSITORY || "lumaroz-industries/sl-minigolf-web" },
+  // The built site (site/out). The Worker runs first only for the API and downloads
+  // (for every path while the website is closed); other paths reach it only when
+  // no static file matched.
+  assets: { directory: process.env.ASSETS_DIR || "../site/out", binding: "ASSETS", run_worker_first: COMING_SOON ? true : ["/api/*", "/download", "/download/*"] },
+  vars: { GITHUB_REPO: process.env.GITHUB_REPOSITORY || "lumaroz-industries/sl-minigolf-web", COMING_SOON: COMING_SOON ? "1" : "0" },
   d1_databases: [{ binding: "DB", database_name: DB, database_id: db.uuid, migrations_dir: "migrations" }],
   workers_dev: true,
   observability: { enabled: true },
