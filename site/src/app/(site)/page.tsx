@@ -1,4 +1,5 @@
 import { getHomeContent, getPeopleByIds, getPeopleInstagram, getPeopleStyle, getSiteSettings } from "@/content/repository";
+import { isLive } from "@/config/navigation";
 import { Journey } from "@/sections/home/journey/Journey";
 import { PeopleSection } from "@/sections/home/PeopleSection";
 import { BallHero } from "@/sections/home/ball/BallHero";
@@ -30,7 +31,8 @@ export default async function HomePage() {
     return (
       <>
         <BallHero hero={home.hero} intro={home.intro} visionMission={home.visionMission} community={home.community} />
-        <Atlas />
+        {/* The "At a glance" numbers are about the players: hidden while the Players section is. */}
+        {isLive("/players") && <Atlas />}
         {peopleSection}
       </>
     );
