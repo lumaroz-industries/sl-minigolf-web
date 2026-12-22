@@ -2077,5 +2077,21 @@
     "set": {
       "cutout.src": "/players/swayam-khadke/cutout-2.webp"
     }
+  },
+  {
+    "once": "district-latur-1",
+    "why": "Add Latur to Players by district",
+    "path": "src/content/sources/local/districts.json",
+    "addToListBy": {
+      "districts": {
+        "key": "slug",
+        "items": [
+          {
+            "slug": "latur",
+            "name": "Latur"
+          }
+        ]
+      }
+    }
   }
 ]
