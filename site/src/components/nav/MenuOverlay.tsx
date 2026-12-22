@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { isActive, navigation } from "@/config/navigation";
+import { isActive, visibleNavigation } from "@/config/navigation";
 import type { SocialLink } from "@/content/schema";
 import { AppDownload } from "@/components/ui/AppDownload";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -44,10 +44,10 @@ export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, so
         <nav aria-label="Main" className={styles.nav}>
           <p className={styles.navHead} style={{ "--i": 0 } as React.CSSProperties}>
             <span>Menu</span>
-            <span>{navigation.length} pages</span>
+            <span>{visibleNavigation.length} pages</span>
           </p>
           <ol className={styles.list}>
-            {navigation.map((item, i) => {
+            {visibleNavigation.map((item, i) => {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href} className={styles.item} style={{ "--i": i + 1 } as React.CSSProperties}>
@@ -79,7 +79,7 @@ export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, so
           </ol>
         </nav>
 
-        <aside className={styles.aside} style={{ "--i": navigation.length + 1 } as React.CSSProperties}>
+        <aside className={styles.aside} style={{ "--i": visibleNavigation.length + 1 } as React.CSSProperties}>
           <p className={styles.tagline}>
             {tagline[0]} <em>{tagline[1]}</em>
           </p>

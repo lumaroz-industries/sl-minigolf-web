@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { navigation } from "@/config/navigation";
+import { isLive, navigation } from "@/config/navigation";
 import { getAlbums, getArticles, getDistrictsContent, getPlayers, getUpdates } from "@/content/repository";
 import { getBaseUrl } from "@/lib/site-url";
 
@@ -32,5 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   const people: MetadataRoute.Sitemap = players.map((p) => ({ url: new URL(`/players/${p.slug}`, base).toString(), changeFrequency: "monthly", priority: 0.6 }));
   const places: MetadataRoute.Sitemap = districts.districts.map((x) => ({ url: new URL(`/players/districts/${x.slug}`, base).toString(), changeFrequency: "monthly", priority: 0.6 }));
-  return [...pages, ...places, ...people, ...posts, ...news, ...galleries];
+  const playersShown = isLive("/players");
+  return [...pages, ...(playersShown ? [...places, ...people] : []), ...posts, ...news, ...galleries];
 }

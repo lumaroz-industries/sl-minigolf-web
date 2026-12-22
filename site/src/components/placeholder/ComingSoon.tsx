@@ -13,7 +13,7 @@ export function ComingSoon({ item }: { item: NavItem }) {
           {item.label}
         </h1>
         <p className={styles.summary}>{item.summary}</p>
-        <p className={styles.note}>This page is being built. Check back soon.</p>
+        <p className={styles.note}>{item.status === "hidden" ? "This page will be back soon." : "This page is being built. Check back soon."}</p>
         <Link href="/" className={styles.back}>
           <span aria-hidden="true">←</span> Back to home
         </Link>

@@ -222,3 +222,11 @@
     font-size: clamp(2.4rem, 1rem + 7vw, 3.6rem);
   }
 }
+
+/* A row whose section is hidden: the number stays, no link, no arrow. */
+.stat[data-static] {
+  cursor: default;
+}
+.stat[data-static] .statGo {
+  display: none;
+}

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { SocialLink } from "@/content/schema";
 import { AppDownload } from "@/components/ui/AppDownload";
 import { MenuOverlay } from "./MenuOverlay";
-import { isActive, navigation } from "@/config/navigation";
+import { isActive, visibleNavigation } from "@/config/navigation";
 import styles from "./SiteHeader.module.css";
 
 interface SiteHeaderProps {
@@ -78,7 +78,7 @@ export function SiteHeader({ siteName, tagline, email, social }: SiteHeaderProps
 
           {/* Quick links on wide screens; the full menu stays one tap away. */}
           <nav className={styles.links} aria-label="Quick links">
-            {navigation
+            {visibleNavigation
               .filter((n) => n.href !== "/")
               .map((n) => (
                 <Link key={n.href} href={n.href} className={styles.quick} aria-current={isActive(pathname, n.href) ? "page" : undefined}>

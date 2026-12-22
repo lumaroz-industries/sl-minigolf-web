@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { findNavItem } from "@/config/navigation";
+import { ComingSoon } from "@/components/placeholder/ComingSoon";
 import { getDistrictsContent, getPlayers, getPlayersPageContent, getSectionPlayers, getTopSeven, sameDistrict } from "@/content/repository";
 import { playerSections, type PlayerSection } from "@/content/schema";
 
@@ -21,6 +22,8 @@ export const metadata: Metadata = {
   title: item.label,
   description: item.summary,
   alternates: { canonical: "/players" },
+  // Hidden for now: kept out of search results until it's shown again.
+  ...(item.status === "live" ? {} : { robots: { index: false, follow: false } }),
 };
 
 /** Wraps a trailing number in the heading (e.g. "Top 7") for the foil treatment. */
@@ -36,6 +39,8 @@ function Heading({ text }: { text: string }) {
 }
 
 export default async function PlayersPage() {
+  // Hidden (or not ready): the placeholder instead of the page; nothing is removed.
+  if (item.status !== "live") return <ComingSoon item={item} />;
   const [content, top, players, districts, ...sectionLists] = await Promise.all([getPlayersPageContent(), getTopSeven(), getPlayers(), getDistrictsContent(), ...SHOWN.map((s) => getSectionPlayers(s))]);
   const topSlugs = new Set(top.map((t) => t.slug));
   const card = (p: (typeof players)[number], photo = p.photo?.src): LegendPlayer => ({

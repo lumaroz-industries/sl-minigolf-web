@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ImageAsset } from "@/content/schema";
 import type { Metadata } from "next";
-import { findNavItem } from "@/config/navigation";
+import { findNavItem, isLive } from "@/config/navigation";
 import { PLATFORMS, deriveHandle } from "@/config/social-platforms";
 import { getActiveSocialLinks, getDistrictsContent, getPeople, getSiteSettings, getSocialPageContent, sameDistrict } from "@/content/repository";
 import { AssociationCard } from "@/components/social/AssociationCard";
@@ -68,7 +68,7 @@ export default async function SocialMediaPage() {
   const [content, site, official, people, districts] = await Promise.all([getSocialPageContent(), getSiteSettings(), getActiveSocialLinks(), getPeople(), getDistrictsContent()]);
   const districtHref = (place?: string) => {
     const d = districts.districts.find((x) => sameDistrict(x.name, place));
-    return d ? `/players/districts/${d.slug}` : undefined;
+    return d && isLive("/players") ? `/players/districts/${d.slug}` : undefined;
   };
   const person = (id?: string) => {
     if (!id) return undefined;

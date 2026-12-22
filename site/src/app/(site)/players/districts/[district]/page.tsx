@@ -1,4 +1,6 @@
 import { atLeastOne } from "@/lib/static-params";
+import { findNavItem, isLive } from "@/config/navigation";
+import { ComingSoon } from "@/components/placeholder/ComingSoon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,6 +19,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ district: string }> }): Promise<Metadata> {
+  if (!isLive("/players")) return { title: "Players", robots: { index: false, follow: false } };
   const district = await getDistrict((await params).district);
   if (!district) return {};
   return {
@@ -28,6 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ district:
 
 /** A district's page: its main official, then all its players (small cards, filtered by level). */
 export default async function DistrictPage({ params }: { params: Promise<{ district: string }> }) {
+  // The Players section is hidden for now: the placeholder, not the district page.
+  if (!isLive("/players")) return <ComingSoon item={findNavItem("/players")} />;
   const district = await getDistrict((await params).district);
   if (!district) notFound();
   const [officials, players, officialsPage, social] = await Promise.all([getDistrictOfficials(district.slug), getDistrictPlayers(district), getOfficialsPageContent(), getSocialPageContent()]);

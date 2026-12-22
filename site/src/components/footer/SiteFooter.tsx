@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navigation } from "@/config/navigation";
+import { visibleNavigation } from "@/config/navigation";
 import { getActiveSocialLinks, getPeopleByIds, getPeopleInstagram, getSiteSettings } from "@/content/repository";
 import { AppDownload } from "@/components/ui/AppDownload";
 import { InstagramHandle } from "@/components/ui/InstagramHandle";
@@ -55,7 +55,7 @@ export async function SiteFooter() {
         <nav className={styles.col} aria-label="Footer">
           <h2 className={styles.heading}>Navigate</h2>
           <ol className={styles.links}>
-            {navigation.map((item, i) => (
+            {visibleNavigation.map((item, i) => (
               <li key={item.href}>
                 <Link href={item.href} className={styles.link}>
                   <span className={styles.linkNo} aria-hidden="true">

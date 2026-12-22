@@ -1,4 +1,6 @@
 import { atLeastOne } from "@/lib/static-params";
+import { findNavItem, isLive } from "@/config/navigation";
+import { ComingSoon } from "@/components/placeholder/ComingSoon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,6 +22,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  if (!isLive("/players")) return { title: "Players", robots: { index: false, follow: false } };
   const [player, top, content] = await Promise.all([getPlayer((await params).slug), getTopSeven(), getPlayersPageContent()]);
   if (!player) return {};
   const inTop = top.some((t) => t.slug === player.slug);
@@ -46,6 +49,8 @@ const SURNAME_EM: Record<string, number> = {
 const surnameEm = (s: string) => [...s.toUpperCase()].reduce((t, c) => t + (SURNAME_EM[c] ?? 0.95), 0) * 1.01;
 
 export default async function PlayerPage({ params }: Params) {
+  // The Players section is hidden for now: the placeholder, not the profile.
+  if (!isLive("/players")) return <ComingSoon item={findNavItem("/players")} />;
   const { slug } = await params;
   const [player, content, base, top] = await Promise.all([getPlayer(slug), getPlayersPageContent(), getBaseUrl(), getTopSeven()]);
   if (!player) notFound();

@@ -1,8 +1,22 @@
 import Link from "next/link";
+import { isLive } from "@/config/navigation";
 import { getDistrictsContent, getOfficialsPageContent, getPlayers, getSectionPlayers } from "@/content/repository";
 import { medalTotals, totalMedals } from "@/lib/players";
 import { CountUp } from "@/components/ui/CountUp";
 import s from "./Atlas.module.css";
+
+/** One scorecard row: a link into its section, or a plain row while that section is hidden. */
+function Tile({ href, children, ...rest }: { href: string; children: React.ReactNode; className?: string; "data-gold"?: true }) {
+  return isLive(href.split(/[?#]/)[0]) ? (
+    <Link href={href} {...rest}>
+      {children}
+    </Link>
+  ) : (
+    <div {...rest} data-static="">
+      {children}
+    </div>
+  );
+}
 
 const TICKER = ["Super Legends", "Mini Golf Association", "Maharashtra", "India", "Beyond the green", "Beyond boundaries"];
 
@@ -62,7 +76,7 @@ export async function Atlas() {
           <ol className={s.board}>
             {stats.map((x, i) => (
               <li key={x.label} className={s.row}>
-                <Link href={x.href} className={s.stat} data-gold={x.gold || undefined}>
+                <Tile href={x.href} className={s.stat} data-gold={x.gold || undefined}>
                   <span className={s.statHole}>{String(i + 1).padStart(2, "0")}</span>
                   <span className={s.statText}>
                     <span className={s.statLabel}>{x.label}</span>
@@ -74,7 +88,7 @@ export async function Atlas() {
                       <path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" />
                     </svg>
                   </span>
-                </Link>
+                </Tile>
               </li>
             ))}
           </ol>
