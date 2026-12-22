@@ -7,6 +7,12 @@ name: Export players data
 # Read-only: nothing on the website or in the store changes.
 on:
   workflow_dispatch:
+    inputs:
+      action:
+        description: "export = make a new download; clean = only delete earlier downloads"
+        type: choice
+        options: [export, clean]
+        default: export
 
 permissions:
   contents: write
@@ -21,20 +27,34 @@ jobs:
       WRANGLER_SEND_METRICS: "false"
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Earlier downloads go first, every time (they are meant to be temporary).
+      - name: Delete earlier downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for t in $(gh release list --limit 100 --json tagName --jq '.[].tagName' | grep '^players-data-' || true); do
+            gh release delete "$t" --cleanup-tag -y && echo "deleted $t"
+          done
+      - if: ${{ inputs.action != 'clean' }}
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: worker/package-lock.json
-      - run: npm ci --no-audit --no-fund
+      - if: ${{ inputs.action != 'clean' }}
+        run: npm ci --no-audit --no-fund
         working-directory: worker
-      - name: Database and config
+      - if: ${{ inputs.action != 'clean' }}
+        name: Database and config
         run: node scripts/wrangler-config.mjs
-      - name: Pull content
+      - if: ${{ inputs.action != 'clean' }}
+        name: Pull content
         run: node scripts/pull-content.mjs
-      - name: Package
+      - if: ${{ inputs.action != 'clean' }}
+        name: Package
         run: tar -czf players-data.tgz site/src/content/sources/local site/public/players
-      - name: Hand over (temporary private release; delete it after downloading)
+      - if: ${{ inputs.action != 'clean' }}
+        name: Hand over (temporary private release; delete it after downloading)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
