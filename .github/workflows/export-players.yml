@@ -37,4 +37,5 @@ jobs:
       - name: Hand over (temporary private release; delete it after downloading)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "players-data-${{ github.run_id }}" players-data.tgz --prerelease --title "Players data export (temporary)" --notes "Private and temporary: delete after downloading."
+        run: |
+          gh release create "players-data-${{ github.run_id }}" players-data.tgz --prerelease --title "Players data export (temporary)" --notes "Private and temporary - delete after downloading."
