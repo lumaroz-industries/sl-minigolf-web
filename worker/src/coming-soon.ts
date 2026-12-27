@@ -3,12 +3,12 @@
  * scripts/wrangler-config.mjs). While it is, every public page answers with
  * the one "Coming soon" page, and the files Next uses to move between pages
  * (and the sitemap) are not served, so nothing of the website shows. The
- * admin, the API, the app download and plain files (images, fonts, scripts,
- * which the admin uses and nothing links to) work as usual. Nothing is removed.
+ * admin, API, app download, Android Digital Asset Links and plain files
+ * (images, fonts, scripts) work as usual. Nothing is removed.
  */
 export type ClosedRoute = "open" | "page" | "hidden";
 
-const OPEN = /^\/(?:admin(?:\/|$)|api\/|download(?:\/|$)|_next\/|brand\/|coming-soon(?:\/|$)|favicon\.ico$|icon\.svg$|apple-icon\.png$|manifest\.webmanifest$|robots\.txt$)/;
+const OPEN = /^\/(?:admin(?:\/|$)|api\/|download(?:\/|$)|_next\/|brand\/|coming-soon(?:\/|$)|favicon\.ico$|icon\.svg$|apple-icon\.png$|manifest\.webmanifest$|robots\.txt$|\.well-known\/assetlinks\.json$)/;
 
 export function closedRoute(path: string): ClosedRoute {
   if (OPEN.test(path)) return "open";

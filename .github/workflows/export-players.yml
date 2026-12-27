@@ -27,6 +27,19 @@ jobs:
       WRANGLER_SEND_METRICS: "false"
     steps:
       - uses: actions/checkout@v4
+      # Repository visibility changed after this workflow was written. Never
+      # create an archive release in a public repository, even temporarily.
+      - name: Require private repository for export
+        if: ${{ inputs.action != 'clean' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          private=$(gh api "repos/$GH_REPO" --jq .private)
+          if [ "$private" != "true" ]; then
+            echo "::error::Private CMS export is blocked on a public repository. Use a verified private repository or a secure Cloudflare backup."
+            exit 1
+          fi
       # Earlier downloads go first, every time (they are meant to be temporary).
       - name: Delete earlier downloads
         env:
