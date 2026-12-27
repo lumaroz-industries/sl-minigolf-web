@@ -533,3 +533,9 @@ a.lbAlbum:hover {
     animation: none;
   }
 }
+
+/* Photo wall, albums and lightbox retain their existing functions. */
+.albumCard { border-radius: 6px; clip-path: none; overflow: hidden; }
+.albumTitle { line-height: 1.15; }
+.filter { min-height: 44px; border-radius: 4px; }
+.lbBtn, .lbNav { min-width: 44px; min-height: 44px; }

@@ -10,7 +10,7 @@ import t from "./ContactSwitch.module.css";
  * that form directly (used by the bio link page and shared links).
  */
 export function ContactSwitch({ header, business, join }: { header: React.ReactNode; business: React.ReactNode; join: React.ReactNode }) {
-  const [tab, setTab] = useState<"business" | "join" | null>(null);
+  const [tab, setTab] = useState<"business" | "join">("business");
   const panel = useRef<HTMLDivElement>(null);
   const choose = (v: "business" | "join") => {
     setTab(v);
@@ -28,8 +28,8 @@ export function ContactSwitch({ header, business, join }: { header: React.ReactN
   }, []);
   return (
     <>
-      <div className={t.top}>
-        {header}
+      {header}
+      <div className={t.workspace}>
         <div className={t.choices} role="group" aria-label="What would you like to do?">
           <button type="button" aria-pressed={tab === "business"} className={t.choice} onClick={() => choose("business")}>
             <span className={t.icon} aria-hidden="true">
@@ -63,10 +63,10 @@ export function ContactSwitch({ header, business, join }: { header: React.ReactN
             </span>
           </button>
         </div>
-      </div>
       <div ref={panel} className={t.panel} data-open={tab ? "" : undefined}>
         {tab === "business" && business}
         {tab === "join" && join}
+      </div>
       </div>
     </>
   );

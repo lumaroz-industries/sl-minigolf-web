@@ -325,3 +325,11 @@
     animation: none;
   }
 }
+
+/* Retain the Top Seven foil effect and original lineup interaction. */
+.card:not([data-card="national"]):not([data-card="international"]) {
+  --m: 101 213 166;
+  --hi: #b3f0cf;
+  --tag-ink: #08251b;
+}
+.last { line-height: 1.02; font-stretch: 108%; }

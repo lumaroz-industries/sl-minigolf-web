@@ -15,6 +15,7 @@ import { initialsOf, medalTotals } from "@/lib/players";
 import d from "@/components/players/District.module.css";
 
 export async function generateStaticParams() {
+  if (!isLive("/players")) return atLeastOne("district", []);
   return atLeastOne("district", (await getDistrictsContent()).districts.map((x) => x.slug));
 }
 

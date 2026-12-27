@@ -48,7 +48,9 @@
 .featureCover {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  min-width: 0;
+  width: 100%;
+  min-height: clamp(260px, 32vw, 510px);
   overflow: hidden;
   background: #000;
 }
@@ -57,10 +59,12 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 1.1s var(--ease-out);
 }
 .featureText {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -69,6 +73,7 @@
   border-left: 1px solid var(--line-strong);
 }
 @media (max-width: 900px) {
+  .featureCover { aspect-ratio: 16 / 10; min-height: 0; }
   .featureText {
     border-left: 0;
     border-top: 1px solid var(--line-strong);
@@ -228,3 +233,26 @@
     order: -1;
   }
 }
+
+/* The feature retains its real editorial cover and article metadata. */
+.feature { border-radius: 8px; overflow: hidden; }
+.featureTitle, .rowTitle { font-weight: 800; line-height: 1.12; }
+.featureExcerpt, .rowExcerpt { line-height: 1.65; }
+.rowCover { border-radius: 5px; overflow: hidden; }
+
+.feature {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid #2e6741;border-bottom:4px solid #20ff83;background:#07140c;overflow:hidden;}
+.featureCover {min-height:clamp(290px,34vw,520px)}
+.featureCover > * {object-fit:cover}
+.featureText {border-left:1px solid #2e6741;gap:18px;padding:clamp(24px,3.7vw,56px);}
+.featureTitle {font-size:clamp(1.85rem,3.1vw,4.2rem);line-height:.98;letter-spacing:-.04em;color:#fff}
+.featureExcerpt {color:#d4e9da}
+.meta {color:#b7c9bc}
+.meta b {background:#20ff83;color:#001408;border-radius:0;}
+.read {clip-path:none;background:#20ff83;color:#001408}
+.row {display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid #28553a;background:#080e09;min-width:0;overflow:hidden;height:100%;}
+.rowCover {order:-1;border:0;border-bottom:3px solid #20ff83;aspect-ratio:16/10}
+.rowText {padding:22px;gap:13px;min-width:0}
+.rowTitle {font-size:clamp(1.4rem,2.1vw,2.15rem);line-height:1.04;color:#fff;font-weight:850;letter-spacing:-.035em;overflow-wrap:anywhere}
+.rowExcerpt {font-size:.96rem;color:#c2d3c7;-webkit-line-clamp:3}
+.row:hover,.row:focus-visible {border-color:#20ff83}
+@media(max-width:850px){.feature{grid-template-columns:1fr}.featureCover{min-height:0;aspect-ratio:16/10}.featureText{border-left:0;border-top:1px solid #2e6741}}

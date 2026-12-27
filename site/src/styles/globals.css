@@ -381,3 +381,48 @@ main:focus {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Public Mark II typography and interaction foundation. Admin stays unchanged. */
+body:has(#main-content)::before {
+  background: none;
+  border-inline-color: var(--pitch-line);
+}
+body:has(#main-content) :is(h1, h2, h3, h4) {
+  letter-spacing: -0.035em;
+}
+body:has(#main-content) .btn {
+  clip-path: none;
+  border-radius: var(--radius);
+  min-height: 48px;
+  font-stretch: 100%;
+  letter-spacing: 0.045em;
+}
+body:has(#main-content) .btn-ball {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+body:has(#main-content) .btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#main-content) .btn::before,
+  body:has(#main-content) .btn-ball {
+    transition: none;
+  }
+  body:has(#main-content) .page-enter {
+    animation: none;
+  }
+}
+
+/* Night Circuit editorial foundations. Preserve the opening sequence's own
+   animation and WebGL scene; only the site's chrome and typography are shared. */
+:root:has(#main-content) body {background:#020403;color:#fff}
+:root:has(#main-content) body::before {display:none}
+:root:has(#main-content) .kicker {color:#20ff83;font-size:12px;letter-spacing:.14em}
+:root:has(#main-content) .kicker::before {transform:none;width:5px;height:14px;background:#20ff83}
+:root:has(#main-content) h1,:root:has(#main-content) h2 {letter-spacing:-.048em}
+:root:has(#main-content) a:focus-visible,:root:has(#main-content) button:focus-visible {outline-color:#20ff83}
+:root:has(#main-content) .btn {clip-path:none;border-radius:2px}
+:root:has(#main-content) .btn-primary {background:#20ff83;color:#001408}

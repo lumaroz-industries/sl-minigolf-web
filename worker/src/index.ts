@@ -15,6 +15,7 @@ export interface Env {
   ASSETS: Fetcher;
   /** "1" while the website is closed: every public page shows "Coming soon" (see coming-soon.ts). */
   COMING_SOON?: string;
+  PLAYERS_PUBLIC?: string;
   /** Optional: a GitHub token that may start the deploy workflow (rebuild on publish). */
   GITHUB_TOKEN?: string;
   GITHUB_REPO?: string;

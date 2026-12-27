@@ -77,3 +77,17 @@
 .emptyLinks a:hover {
   color: var(--accent);
 }
+
+
+/* Mark III: a full-bleed editorial masthead with a sports-news character. */
+.page {background:#020403}
+.masthead {position:relative;isolation:isolate;min-height:clamp(228px,29vw,380px);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.7fr);align-items:center;gap:clamp(22px,4vw,70px);border:1px solid #245a38;border-bottom:4px solid #20ff83;background:linear-gradient(115deg,#05180e,#07150d 58%,#020403);padding:clamp(25px,4.3vw,60px);overflow:hidden;margin-bottom:26px}
+.masthead::after {content:"";position:absolute;z-index:-1;right:-20%;top:-80%;width:65%;aspect-ratio:1;border:1px solid #1f492b;border-radius:50%;box-shadow:0 0 0 55px #15331f60,0 0 0 110px #18382340;pointer-events:none}
+.title {font-size:clamp(3.5rem,7.5vw,9rem);line-height:.85;text-transform:uppercase;letter-spacing:-.075em;color:#fff}
+.header {gap:18px}
+.intro {font-size:clamp(1rem,1.35vw,1.18rem);color:#deede2;line-height:1.55}
+.mastSide {gap:24px;border-left:1px solid #2c683f;padding-left:clamp(15px,3vw,40px)}
+.featureWrap {margin-top:14px}
+.body {margin-top:clamp(32px,5vw,72px)}
+@media(max-width:750px){.masthead{grid-template-columns:1fr;min-height:220px}.title{font-size:clamp(2.9rem,11vw,5rem)}.mastSide{padding-left:0;border-left:0;border-top:1px solid #245a38;padding-top:20px}}
+@media(max-width:750px){.title{font-size:clamp(2.35rem,9vw,4.8rem);overflow-wrap:anywhere}.header{min-width:0}}

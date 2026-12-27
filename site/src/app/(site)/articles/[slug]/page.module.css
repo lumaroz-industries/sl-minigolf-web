@@ -407,3 +407,14 @@
 .body.body :global(blockquote) {
   padding: 0.55em 0.9em 0.55em 1.6em;
 }
+
+
+/* A dark reading room, deliberately distinct from a light magazine. */
+.hero {background:radial-gradient(ellipse at 40% 0%,#07391d,#020403 65%);border-bottom:1px solid #214d31}
+.heroInner {max-width:calc(1320px + 2 * var(--gutter));gap:24px}
+.title {max-width:20ch;line-height:.99;font-size:clamp(2rem,1rem + 4.8vw,6rem);color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.excerpt {color:#d8e6da}
+.body {padding:clamp(22px,3.2vw,44px);background:#070d09;border:1px solid #25543a;border-top:3px solid #20ff83;line-height:1.75;overflow-wrap:anywhere;color:#edf5ee}
+.body :global(pre) {background:#010402;color:#e0f7e8}
+.body :global(blockquote) {background:#061b0e;border-color:#285e3a;border-left-color:#20ff83}
+.body :global(a) {color:#20ff83}

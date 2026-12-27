@@ -1,232 +1,132 @@
-/*
- * At a glance — the association's numbers as a leaderboard on black: one row
- * per number, the number huge on the right; hover wipes the row green.
- * Above it, the name runs past in giant type like a stadium board.
- */
+/* Data-driven association scorecard. Directory visibility still controls this section. */
 .atlas {
-  position: relative;
+  background: #101a17;
+  color: #f4f1eb;
+  border-top: 1px solid #284238;
 }
-
-/* ------------------------------------------------------------- ticker */
-.ticker {
-  padding-block: clamp(18px, 2.4vw, 34px);
-  border-block: 1px solid var(--line-strong);
-  background: var(--ink-1);
-}
-.ticker :global(.ticker-track) {
-  --ticker-dur: 60s;
-}
-.tickerRun {
-  display: flex;
-  flex: none;
-}
-.tickerItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding-right: 0.5em;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 1rem + 5.4vw, 7rem);
-  font-weight: 900;
-  font-stretch: var(--wide);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.tickerItem[data-alt] {
-  font-style: italic;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--volt);
-}
-.tickerStar {
-  font-style: normal;
-  font-size: 0.4em;
-  color: var(--volt);
-  -webkit-text-stroke: 0;
-}
-
-/* ------------------------------------------------------------ numbers */
 .numbers {
-  position: relative;
-  padding-block: var(--section-y);
+  padding-block: clamp(64px, 7vw, 112px);
 }
-/* A green light pool behind the title (static). */
-.numbers::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 70%;
-  background: radial-gradient(60% 60% at 20% 0%, rgb(25 240 138 / 0.12), transparent 70%);
-  pointer-events: none;
-}
-
 .head {
-  position: relative;
   display: grid;
-  justify-items: start;
-  gap: 18px;
-  margin-bottom: clamp(34px, 4.6vw, 64px);
+  gap: 14px;
+  max-width: 66ch;
+  margin-bottom: clamp(24px, 4vw, 48px);
 }
 .title {
-  font-size: var(--fs-mega);
-  font-weight: 900;
-  font-stretch: var(--wide);
-  line-height: 0.82;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-}
-.title em {
-  display: block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 3vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -.045em;
+  text-wrap: balance;
 }
 .lede {
-  max-width: 44ch;
-  margin-top: 6px;
-  font-size: var(--fs-md);
-  color: var(--fg-muted);
+  margin: 0;
+  max-width: 54ch;
+  line-height: 1.55;
+  color: #bdc8c0;
 }
-
-/* ------------------------------------------------------------ board */
 .board {
-  position: relative;
   list-style: none;
   margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line-strong);
+  padding: 1px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #2b4539;
 }
 .row {
-  border-bottom: 1px solid var(--line-strong);
+  min-width: 0;
 }
-
 .stat {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  grid-template-columns: clamp(44px, 5vw, 80px) minmax(0, 1fr) auto clamp(44px, 4vw, 64px);
-  align-items: center;
-  column-gap: clamp(12px, 2vw, 28px);
-  padding-block: clamp(14px, 1.6vw, 22px);
-  overflow: hidden;
-  color: var(--fg);
-  transition: color 260ms var(--ease-out);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 16px 10px;
+  min-height: 185px;
+  height: 100%;
+  padding: clamp(20px, 2.6vw, 36px);
+  background: #14231e;
+  color: #f4f1eb;
+  transition: background 180ms ease;
 }
-/* The green wipe on hover. */
-.stat::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--volt);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 460ms var(--ease-snap);
+a.stat:hover,
+a.stat:focus-visible {
+  background: #06372b;
 }
-.stat[data-gold]::before {
-  background: var(--gold);
-}
-.stat:hover::before,
-.stat:focus-visible::before {
-  transform: scaleY(1);
-}
-.stat:hover,
-.stat:focus-visible {
-  color: var(--black);
-}
-.stat:focus-visible {
-  outline: none;
-}
-
-.statHole {
-  padding-left: 4px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 800;
-  font-stretch: var(--narrow);
-  letter-spacing: 0.14em;
-  color: var(--fg-subtle);
-  transition: color 260ms;
+a.stat:focus-visible {
+  outline: 2px solid #65d5a6;
+  outline-offset: -4px;
 }
 .statText {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
   display: grid;
-  gap: 8px;
-  min-width: 0;
+  gap: 7px;
 }
 .statLabel {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 0.8rem + 2.4vw, 3.4rem);
-  font-weight: 900;
-  font-stretch: var(--wide);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  font-size: clamp(1.14rem, .95rem + .65vw, 1.64rem);
+  font-weight: 800;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
 }
 .statSub {
-  font-size: var(--fs-sm);
-  color: var(--fg-muted);
-  transition: color 260ms;
+  font-size: .88rem;
+  line-height: 1.45;
+  color: #bdc8c0;
 }
 .statNum {
+  grid-column: 1;
+  grid-row: 1;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 1rem + 7vw, 9.5rem);
-  font-weight: 900;
-  font-stretch: var(--wide);
-  line-height: 0.82;
-  letter-spacing: -0.04em;
-  color: var(--volt);
-  transition: color 260ms;
+  font-size: clamp(2.4rem, 1.75rem + 2vw, 4.4rem);
+  font-weight: 850;
+  line-height: .95;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  color: #65d5a6;
 }
 .stat[data-gold] .statNum {
-  color: var(--gold);
+  color: #e3c27a;
 }
 .statGo {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
   display: grid;
   place-items: center;
-  justify-self: end;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line-strong);
-  transition:
-    transform 460ms var(--ease-snap),
-    border-color 260ms;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #50675a;
+  border-radius: 50%;
 }
-.stat:hover .statHole,
-.stat:hover .statSub,
-.stat:hover .statNum,
-.stat:focus-visible .statHole,
-.stat:focus-visible .statSub,
-.stat:focus-visible .statNum {
-  color: var(--black);
+.stat[data-static] .statGo { display: none; }
+@media (max-width: 850px) {
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.stat:hover .statGo {
-  transform: rotate(45deg);
-  border-color: var(--black);
+@media (max-width: 460px) {
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .stat { min-height: 136px; padding: 20px; gap: 10px; }
 }
 
-/* --------------------------------------------------------------- small */
-@media (max-width: 600px) {
-  .stat {
-    grid-template-columns: 30px minmax(0, 1fr) auto;
-    row-gap: 6px;
-  }
-  .statGo {
-    display: none;
-  }
-  .statLabel {
-    font-size: clamp(1.1rem, 0.6rem + 3.4vw, 1.6rem);
-    font-stretch: 110%;
-  }
-  .statSub {
-    font-size: var(--fs-xs);
-  }
-  .statNum {
-    font-size: clamp(2.4rem, 1rem + 7vw, 3.6rem);
-  }
-}
-
-/* A row whose section is hidden: the number stays, no link, no arrow. */
-.stat[data-static] {
-  cursor: default;
-}
-.stat[data-static] .statGo {
-  display: none;
-}
+/* Data scorecard as a compact high-contrast scoreboard, not a faded card wall. */
+.numbers {background:#030906;border-block:1px solid #205631;padding-block:clamp(45px,5vw,76px)}
+.head {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);align-items:end;gap:12px 24px}
+.head .title {font-size:clamp(2.4rem,4.4vw,5.3rem);text-transform:uppercase;line-height:.9;color:#fff}
+.head .lede {color:#d2e4d7}
+.board {grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:#28633a;border-radius:0;overflow:visible}
+.stat {background:#07140b;min-height:155px;padding:23px 18px;border-radius:0;gap:12px}
+.statNum {color:#20ff83;font-size:clamp(2.5rem,4.3vw,5rem);letter-spacing:-.055em}
+.stat[data-gold] .statNum {color:#ffd45c}
+.statLabel {color:#fff;font-weight:900}
+.statSub{color:#c6ddcd;font-size:.82rem}
+.statGo {width:30px;height:30px;border-radius:0;color:#20ff83;border-color:#41975b}
+a.stat:hover,a.stat:focus-visible{background:#0b2e17}
+@media(max-width:610px){.head{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:145px;padding:16px}.statGo{display:none}}

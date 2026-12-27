@@ -503,3 +503,27 @@
     display: none;
   }
 }
+
+/* Profile information is easier to scan below the existing portrait. */
+.name {
+  font-size: clamp(2.45rem, 1.35rem + 4.3vw, 5.7rem);
+  line-height: 1.02;
+  font-stretch: 108%;
+  overflow-wrap: anywhere;
+}
+.portrait { border-radius: 8px; }
+.board {
+  border-radius: 6px;
+  overflow: hidden;
+  background: #101a17;
+}
+.h2 { line-height: 1.1; }
+.resultList { border-radius: 5px; }
+
+/* Night Circuit athlete detail: a strong, data-first panel beside the portrait. */
+.page{background:#020403}
+.hero{border-bottom:2px solid var(--c)}
+.intro{min-width:0;padding:clamp(24px,3vw,40px);border:1px solid color-mix(in srgb,var(--c) 38%,#15301b);border-left:4px solid var(--c);background:linear-gradient(125deg,#0b1810,#020403);margin-bottom:clamp(18px,3vw,40px)}
+.name{color:#fff;overflow-wrap:anywhere}
+.board{width:100%;background:#030705;border:1px solid #29523a}
+@media(max-width:660px){.intro{padding:18px;margin-bottom:20px}.board{width:100%}}

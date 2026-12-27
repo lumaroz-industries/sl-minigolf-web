@@ -357,3 +357,57 @@
     align-items: flex-start;
   }
 }
+
+/* Mark II: equal founder and developer recognition; separate studio provenance. */
+.credit[data-finish="gold"],
+.credit[data-finish="diamond"] {
+  background: var(--surface-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  clip-path: none;
+}
+.credit[data-finish="gold"] .creditRole,
+.credit[data-finish="diamond"] .creditRole { color: var(--fg-muted); }
+.credit[data-finish="gold"] .creditName,
+.credit[data-finish="diamond"] .creditName {
+  background: none;
+  color: var(--fg);
+}
+.studioCredit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-subtle);
+}
+.studioCredit img {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.studioCredit strong {
+  color: var(--fg);
+  font-weight: 750;
+}
+
+/* Strong closing architecture: action band, navigation columns, then ownership/creator credits. */
+.footer {margin-top:clamp(48px,6vw,88px);background:#020403;border-top:2px solid #20ff83}
+.cta {position:relative;isolation:isolate;min-height:clamp(290px,35vw,470px);justify-content:center;background:linear-gradient(90deg,#020805eb,#02080555),url('/brand/night-circuit.webp') center/cover;border-bottom:1px solid #24552f;padding-inline:max(var(--gutter),calc((100% - 1360px)/2));max-width:none;gap:25px}
+.ctaTitle {line-height:.88;font-size:clamp(2.65rem,6vw,7rem);letter-spacing:-.065em}
+.ctaTitle em {font-style:normal;color:#20ff83}
+.grid {border-top:0;padding-block:20px}
+.heading{color:#20ff83;font-size:.82rem;letter-spacing:.11em}
+.heading::before{transform:none;width:4px}
+.link{grid-template-columns:minmax(0,1fr) auto;min-height:43px;border-color:#263d2d;gap:15px}
+.linkLabel {color:#f0f8f2;font-weight:650}
+.linkArrow{color:#20ff83}
+.credits{gap:16px}
+.credit{clip-path:none;min-height:155px;border-radius:0;padding:25px;}
+.credit[data-finish="gold"]{background:linear-gradient(145deg,#291e07,#030403);border:1px solid #a3761b}
+.credit[data-finish="diamond"]{background:linear-gradient(145deg,#102d41,#030507);border:1px solid #609bb9}
+.credit[data-finish="gold"] .creditName{background:none;color:#ffd45c}
+.credit[data-finish="diamond"] .creditName{background:none;color:#e2f7ff}
+.creditRole{font-size:.8rem;letter-spacing:.06em}
+.bottom{padding-block:24px;gap:18px;border-top:1px solid #27523a;color:#c4d1c7}
+.studioCredit{border:1px solid #bd174a;border-left:3px solid #e52356;padding:10px 15px;border-radius:0;background:#13070c;color:#fff}
+.wordmarkWrap{height:clamp(48px,7vw,110px);opacity:.75}
+@media(max-width:700px){.cta{min-height:330px;padding-inline:24px}.credits{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.grid > *{padding:24px 0;border-left:0;border-bottom:1px solid #24412e}}

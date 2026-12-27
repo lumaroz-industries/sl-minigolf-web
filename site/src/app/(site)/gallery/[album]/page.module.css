@@ -169,3 +169,24 @@
     transform: scale(1.05);
   }
 }
+
+/* Album identity remains over its real photography; improve scan and fit. */
+.title {
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.albumCard {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Gallery detail: cinematic photography with a hard editorial divider. */
+.page{background:#020403}
+.hero{border-bottom:4px solid #20ff83}
+.heroShade{background:linear-gradient(180deg,#0008 0%,transparent 25%,#020403d9 74%,#020403 100%),linear-gradient(90deg,#0009,transparent 80%)}
+.title{color:#fff;letter-spacing:-.055em}
+.meta{background:#050b07;border-color:#20ff83}
+.description{color:#d7e8dc}
+.more{border-top:1px solid #27543a;padding-top:clamp(25px,4vw,54px)}
+.albumCard{background:#08120c;border-color:#27543a}

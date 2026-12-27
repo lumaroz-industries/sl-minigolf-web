@@ -127,3 +127,22 @@
   font-size: 1.15em;
   font-weight: 900;
 }
+
+
+.page {background:#020403}
+.top {grid-template-columns:minmax(0,.82fr) minmax(0,1.45fr);align-items:stretch;gap:0;border:1px solid #27543a;margin-bottom:clamp(28px,5vw,66px);background:#050b07}
+.header {position:relative;justify-content:center;align-content:center;gap:20px;border-left:4px solid #20ff83;padding:clamp(25px,4.2vw,62px);min-height:340px;background:#0a1e11}
+.title {font-size:clamp(3.2rem,6.6vw,7.5rem);line-height:.85;letter-spacing:-.07em;text-transform:uppercase;color:#fff}
+.title em {color:#20ff83}
+.intro {font-size:1.06rem;line-height:1.6;color:#cfe3d4}
+.stats {border:0;border-top:1px solid #2e6440;padding-top:15px}
+.stats b {color:#20ff83}
+.mosaic {border:0;min-height:400px;border-radius:0;clip-path:none;align-self:stretch}
+.mosaicLabel {background:#020403de;color:#fff;border-top:3px solid #20ff83}
+@media(max-width:850px){.top{grid-template-columns:1fr}.header{min-height:240px}.title{font-size:clamp(3rem,10vw,5rem)}.mosaic{min-height:260px}}
+
+/* Keep the masthead inside its grid track, including at compact widths. */
+.top{padding-bottom:0}
+.header{min-width:0;justify-content:stretch;grid-template-columns:minmax(0,1fr);padding:clamp(22px,3vw,44px)}
+.title{font-size:clamp(2.6rem,4.45vw,5rem);line-height:.9;overflow-wrap:anywhere}
+@media(max-width:850px){.title{font-size:clamp(2.6rem,8vw,4.6rem)}}

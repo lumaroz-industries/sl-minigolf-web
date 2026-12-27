@@ -536,3 +536,16 @@
     animation: none;
   }
 }
+
+.card { border-radius: 6px; clip-path: none; }
+.cardTitle { line-height: 1.16; }
+.filter { min-height: 44px; border-radius: 4px; }
+
+/* Mk III magazine browsing instead of the legacy numbered list. */
+.grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border:0}
+.cell {min-width:0}
+.chips {gap:10px;padding:12px 0}
+.filter {background:#08110b;color:#cce6d5;border:1px solid #31573c;font-weight:800}
+.filter[aria-pressed="true"]{background:#20ff83;color:#001408;border-color:#20ff83}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}

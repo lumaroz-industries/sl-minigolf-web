@@ -79,12 +79,14 @@
 .title {
   max-width: 100%;
   min-width: 0;
-  overflow-wrap: break-word;
-  font-size: clamp(1.9rem, 0.2rem + 8.2vw, 9.5rem);
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  font-size: clamp(1.55rem, 5.6vw, 6.25rem);
   font-weight: 900;
   font-stretch: var(--wide);
   text-transform: uppercase;
-  line-height: 0.84;
+  line-height: 0.98;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
@@ -261,3 +263,21 @@
     height: 30px;
   }
 }
+
+.page {background:#020403}
+.launchpad {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:22px;padding-top:calc(var(--nav-h) + 24px);padding-bottom:28px}
+.launchLead {padding:clamp(26px,4vw,60px);display:grid;gap:18px;align-content:center;min-height:320px;background:radial-gradient(ellipse at 90% 0%,#09522a,#051b0e 60%,#020403);border:1px solid #2e6b40;border-left:5px solid #20ff83}
+.launchLead h1 {font-size:clamp(3rem,6.6vw,7.4rem);text-transform:uppercase;letter-spacing:-.07em;line-height:.85}
+.launchLead h1 em {color:#20ff83;font-style:normal}
+.launchLead p {color:#d6f4df;max-width:52ch;font-size:1.03rem}
+.launchAction {justify-self:start;padding:13px 18px;background:#20ff83;color:#001408;font-weight:850;min-height:46px;text-transform:uppercase;font-size:.85rem}
+.launchStats {display:grid;grid-template-columns:1fr 1fr;background:#080f0a;border:1px solid #28593a}
+.launchStats > div,.launchStats > a {padding:clamp(18px,2.6vw,34px);border:1px solid #204a2f;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.launchStats b {color:#20ff83;font-size:clamp(2.7rem,5vw,5.5rem);font-weight:850;line-height:.9}
+.launchStats span,.launchStats a {color:#dce9e0;font-size:.9rem;font-weight:850;text-transform:uppercase}
+.launchStats a {background:#0a2e17}.launchStats a:hover {background:#20ff83;color:#001408}
+.featured {padding-top:clamp(35px,5vw,75px)!important;border-block:1px solid #594a24;background:radial-gradient(ellipse at 50% 30%,#2d2205,#040403 72%);}
+.title {font-size:clamp(2.8rem,5.7vw,6.8rem);line-height:.9}
+.jumpNo {display:none}
+.jump {border-color:#35523e;background:#060c07}
+@media(max-width:800px){.launchpad{grid-template-columns:1fr}.launchLead{min-height:260px}.launchLead h1{font-size:clamp(2.8rem,10vw,5.5rem)}}

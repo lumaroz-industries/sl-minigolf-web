@@ -1,7 +1,7 @@
 // Writes worker/wrangler.json, creating the D1 database on the
 // first deploy (and reusing them afterwards). Runs in GitHub Actions.
 import { execSync } from "node:child_process";
-import { appendFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 const sh = (c) => execSync(c, { cwd: "worker", encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
 const DB = "sl-minigolf-db", NAME = "sl";
 let dbs = JSON.parse(sh("npx wrangler d1 list --json"));
@@ -19,7 +19,11 @@ if (!sub.result?.subdomain) {
 // nothing else, while the admin, its API, the app download and the files the
 // admin uses keep working (worker/src/coming-soon.ts). Nothing is removed.
 // Set to false to open the website again.
-const COMING_SOON = true;
+const COMING_SOON = false;
+// Keep the separate player launch decision in sync with the public nav.
+// Hidden roster photos must not be placed in public static assets.
+const navigation = readFileSync(new URL("../site/src/config/navigation.ts", import.meta.url), "utf8");
+const PLAYERS_PUBLIC = /href:\s*"\/players",\s*status:\s*"live"/.test(navigation);
 const config = {
   $schema: "node_modules/wrangler/config-schema.json",
   name: NAME,
@@ -30,11 +34,11 @@ const config = {
   // (for every path while the website is closed); other paths reach it only when
   // no static file matched.
   assets: { directory: process.env.ASSETS_DIR || "../site/out", binding: "ASSETS", run_worker_first: COMING_SOON ? true : ["/api/*", "/download", "/download/*"] },
-  vars: { GITHUB_REPO: process.env.GITHUB_REPOSITORY || "lumaroz-industries/sl-minigolf-web", COMING_SOON: COMING_SOON ? "1" : "0" },
+  vars: { GITHUB_REPO: process.env.GITHUB_REPOSITORY || "lumaroz-industries/sl-minigolf-web", COMING_SOON: COMING_SOON ? "1" : "0", PLAYERS_PUBLIC: PLAYERS_PUBLIC ? "1" : "0" },
   d1_databases: [{ binding: "DB", database_name: DB, database_id: db.uuid, migrations_dir: "migrations" }],
   workers_dev: true,
   observability: { enabled: true },
 };
 writeFileSync("worker/wrangler.json", JSON.stringify(config, null, 2));
-if (process.env.GITHUB_ENV) appendFileSync(process.env.GITHUB_ENV, `D1_ID=${db.uuid}\n`);
+if (process.env.GITHUB_ENV) appendFileSync(process.env.GITHUB_ENV, `D1_ID=${db.uuid}\nPLAYERS_PUBLIC=${PLAYERS_PUBLIC ? "1" : "0"}\n`);
 console.log("wrangler.json ready; D1", db.uuid);

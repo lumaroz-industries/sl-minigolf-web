@@ -107,3 +107,17 @@
 .pagerNext {
   text-align: right;
 }
+
+/* Keep the timeline and announcements in the dark sports-editorial context. */
+.pager {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.pagerLink {
+  min-height: 82px;
+}
+
+.page{background:#020403}
+.inner{max-width:calc(1020px + 2 * var(--gutter))}
+.back{color:#20ff83;border-color:#31573e;background:#07120a}
+.pager{border-top:3px solid #20ff83;background:#07120a}

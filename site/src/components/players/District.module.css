@@ -223,3 +223,12 @@
 .grid > li {
   min-width: 0;
 }
+
+/* District data and profile links stay intact. */
+.title {
+  font-size: clamp(2rem, 1.25rem + 3.3vw, 4.7rem);
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.link, .filter { border-radius: 4px; }
+.filter { min-height: 44px; }

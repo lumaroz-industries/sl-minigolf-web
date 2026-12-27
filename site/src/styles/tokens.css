@@ -226,3 +226,20 @@
   --dmd-text: linear-gradient(180deg, #ffffff 0%, #eef8ff 36%, #9ec6de 56%, #5f8aa3 70%, #e8f6ff 100%);
   --dmd-ice: #cfe6f5;
 }
+
+/* MARK III · Night Circuit. A high-contrast identity for the association.
+ * The studio remains a credit, not the owner. Keep sports/medal semantics. */
+:root:has(#main-content) {
+  --brand:#00e875; --volt:#20ff83; --volt-hi:#8affb8; --volt-lo:#00ce64; --volt-deep:#00391b; --volt-ink:#001408;
+  --volt-a10:rgb(32 255 131 / .10); --volt-a20:rgb(32 255 131 / .20); --volt-a40:rgb(32 255 131 / .40);
+  --ink-0:#020403; --ink-1:#070b08; --ink-2:#0b1510; --ink-3:#102419; --ink-4:#173421; --ink-5:#254a34;
+  --white:#fff; --grey-1:#f1f8f3; --grey-2:#b7c6bc; --grey-3:#8b9f93; --fg-muted:#c3d2c8; --fg-subtle:#a1b4a7;
+  --gold:#ffd45c; --gold-hi:#fff1ba; --gold-lo:#db9814; --gold-ink:#170e00;
+  --gold-grad:linear-gradient(115deg,#be7f03,#ffd45c 38%,#fff1ba 55%,#ffcd42 80%,#d69a16);
+  --line:rgb(74 168 106 / .22); --line-strong:rgb(90 209 126 / .43); --line-gold:rgb(255 212 92 / .55); --line-accent:rgb(32 255 131 / .65);
+  --pitch-line:rgb(32 255 131 / .06); --glass-bg:#050906; --glass-bg-strong:#050906;
+  --wide:105%; --narrow:85%; --tracking-caps:.06em; --tracking-wide:.13em; --leading-tight:.94; --leading-body:1.62;
+  --fs-title:clamp(2.65rem,1rem + 6.5vw,7.2rem); --fs-3xl:clamp(2.6rem,1.2rem + 5.2vw,6.8rem); --fs-mega:clamp(3rem,1.1rem + 8.4vw,10rem);
+  --radius-sm:2px; --radius:3px; --radius-lg:5px; --radius-xl:6px; --cut:8px;
+}
+@media (max-width:480px){:root:has(#main-content){--wide:100%;}}

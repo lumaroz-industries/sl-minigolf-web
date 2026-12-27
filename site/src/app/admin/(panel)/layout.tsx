@@ -9,9 +9,13 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const { owner, dev } = await getTeam();
   return (
     <AdminGate>
-      <AdminNav signature={{ name: dev.name, url: dev.instagram?.url }} />
-      <main className={s.main}>{children}</main>
-      <AdminFooter owner={owner} dev={dev} />
+      <div className={s.panelFrame}>
+        <AdminNav signature={{ name: dev.name, url: dev.instagram?.url }} />
+        <div className={s.panelContent}>
+          <main className={s.main}>{children}</main>
+          <AdminFooter owner={owner} dev={dev} />
+        </div>
+      </div>
     </AdminGate>
   );
 }

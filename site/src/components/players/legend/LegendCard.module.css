@@ -244,3 +244,13 @@
   text-transform: uppercase;
   color: var(--fg-muted);
 }
+
+/* Keep athlete photography and medal counts prominent; use the level color as an edge. */
+.card { clip-path: none; border-radius: 6px; }
+.card::after { height: 3px; }
+.card:focus-visible { outline: 2px solid #20ff83; outline-offset: -3px; }
+.last { line-height: 1.08; font-stretch: 105%; }
+.body { padding: 14px; gap: 9px; }
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, .card:hover .photo img { transform: none; }
+}

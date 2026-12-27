@@ -61,6 +61,12 @@ jobs:
       - name: Pull content
         run: node scripts/pull-content.mjs
 
+      # Never deploy the hidden roster's raw or resized photos as public assets.
+      # Signed-in admins still retrieve these originals through the Worker.
+      - name: Respect player directory visibility
+        if: env.PLAYERS_PUBLIC != '1'
+        run: rm -rf site/public/players
+
       - name: Build the site
         working-directory: site
         run: npx next build

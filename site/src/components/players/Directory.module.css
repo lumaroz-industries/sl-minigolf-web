@@ -186,3 +186,32 @@
 .more button:hover {
   background: var(--white);
 }
+
+/* The filter controls retain the underlying district and competition-level logic. */
+.title {
+  font-size: clamp(2rem, 1.4rem + 3vw, 4.25rem);
+  line-height: 1.04;
+  font-stretch: 105%;
+  text-wrap: balance;
+}
+.filters {
+  padding: 14px;
+  background: #101a17;
+  border: 1px solid #344c41;
+  border-radius: 6px;
+}
+.level {
+  min-height: 44px;
+  border-radius: 4px;
+  letter-spacing: .075em;
+}
+.more button { min-height: 44px; border-radius: 4px; }
+.section {padding-block:clamp(40px,6vw,75px);background:#030b06;border-top:3px solid #20ff83;}
+.section::before{display:none}
+.head {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:14px 30px}
+.kicker {grid-column:1/-1;color:#20ff83}
+.title {font-size:clamp(2.5rem,5.2vw,5.5rem);line-height:.92;color:#fff}
+.intro {line-height:1.6;color:#c1d8c9}
+.filters {padding:15px;background:#07150c;border:1px solid #376345}
+.level {min-height:44px}
+@media(max-width:740px){.head{grid-template-columns:1fr}}

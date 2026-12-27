@@ -343,3 +343,23 @@
     inset: 0;
   }
 }
+
+/* Keep the official's designation and national/state colors, not oversized broadcast graphics. */
+.card {
+  clip-path: none;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #14231e, #09090d);
+}
+.card::after { height: 3px; }
+.guilloche { opacity: .28; }
+.name {
+  font-size: clamp(1.65rem, 1rem + 2vw, 3rem);
+  line-height: 1.05;
+  font-stretch: 108%;
+  overflow-wrap: anywhere;
+}
+.name .last { font-style: normal; }
+.body { gap: 13px; }
+@media (prefers-reduced-motion: reduce) {
+  .card:hover { transform: none; }
+}

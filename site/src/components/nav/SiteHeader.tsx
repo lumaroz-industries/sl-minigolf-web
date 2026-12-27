@@ -79,7 +79,6 @@ export function SiteHeader({ siteName, tagline, email, social }: SiteHeaderProps
           {/* Quick links on wide screens; the full menu stays one tap away. */}
           <nav className={styles.links} aria-label="Quick links">
             {visibleNavigation
-              .filter((n) => n.href !== "/")
               .map((n) => (
                 <Link key={n.href} href={n.href} className={styles.quick} aria-current={isActive(pathname, n.href) ? "page" : undefined}>
                   <span className={styles.quickText}>

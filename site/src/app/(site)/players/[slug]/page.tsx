@@ -18,6 +18,7 @@ interface Params {
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
+  if (!isLive("/players")) return atLeastOne("slug", []);
   return atLeastOne("slug", (await getPlayers()).map((p) => p.slug));
 }
 

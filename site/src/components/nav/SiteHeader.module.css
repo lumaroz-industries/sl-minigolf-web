@@ -285,3 +285,45 @@
     display: none;
   }
 }
+
+/* Mark II shell: legible, steady navigation instead of a transparent broadcast strip. */
+.header::before { opacity: 0; }
+.header::after { opacity: 1; }
+.header[data-menu-open]::after { opacity: 0; }
+.quick {
+  padding-inline: clamp(7px, 0.8vw, 13px);
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+.quick[aria-current="page"]::after {
+  height: 2px;
+  transform: none;
+}
+.toggle {
+  min-height: 44px;
+  clip-path: none;
+  border-radius: var(--radius);
+  letter-spacing: 0.065em;
+  font-stretch: 100%;
+}
+
+/* Compact, black navigation deck. The menu's existing mechanics are retained. */
+.header {inset:0 0 auto;height:var(--nav-h);background:#020403;border-bottom:1px solid #28603c}
+.header::before,.header::after {display:none}
+.header[data-menu-open] {background:#020403}
+.bar {gap:12px;max-width:1600px}
+.brand {margin-right:auto;gap:12px}
+.brandText {border-left:1px solid #2b6940}
+.brandText b {color:#fff;letter-spacing:.02em;font-size:14px}
+.brandText span {color:#20ff83;letter-spacing:.1em}
+.links {gap:2px;height:auto;background:#07140a;border:1px solid #245b35;padding:4px}
+.quick {padding:12px 10px;color:#d3e4d8;font-size:11px;letter-spacing:.035em;font-weight:800}
+.quick[aria-current="page"] {background:#20ff83;color:#001408}
+.quick[aria-current="page"]::after {display:none}
+.quick[aria-current="page"] .quickText > span::after {color:#001408}
+.toggle {clip-path:none;height:44px;background:#20ff83;border-radius:1px}
+.progress {height:2px;background:#20ff83}
+@media (max-width:1350px){.links{display:none}}
+@media (min-width:1351px){.links{display:flex}}
+@media(max-width:550px){.brandText b{font-size:11px}.brandText span{font-size:9px;letter-spacing:.02em}.brand{gap:6px}.brandText{padding-left:8px}.bar{gap:8px}.mark{height:24px}.toggle{padding:0 11px;gap:8px}.app{display:none}}

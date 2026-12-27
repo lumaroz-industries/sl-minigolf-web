@@ -1,0 +1,48 @@
+.section {background:#030605;color:#fff;padding-block:clamp(52px,7vw,104px);border-top:1px solid #1f4631;}
+.clubhouse {position:relative;isolation:isolate;overflow:hidden;min-height:clamp(390px,44vw,625px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(26px,5vw,76px);border:1px solid #1e6845;background:linear-gradient(90deg,#020705 0%,#020705e8 43%,#041c12 100%);border-radius:2px;}
+.clubhouse::before {content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#020705 0%,#020705dd 35%,#02070525 100%),url('/brand/night-circuit.webp') center/cover no-repeat;opacity:1;}
+.clubhouse::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0009,transparent 60%);border-bottom:4px solid #27ff8b;pointer-events:none;}
+.header {max-width:750px;display:grid;gap:22px}
+.header h2 {font-family:var(--font-display);font-size:clamp(3.25rem,6.5vw,7.8rem);font-weight:950;font-stretch:95%;line-height:.87;letter-spacing:-.07em;text-transform:uppercase;}
+.header h2 em {font-style:normal;color:#20ff83;}
+.header p {max-width:39ch;font-size:clamp(1rem,1.4vw,1.2rem);color:#e0eee5;line-height:1.6}
+.chips {display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;}
+.chips a {display:flex;align-items:center;min-height:50px;padding:12px 20px;background:#20ff83;color:#001c09;font-size:.92rem;font-weight:850;text-transform:uppercase;letter-spacing:.03em;}
+.chips a + a {color:#fff;background:#0a1510bf;border:1px solid #5a7566}
+.chips a:hover {background:#fff;color:#020705}
+.news {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:24px}
+.feature,.desk {border:1px solid #203b2b;background:#080f0b;min-width:0;display:flex;flex-direction:column}
+.label {border-bottom:1px solid #203b2b;padding:18px 22px;font-size:.81rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;display:flex;align-items:center;gap:12px}
+.label span {width:9px;height:9px;background:#20ff83;box-shadow:0 0 15px #20ff83;border-radius:50%}
+.story {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);flex:1;min-height:290px;}
+.story img {width:100%;height:100%;min-height:250px;object-fit:cover}
+.storyText {padding:clamp(20px,3vw,38px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.tag {color:#27ff8b;text-transform:uppercase;font-size:.77rem;letter-spacing:.11em;font-weight:800}
+.storyText h3 {font-size:clamp(1.45rem,2.1vw,2.5rem);line-height:1.04;letter-spacing:-.035em;overflow-wrap:anywhere;text-wrap:balance}
+.storyText p,.copy p,.empty {color:#bdd0c3;font-size:.95rem;line-height:1.55}
+.action {font-size:.82rem;font-weight:800;color:#20ff83;text-transform:uppercase;margin-top:6px;}
+.story:hover h3,.update:hover h3 {color:#20ff83;}
+.update {display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 22px;flex:1;border-bottom:1px solid #203b2b;}
+.update time {font-size:.8rem;color:#20ff83;font-weight:700;}
+.update h3 {font-size:clamp(1.14rem,1.6vw,1.6rem);margin-top:6px;line-height:1.2}
+.update > span,.more > span {color:#20ff83;font-size:1.35rem}
+.more {display:flex;justify-content:space-between;align-items:center;padding:15px 22px;color:#fff;background:#0b1c13;border-top:1px solid #254633;font-weight:750;font-size:.88rem}
+.more:hover {color:#20ff83;}
+.empty {padding:22px;}
+.hubHead {display:flex;justify-content:space-between;align-items:end;margin:clamp(54px,7vw,100px) 0 23px;gap:20px;}
+.hubHead h2 {font-size:clamp(2.25rem,4.3vw,5rem);text-transform:uppercase;letter-spacing:-.055em;}
+.hubHead h2 span {color:#20ff83}
+.hubHead p {color:#a7b5ac}
+.grid {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card {position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;min-height:225px;grid-column:span 4;padding:25px;overflow:hidden;min-width:0;border:1px solid #285a3c;background:linear-gradient(150deg,#10241a,#040805 72%);transition:border-color 150ms,background 150ms;}
+.card[data-route="players"],.card[data-route="gallery"] {grid-column:span 6;min-height:260px;}
+.card[data-route="players"] {background:linear-gradient(120deg,#143f25,#06160e 80%);border-color:#20ff83}
+.card[data-route="officials"] {grid-column:span 6}
+.cardImage {position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;}
+.card[data-route="gallery"]::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030705eb,#03070560);}
+.card .copy {max-width:33ch;display:grid;gap:9px}
+.copy h3 {font-size:clamp(1.65rem,3.2vw,3.1rem);text-transform:uppercase;letter-spacing:-.045em;text-wrap:balance;line-height:1}
+.arrow {position:absolute;right:22px;top:21px;display:grid;place-items:center;width:40px;height:40px;border:1px solid #20ff83;color:#20ff83;font-size:23px;}
+.card:hover,.card:focus-visible {border-color:#20ff83;box-shadow:inset 0 0 0 1px #20ff83;}
+@media(max-width:850px){.news{grid-template-columns:1fr}.story{min-height:220px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card[data-route]{grid-column:auto;min-height:220px;}.card:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:560px){.clubhouse{min-height:440px;padding:24px}.header{gap:18px}.header h2{font-size:clamp(2.6rem,9.3vw,4rem)}.clubhouse::before{background-position:60% center}.story{grid-template-columns:1fr}.story img{height:180px;min-height:0}.hubHead{display:block}.hubHead p{margin-top:8px}.grid{grid-template-columns:1fr}.card,.card[data-route]{min-height:188px;padding:22px}.card .copy{padding-right:15px}.arrow{top:14px;right:14px}}

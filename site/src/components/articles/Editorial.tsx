@@ -39,7 +39,7 @@ export function ArticleFeature({ article }: { article: Article }) {
 export function ArticleRow({ article }: { article: Article }) {
   return (
     <Link href={`/articles/${article.slug}`} className={s.row}>
-      <span className={s.rowNo} aria-hidden="true" />
+      
       <span className={s.rowText}>
         <span className={s.meta}>
           <b>{article.category.label}</b>
@@ -52,7 +52,7 @@ export function ArticleRow({ article }: { article: Article }) {
         <span className={s.rowExcerpt}>{article.excerpt}</span>
       </span>
       <span className={s.rowCover}>
-        <ArticleCover article={article} sizes="(max-width: 700px) 92vw, 280px" />
+        <ArticleCover article={article} sizes="(max-width: 700px) 92vw, (max-width: 1050px) 45vw, 430px" />
       </span>
     </Link>
   );

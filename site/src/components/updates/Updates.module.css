@@ -689,3 +689,9 @@
     animation: none;
   }
 }
+
+/* No news content or event actions are changed. */
+.card { background: #14231e; border-radius: 6px; }
+.title, .title[data-standalone] { line-height: 1.12; }
+.filter, .primary, .secondary { min-height: 44px; border-radius: 4px; }
+.image { border-radius: 5px; }

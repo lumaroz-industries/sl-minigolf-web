@@ -194,3 +194,19 @@
 .inviteBtn:hover {
   background: var(--white);
 }
+
+
+.page {background:#020403}
+.hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:24px}
+.heroText {position:relative;isolation:isolate;display:grid;align-content:center;gap:23px;padding:clamp(25px,4.2vw,62px);min-height:390px;border:1px solid #285b3a;border-bottom:4px solid #20ff83;background:radial-gradient(circle at 95% 10%,#0b552b,#06170c 48%,#020403 80%);}
+.title {font-size:clamp(3.1rem,6.8vw,7.3rem);text-transform:uppercase;letter-spacing:-.07em;line-height:.85;color:#fff}
+.titleOutline {color:#20ff83;-webkit-text-stroke:0}
+.intro {color:#e0f3e6;line-height:1.6;font-size:1.06rem}
+.stats {border:1px solid #2b6040;background:#050a06;border-radius:0}
+.stat b {color:#20ff83}
+.groupHead {display:flex;justify-content:space-between;gap:20px;align-items:end;border-top:2px solid #20ff83;padding:18px 0}
+.groupNo {display:none}
+.groupTitle {font-size:clamp(2rem,3.5vw,4rem);letter-spacing:-.045em;line-height:1.04}
+.groupNote {color:#b9cbbe;max-width:38ch}
+.invite {background:#06341a;border:1px solid #20ff83;clip-path:none}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.heroText{min-height:260px}.title{font-size:clamp(3rem,10vw,5rem)}.groupHead{display:grid}}

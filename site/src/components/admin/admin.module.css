@@ -1779,3 +1779,98 @@ a.tile:hover::after {
   border-color: var(--volt);
   box-shadow: inset 0 -2px 0 var(--volt);
 }
+
+/* Mark II workspace: keep the admin operationally distinct from the public
+   experience and make the header fit small phones without hiding credits. */
+.shell {
+  --gold-grad: linear-gradient(135deg, #d0f5e4, #65d5a6 52%, #369b72);
+  --line-accent: rgb(101 213 166 / 0.38);
+}
+.shell .title {
+  font-stretch: 108%;
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+}
+.shell .btn:focus-visible,
+.shell .menuBtn:focus-visible,
+.shell .nav a:focus-visible,
+.shell .menu a:focus-visible {
+  outline: 2px solid var(--volt-hi);
+  outline-offset: 3px;
+}
+.bar > span { min-width: 0; }
+@media (max-width: 520px) {
+  .bar { gap: 8px; padding-inline: 12px; }
+  .bar > span { flex: 1 1 auto; }
+  .bar > span > a:not(.brand) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+  }
+  .menuBtn {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 50%;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 11px !important;
+    letter-spacing: 0.06em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .menuIcon { flex: 0 0 14px; }
+  .menuIcon i { background: currentColor; }
+  .menu[data-open] {
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .menuEnd { flex-wrap: wrap; }
+  .menuEnd > * {
+    flex: 1 1 110px;
+    min-height: 44px;
+    height: auto;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Mark III Admin: true application workspace, not a second marketing page. */
+.shell {
+  --volt:#20ff83;--volt-hi:#91ffb9;--volt-ink:#001408;--gold:#20ff83;--gold-grad:linear-gradient(100deg,#20ff83,#6aff9f);--bg:#020403;--field:#030704;--fg-muted:#c0d2c5;--line-accent:#20ff8355;
+  background:#020403;color:#fff;
+}
+.panelFrame {min-height:100svh}
+.panelContent {min-width:0}
+.shell .head {border:1px solid #285d35;border-left:4px solid #20ff83;background:linear-gradient(145deg,#0a2d16,#040a06);padding:clamp(18px,3vw,35px);margin-bottom:26px;gap:14px}
+.head::after {display:none!important}
+.shell .title {color:#fff;background:none;font-size:clamp(2rem,4vw,4rem);font-weight:850;letter-spacing:-.05em;line-height:1}
+.shell .kicker {color:#20ff83;background:none;font-size:.8rem}
+.shell .lede {color:#c7dacd;max-width:64ch}
+.shell .grid {gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.shell .tile {background:#06130a;border:1px solid #2f6540;padding:22px;min-height:194px;box-shadow:none;}
+.shell .tile:hover {border-color:#20ff83;background:#0a2211}
+.shell .tileTitle {color:#fff;background:none;font-weight:850}
+.shell .tileNum {color:#20ff83;background:none;font-size:clamp(2rem,4vw,3.9rem)}
+.shell .count {color:#b8d6c1}
+.shell .tileGo {color:#20ff83}
+.shell .tile p {color:#c5d9cb}
+.shell .bar {background:#060e08;border-color:#285733}
+.shell .nav a[aria-current="page"],.shell .primary {background:#20ff83;color:#001408}
+@media(min-width:1000px){
+ .panelFrame {display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}
+ .panelFrame .bar {position:sticky;top:0;height:100dvh;overflow:auto;display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:25px 15px;box-shadow:none;border-bottom:0;border-right:1px solid #285733}
+ .panelFrame .bar > span {padding:10px 5px 14px;border-bottom:1px solid #285733}
+ .panelFrame .brand {font-size:15px;letter-spacing:.04em}
+ .panelFrame .brand img {height:29px}
+ .panelFrame .bar > span > a:not(.brand) {font-size:10px;white-space:normal;letter-spacing:.035em;margin-top:9px;color:#d2e9da}
+ .panelFrame .nav {display:flex;flex-direction:column;gap:5px;margin-left:0;overflow:visible}
+ .panelFrame .nav a {font:650 14px/1.3 var(--font-body);letter-spacing:0;text-transform:none;border:1px solid transparent;padding:11px 14px;white-space:normal;min-height:42px}
+ .panelFrame .nav a[aria-current="page"] {background:#20ff83;color:#001408}
+ .panelFrame .nav a:hover:not([aria-current="page"]) {background:#0e2e17;color:#fff;border-color:#285733}
+ .panelFrame .menuBtn,.panelFrame .menu {display:none!important}
+ .panelFrame .barEnd {display:grid;gap:8px;margin: auto 0 0}
+ .panelFrame .barEnd > * {width:100%;height:auto;min-height:40px;padding:10px;white-space:normal}
+ .panelFrame .main {max-width:1400px;padding:35px clamp(25px,4vw,65px) 70px;margin:auto}
+}

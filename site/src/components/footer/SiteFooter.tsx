@@ -5,7 +5,6 @@ import { AppDownload } from "@/components/ui/AppDownload";
 import { InstagramHandle } from "@/components/ui/InstagramHandle";
 import { Logo } from "@/components/ui/Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { Tape } from "@/components/ui/Tape";
 import styles from "./SiteFooter.module.css";
 
 /**
@@ -25,7 +24,6 @@ export async function SiteFooter() {
 
   return (
     <footer id="site-footer" className={styles.footer}>
-      <Tape top={["Super Legends", "Mini Golf Association", "Maharashtra", "India"]} bottom={[site.tagline[0], site.tagline[1]]} />
 
       {/* The closing call. */}
       <div className={`container ${styles.cta}`}>
@@ -55,12 +53,9 @@ export async function SiteFooter() {
         <nav className={styles.col} aria-label="Footer">
           <h2 className={styles.heading}>Navigate</h2>
           <ol className={styles.links}>
-            {visibleNavigation.map((item, i) => (
+            {visibleNavigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={styles.link}>
-                  <span className={styles.linkNo} aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span className={styles.linkLabel}>{item.label}</span>
                   <span className={styles.linkArrow} aria-hidden="true">
                     →
@@ -104,6 +99,12 @@ export async function SiteFooter() {
       <div className={`container ${styles.bottom}`}>
         <p>
           © {year} {site.copyrightHolder}. All rights reserved.
+        </p>
+        <p className={styles.studioCredit}>
+          {/* Approved LUMAROZ Concept 75 mark, provided by the designer. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/lumaroz-concept75-white.svg" alt="" width={28} height={28} />
+          <span>Design &amp; engineering by <strong>LUMAROZ</strong></span>
         </p>
         <p className={styles.independent}>An independent mini-golf community platform.</p>
         <a href="#top" className={styles.toTop}>

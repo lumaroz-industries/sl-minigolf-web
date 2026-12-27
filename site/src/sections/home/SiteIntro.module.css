@@ -953,3 +953,137 @@
   outline: 2px solid #fff;
   outline-offset: 4px;
 }
+
+/* MARK II — same acts, timing, portraits and slash; refined sports-editorial finish. */
+.intro {
+  background: #09090d;
+}
+.gate {
+  background:
+    radial-gradient(ellipse at 50% 90%, rgb(6 55 43 / .9), transparent 66%),
+    linear-gradient(180deg, #09090d 0%, #08120f 100%);
+}
+.legend {
+  color: #20ff83;
+  letter-spacing: .25em;
+}
+.gateNote {
+  color: #c1ccc5;
+  letter-spacing: .12em;
+}
+.enterBtn {
+  background: #20ff83;
+  color: #06372b;
+  clip-path: none;
+  border-radius: 4px;
+  letter-spacing: .14em;
+}
+.enterIcon {
+  color: #20ff83;
+  background: #06372b;
+  border-radius: 2px;
+}
+.enterBtn::after {
+  display: none;
+}
+.skipBtn,
+.intro[data-entered] .skipBtn {
+  opacity: 1;
+  transition-delay: 0s;
+  min-height: 44px;
+  border-radius: 4px;
+  letter-spacing: .12em;
+  background: #09090d;
+  color: #ffffff;
+}
+.skipBtn:focus-visible {
+  outline: 2px solid #20ff83;
+  outline-offset: 3px;
+}
+.soundBtn {
+  top: max(18px, env(safe-area-inset-top));
+}
+.act {
+  background: #09090d;
+}
+.person[data-finish="diamond"] {
+  --hi: #ffffff;
+  --mid: #dedee4;
+  --lo: #a2a2ac;
+  --glow: 185 178 190;
+}
+.person[data-finish="diamond"] .kicker i {
+  background: #c8103f;
+}
+.name {
+  font-size: clamp(2.7rem, .85rem + 5.25vw, 6.8rem);
+  line-height: .94;
+}
+.chip {
+  padding: 7px 12px;
+  font-weight: 650;
+  border-radius: 3px;
+  letter-spacing: .07em;
+}
+.entering {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 10px;
+  padding: 7px 11px;
+  border-inline-start: 2px solid #c8103f;
+  color: #ffffff;
+  letter-spacing: .17em;
+  background: rgb(9 9 13 / .76);
+}
+.entering img {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+.entering small {
+  color: #c8c7cc;
+  font-size: .82em;
+  letter-spacing: .05em;
+  text-transform: none;
+}
+@media (max-width: 760px) {
+  .card {
+    top: calc(11svh + env(safe-area-inset-top));
+    gap: 8px;
+  }
+  .name {
+    font-size: clamp(2.35rem, 11.8vw, 3.9rem);
+  }
+  .entering {
+    margin-top: 2px;
+    padding: 4px 8px;
+  }
+  .entering img {
+    width: 21px;
+    height: 21px;
+  }
+  .legend {
+    letter-spacing: .14em;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .stack {
+    gap: 8px;
+    padding: 12px;
+  }
+  .slot {
+    height: 105px;
+    gap: 7px;
+  }
+  .name {
+    font-size: clamp(1.8rem, 6vw, 3.4rem);
+  }
+  .card {
+    gap: 6px;
+  }
+  .entering {
+    margin-top: 0;
+  }
+}
