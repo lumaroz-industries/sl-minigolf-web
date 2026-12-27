@@ -1,0 +1,31 @@
+# Checks the Android apps' signing key (repository secrets SL_ADMIN_KEYSTORE_BASE64 and
+# SL_ADMIN_KEYSTORE_PASSWORD): it must open with its password and be the key the apps
+# were signed with (the fingerprint the website lists in /.well-known/assetlinks.json).
+# Builds nothing and publishes nothing. Run by hand: Actions → "Check the app signing key".
+name: Check the app signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the key and compare its fingerprint
+        env:
+          KEYSTORE: ${{ secrets.SL_ADMIN_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.SL_ADMIN_KEYSTORE_PASSWORD }}
+          EXPECTED: "F9:7C:58:71:30:62:26:50:D2:86:7E:0C:61:18:59:A3:30:EF:01:44:2F:0E:65:43:90:4D:6F:A2:31:19:ED:89"
+        run: |
+          set -eu
+          if [ -z "$KEYSTORE" ] || [ -z "$PASSWORD" ]; then echo "::error::SIGNING KEY: missing (add both secrets)"; exit 1; fi
+          umask 077
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/k.jks" || { echo "::error::SIGNING KEY: SL_ADMIN_KEYSTORE_BASE64 is not valid base64"; exit 1; }
+          fp=$(keytool -list -v -keystore "$RUNNER_TEMP/k.jks" -storepass:env PASSWORD -alias sladmin 2>&1 | awk '/SHA256:/ {print $2; exit}') || true
+          rm -f "$RUNNER_TEMP/k.jks"
+          if [ -z "$fp" ]; then echo "::error::SIGNING KEY: could not open it (wrong password, or not the key file)"; exit 1; fi
+          echo "certificate fingerprint: $fp"
+          if [ "$fp" = "$EXPECTED" ]; then echo "SIGNING KEY: correct - it opens with its password and is the apps' key"; else echo "::error::SIGNING KEY: opens, but it is a different key from the apps'"; exit 1; fi
