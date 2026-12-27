@@ -85,20 +85,6 @@ export default async function PlayersPage() {
 
   return (
     <div className={styles.page}>
-      <div className={`container ${styles.launchpad}`}>
-        <div className={styles.launchLead}>
-          <span className="kicker">SL Mini Golf Association</span>
-          <h1>Meet the <em>players.</em></h1>
-          <p>Find the people representing the sport, from local districts to the international stage.</p>
-          <a className={styles.launchAction} href="#directory-title">Search player directory</a>
-        </div>
-        <div className={styles.launchStats}>
-          <div><b>{players.length}</b><span>Players</span></div>
-          <div><b>{districts.districts.length}</b><span>Districts</span></div>
-          <div><b>{players.reduce((n,p)=>n+totalMedals(medalTotals(p)),0)}</b><span>Medals</span></div>
-          <a href="#top-title">Featured line-up</a>
-        </div>
-      </div>
       {/* Maharashtra's Top 7: the original line-up and its animation, on the gold section. */}
       <section className={`${ls.section} ${styles.featured}`} data-theme="top" aria-labelledby="top-title">
         {topNumber && (
@@ -108,9 +94,9 @@ export default async function PlayersPage() {
         )}
         <header className={`container ${styles.header}`}>
           <span className={styles.kicker}>{content.kicker}</span>
-          <h2 id="top-title" className={styles.title}>
+          <h1 id="top-title" className={styles.title}>
             <Heading text={content.heading} />
-          </h2>
+          </h1>
           <p className={styles.intro}>{content.intro}</p>
         </header>
         <div className={styles.stageWrap}>
