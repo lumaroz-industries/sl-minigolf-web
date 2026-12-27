@@ -52,8 +52,10 @@ the switch. Copy what is worth keeping from it into this repo.
   Workers.
 - Analytics moves from Upstash into D1 (the old site uses Upstash via
   `KV_REST_API_URL`/`KV_REST_API_TOKEN`).
-- APK downloads: keep the APK on GitHub Releases (free); `/download` counts each download and redirects there; old
-  counts come from GitHub release download counts.
+- APK downloads: the apps' code is in `android/` here, built by the "SL Mini Golf APK" / "SL Admin APK"
+  workflows as releases of this repo (tags `sl-app-vN` / `sl-admin-vN`, numbering continues from 7). Each
+  deploy puts the newest APKs at `/app/` on the website; `/download` (and `/download/admin`) counts the
+  click and redirects there. Moved from the old repository on 27 Dec 2026.
 - Domain: free Cloudflare subdomain (`*.pages.dev` / `*.workers.dev`), plus a
   free eu.org domain if obtained. At the end, the Vercel site becomes a fast
   redirect to the new address (old paths map to new paths).

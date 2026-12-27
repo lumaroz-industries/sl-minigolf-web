@@ -1,0 +1,49 @@
+# One-time: copies the Android app releases (SL-Mini-Golf.apk, SL-Admin.apk, versions 1-6)
+# from the old repository into this one, with their titles and notes, so the old
+# repository can be made private or deleted. Releases already here are skipped.
+# Also says whether the apps' signing key (repository secrets) is set up here.
+name: Copy app releases from the old repository
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is the signing key set up in this repository?
+        env:
+          KEYSTORE: ${{ secrets.SL_ADMIN_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.SL_ADMIN_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE" ] && [ -n "$PASSWORD" ]; then echo "SIGNING KEY: set up here"; else echo "SIGNING KEY: missing here"; fi
+
+      - name: Copy every release (oldest first)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLD: lumaroz-industries/sl-mini-golf-association
+        run: |
+          curl -fsSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$OLD/releases?per_page=100" > releases.json
+          jq -c 'map(select(.draft | not)) | sort_by(.published_at) | .[] | {tag: .tag_name, name: .name, body: (.body // ""), assets: [.assets[] | {name, url: .browser_download_url, size}]}' releases.json > list.jsonl
+          echo "Releases in the old repository: $(wc -l < list.jsonl)"
+          while read -r r; do
+            tag=$(jq -r .tag <<<"$r")
+            if gh release view "$tag" >/dev/null 2>&1; then echo "already here: $tag"; continue; fi
+            mkdir -p "dl/$tag"
+            files=()
+            while read -r a; do
+              n=$(jq -r .name <<<"$a"); u=$(jq -r .url <<<"$a"); want=$(jq -r .size <<<"$a")
+              curl -fsSL "$u" -o "dl/$tag/$n"
+              got=$(stat -c %s "dl/$tag/$n")
+              [ "$got" = "$want" ] || { echo "::error::$tag/$n is $got bytes, expected $want"; exit 1; }
+              files+=("dl/$tag/$n")
+            done < <(jq -c '.assets[]' <<<"$r")
+            gh release create "$tag" "${files[@]}" --target main --title "$(jq -r .name <<<"$r")" --notes "$(jq -r .body <<<"$r")"
+            echo "copied: $tag ($(cd "dl/$tag" && sha256sum * | tr '\n' ' '))"
+          done < list.jsonl
+          echo "Releases here now: $(gh release list --limit 100 | wc -l)"

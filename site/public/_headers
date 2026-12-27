@@ -28,3 +28,9 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
 /vendor/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
+
+# The Android apps (put here by the deploy): always the newest file, saved by the browser.
+/app/*
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment
+  Cache-Control: no-cache

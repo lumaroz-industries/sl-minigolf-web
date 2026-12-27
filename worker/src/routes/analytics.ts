@@ -8,12 +8,14 @@ import type { Env } from "../index";
 import { requireUser } from "../auth";
 import { body, istDay, json } from "../http";
 
-const REPO = "lumaroz-industries/sl-mini-golf-association";
-/** Used only if GitHub can't be reached and nothing is cached yet. */
-const FALLBACK = {
-  app: `https://github.com/${REPO}/releases/download/sl-app-v5/SL-Mini-Golf.apk`,
-  admin: `https://github.com/${REPO}/releases/download/sl-admin-v6/SL-Admin.apk`,
-};
+/** The Android apps, served by the website itself (the deploy puts the newest releases there). */
+const APK = { app: "/app/SL-Mini-Golf.apk", admin: "/app/SL-Admin.apk" };
+/**
+ * Until 27 Dec 2026 the apps were downloaded from the old repository's releases,
+ * where GitHub counted 108 downloads; from that day the website counts them itself.
+ */
+const OLD_GITHUB_DOWNLOADS = 108;
+const SERVED_HERE_FROM = "2026-12-27";
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp|python|curl|wget|httpclient/i;
 const LIVE_MS = 3 * 60_000; // pages ping every 90 s while visible
 
@@ -53,11 +55,11 @@ export async function analytics(req: Request, env: Env, path: string): Promise<R
     if (!BOT.test(req.headers.get("user-agent") ?? "")) {
       await env.DB.prepare("insert into downloads (day, count) values (?, 1) on conflict(day) do update set count = count + 1").bind(istDay()).run();
     }
-    return Response.redirect(await latestApk(env, "app"), 307);
+    return Response.redirect(new URL(APK.app, req.url).toString(), 307);
   }
 
   if (path === "/download/admin" || path === "/download/admin/") {
-    return Response.redirect(await latestApk(env, "admin"), 307);
+    return Response.redirect(new URL(APK.admin, req.url).toString(), 307);
   }
 
   if (path === "/api/admin/analytics" && m === "GET") {
@@ -65,50 +67,6 @@ export async function analytics(req: Request, env: Env, path: string): Promise<R
     return json({ ok: true, stats: await stats(env) });
   }
   return null;
-}
-
-/**
- * The newest APK of an app on GitHub Releases (tags sl-app-vN / sl-admin-vN),
- * so a new release needs no code change. Cached for 10 minutes.
- */
-async function latestApk(env: Env, kind: "app" | "admin"): Promise<string> {
-  const key = `apk_${kind}`;
-  const cached = await env.DB.prepare("select value from meta where key = ?").bind(key).first<{ value: string }>();
-  const [url, at] = (cached?.value ?? "|0").split("|");
-  if (url && Date.now() - Number(at) < 600_000) return url;
-  try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { "User-Agent": "sl-minigolf-download", Accept: "application/vnd.github+json" } });
-    if (!res.ok) throw new Error(String(res.status));
-    const releases = await res.json<Array<{ tag_name: string; draft: boolean; assets: Array<{ name: string; browser_download_url: string }> }>>();
-    const version = (t: string) => Number(t.match(/-v(\d+)$/)?.[1] ?? -1);
-    const best = releases
-      .filter((r) => !r.draft && r.tag_name.startsWith(`sl-${kind}-v`))
-      .sort((a, b) => version(b.tag_name) - version(a.tag_name))
-      .map((r) => r.assets.find((a) => a.name.endsWith(".apk")))
-      .find(Boolean);
-    if (!best) throw new Error("no release");
-    await env.DB.prepare("insert or replace into meta (key, value) values (?, ?)").bind(key, `${best.browser_download_url}|${Date.now()}`).run();
-    return best.browser_download_url;
-  } catch {
-    return url || FALLBACK[kind];
-  }
-}
-
-/** All-time APK downloads counted by GitHub (cached for an hour). */
-async function githubDownloads(env: Env): Promise<number> {
-  const cached = await env.DB.prepare("select value from meta where key = 'gh_downloads'").first<{ value: string }>();
-  const [count, at] = (cached?.value ?? "0|0").split("|").map(Number);
-  if (Date.now() - at < 3600_000) return count;
-  try {
-    const res = await fetch("https://api.github.com/repos/lumaroz-industries/sl-mini-golf-association/releases?per_page=100", { headers: { "User-Agent": "sl-minigolf-analytics", Accept: "application/vnd.github+json" } });
-    if (!res.ok) throw new Error(String(res.status));
-    const releases = await res.json<Array<{ assets: Array<{ name: string; download_count: number }> }>>();
-    const n = releases.flatMap((r) => r.assets).filter((a) => a.name.endsWith(".apk")).reduce((t, a) => t + a.download_count, 0);
-    await env.DB.prepare("insert or replace into meta (key, value) values ('gh_downloads', ?)").bind(`${n}|${Date.now()}`).run();
-    return n;
-  } catch {
-    return count;
-  }
 }
 
 type Period = { day: number; week: number; month: number; total: number };
@@ -153,10 +111,16 @@ async function stats(env: Env) {
     liveApp: l.app,
     visitors: visitors.results[0] as { day: number; week: number; month: number },
     views: views.results[0] as { day: number; week: number; month: number },
-    app: { users: (app.results[0] as { users: number }).users, downloads: Math.max(await githubDownloads(env), button), button },
+    app: { users: (app.results[0] as { users: number }).users, downloads: Math.max(OLD_GITHUB_DOWNLOADS + (await downloadsSince(env, SERVED_HERE_FROM)), button), button },
     links: { people: linkPeople.results[0] as Period, opens: linkOpens.results[0] as Period },
     daily,
     pages: pages.results as Array<{ path: string; views: number }>,
     at: now,
   };
+}
+
+/** App downloads the website counted from a day on (the "Get the app" button). */
+async function downloadsSince(env: Env, day: string): Promise<number> {
+  const row = await env.DB.prepare("select coalesce(sum(count), 0) as n from downloads where day >= ?").bind(day).first<{ n: number }>();
+  return row?.n ?? 0;
 }

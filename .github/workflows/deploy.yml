@@ -10,10 +10,6 @@ on:
       reason:
         description: "Why (filled in by the admin)"
         required: false
-      reimport:
-        description: "Copy the content again from the old website (replaces all content and photos in the new one!)"
-        type: boolean
-        default: false
 
 # One deploy at a time; a newer request waits and builds the latest content.
 concurrency:
@@ -49,24 +45,15 @@ jobs:
       - run: npx wrangler d1 migrations apply DB --remote
         working-directory: worker
 
-      # Only when started by hand with "reimport" ticked: clear the content store,
-      # so the next step copies the old website's content again.
-      - name: Clear content for a fresh copy
-        if: ${{ inputs.reimport == true }}
-        working-directory: worker
-        run: npx wrangler d1 execute DB --remote --yes --command "delete from file_chunks where path like 'src/%' or path like 'public/%'; delete from files where path like 'src/%' or path like 'public/%';"
-
-      # First run (or after the step above): copy the old website's content into the database.
-      - name: Import content (when the store is empty)
+      # The content lives only in the database now (the old website's repository is no longer
+      # used). If it is ever empty, stop here rather than publish an empty website: restore
+      # it from a backup first (Actions → "Export players data" makes one).
+      - name: Content store check
         working-directory: worker
         run: |
           n=$(npx wrangler d1 execute DB --remote --json --command "select count(*) as n from files where path like 'src/%'" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s)[0].results[0].n))')
           echo "Content files in the store: $n"
-          if [ "$n" = "0" ]; then
-            git clone --depth 1 https://github.com/lumaroz-industries/sl-mini-golf-association.git /tmp/old-site
-            node ../scripts/import-content.mjs /tmp/old-site /tmp/import.sql
-            npx wrangler d1 execute DB --remote --file /tmp/import.sql --yes
-          fi
+          if [ "$n" = "0" ]; then echo "::error::The content store is empty. Restore it from a backup before deploying."; exit 1; fi
 
       - name: Content patches
         run: node scripts/content-patches.mjs
@@ -85,6 +72,22 @@ jobs:
           restore-keys: images-
       - name: Resize images
         run: node scripts/images.mjs
+
+      # The Android apps: the newest SL Mini Golf and SL Admin releases of this repository
+      # (built by the "SL Mini Golf APK" and "SL Admin APK" workflows), served by the
+      # website at /app/ (the "Get the app" links go there through /download).
+      - name: App downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/out/app
+          for pair in app:SL-Mini-Golf admin:SL-Admin; do
+            kind=${pair%%:*}; file=${pair#*:}.apk
+            tag=$(gh release list --limit 100 --json tagName --jq "[.[].tagName | select(test(\"^sl-$kind-v[0-9]+$\"))] | sort_by(sub(\"^sl-$kind-v\"; \"\") | tonumber) | last // empty")
+            if [ -z "$tag" ]; then echo "::warning::No $file release yet"; continue; fi
+            gh release download "$tag" -p "$file" -D site/out/app --clobber
+            echo "$file: $tag, $(stat -c %s "site/out/app/$file") bytes"
+          done
 
       - name: Deploy
         run: npx wrangler deploy
