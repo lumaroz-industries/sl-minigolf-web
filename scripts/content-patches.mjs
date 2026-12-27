@@ -11,6 +11,8 @@
 // "ifEquals": { "<field>": value } only applies the JSON ops while those fields
 // still hold those values (e.g. a cut-out only for the photo it was made from);
 // otherwise the patch is skipped (and tried again on the next deploy).
+// "textPath" with "replaceText": [{ from, to }] edits a text file (an article's
+// markdown): each "from" becomes "to" wherever it appears; nothing else changes.
 // Env: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, D1_ID.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -106,6 +108,25 @@ for (const p of patches) {
   }
   if (removed.length) console.log(`removed ${removed.length} files (${p.why})`);
 
+  // Text edits in a file (an article's markdown); the previous version is kept in history.
+  if (p.textPath) {
+    const rows = (await query("select hex(data) as h from file_chunks where path = ? order by idx", [p.textPath]))[0].results;
+    if (!rows.length) { console.log(`skip (missing): ${p.textPath}`); continue; }
+    const before = Buffer.concat(rows.map((r) => Buffer.from(r.h, "hex"))).toString("utf8");
+    let after = before;
+    for (const { from, to } of p.replaceText ?? []) after = after.split(from).join(to);
+    if (after === before) console.log(`up to date: ${p.textPath}`);
+    else {
+      const id = await nextCommit();
+      await query([
+        `insert or ignore into files (path, mime, size, sha256, chunks, created_at, created_by) select ${q(`.history/${id}/${p.textPath}`)}, mime, size, sha256, chunks, ${Date.now()}, created_by from files where path = ${q(p.textPath)}`,
+        `insert or ignore into file_chunks (path, idx, data) select ${q(`.history/${id}/${p.textPath}`)}, idx, data from file_chunks where path = ${q(p.textPath)}`,
+      ].join(";\n"));
+      await addFile(p.textPath, Buffer.from(after, "utf8"));
+      await query(`insert into commits (id, at, user_name, message, paths) values (${id}, ${Date.now()}, 'Website update', ${q(`Website update: ${p.why}`)}, ${q(JSON.stringify([p.textPath]))})`);
+      console.log(`patched: ${p.textPath} (${p.why}), commit ${id}`);
+    }
+  }
   if (p.path) {
     const rows = (await query("select hex(data) as h from file_chunks where path = ? order by idx", [p.path]))[0].results;
     if (!rows.length) { console.log(`skip (missing): ${p.path}`); continue; }

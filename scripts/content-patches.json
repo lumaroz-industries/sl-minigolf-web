@@ -2093,5 +2093,28 @@
         ]
       }
     }
+  },
+  {
+    "once": "handle-chaitu-p-social-1",
+    "why": "Chaitanya Payghan's Instagram is now @_chaitu_p",
+    "path": "src/content/sources/local/social.json",
+    "ifEquals": {
+      "accounts.6.id": "chaitanya-payghan-instagram",
+      "accounts.6.url": "https://www.instagram.com/chaitux2859/"
+    },
+    "set": {
+      "accounts.6.url": "https://www.instagram.com/_chaitu_p/"
+    }
+  },
+  {
+    "once": "handle-chaitu-p-article-1",
+    "why": "Chaitanya Payghan's Instagram is now @_chaitu_p (Beyond the Green article)",
+    "textPath": "src/content/sources/local/articles/beyond-the-green-inside-sl-mini-golf-association.md",
+    "replaceText": [
+      {
+        "from": "[@chaitux2859](https://www.instagram.com/chaitux2859/)",
+        "to": "[@_chaitu_p](https://www.instagram.com/_chaitu_p/)"
+      }
+    ]
   }
 ]
