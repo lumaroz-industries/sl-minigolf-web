@@ -19,7 +19,7 @@ export interface NavItem {
 
 export const navigation: NavItem[] = [
   { label: "Home", href: "/", status: "live", summary: "SL Mini Golf Association" },
-  { label: "Players", href: "/players", status: "hidden", summary: "Profiles of the players shaping Indian mini golf." },
+  { label: "Players", href: "/players", status: "live", summary: "Profiles of the players shaping Indian mini golf." },
   { label: "Officials", href: "/officials", status: "live", summary: "The officials behind mini golf in India and Maharashtra." },
   { label: "Articles", href: "/articles", status: "live", summary: "Stories, journeys and features from the mini-golf community." },
   { label: "Updates", href: "/updates", status: "live", summary: "News and announcements from the platform." },
