@@ -71,3 +71,8 @@ Initial implementation: public CSS palette/typography/radius/interaction changes
 - Balanced founder/designer cards at the same height and prominence, retained real portraits, names, roles and Instagram handles. The designer's studio signature uses the approved LUMAROZ mark without replacing individual attribution or claiming ownership.
 - Added a consistent porcelain masthead to Articles, Updates, Gallery, Contact and Social Media; retained the news desk, gallery photography, filtering, forms and social orbit. Article detail reading body receives a locally scoped light palette; related content, global navigation and admin remain dark. Updated spacing on album and update detail pages.
 - Static/source checks only; responsive and embedded-content visual QA is pending. No route visibility, data, backend, admin or deployment changes.
+
+### Phase 4 — directory and content-system cohesion
+- Officials masthead joins the editorial family; credential cards, names and level accents remain, with clearer hierarchy and subtle borders. Existing player directory, district cards, profiles, Top Seven foil and competition-level sections are refined without changing underlying competition, medal, roster or route-visibility data.
+- Shared article, news and gallery cards and their browse/search/filter controls now use cohesive spacing, type sizing, surface treatments and keyboard-focus/target sizes. These changes are cosmetic; the existing admin and content model are unchanged.
+- Runtime visual regression, builds and accessibility checks are still required on a complete checkout (including images, fonts and dependencies). Do not merge/deploy without them.

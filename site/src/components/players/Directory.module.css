@@ -186,3 +186,23 @@
 .more button:hover {
   background: var(--white);
 }
+
+/* The filter controls retain the underlying district and competition-level logic. */
+.title {
+  font-size: clamp(2rem, 1.4rem + 3vw, 4.25rem);
+  line-height: 1.04;
+  font-stretch: 105%;
+  text-wrap: balance;
+}
+.filters {
+  padding: 14px;
+  background: #101a17;
+  border: 1px solid #344c41;
+  border-radius: 6px;
+}
+.level {
+  min-height: 44px;
+  border-radius: 4px;
+  letter-spacing: .075em;
+}
+.more button { min-height: 44px; border-radius: 4px; }

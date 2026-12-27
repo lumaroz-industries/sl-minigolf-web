@@ -303,3 +303,12 @@
   max-width: 100%;
   overflow-wrap: break-word;
 }
+
+/* A consistent, compact heading scale across competition-level sections. */
+.title {
+  font-size: clamp(2rem, 1.4rem + 3.2vw, 4.6rem);
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.district { border-radius: 5px; }
+.all { border-radius: 4px; min-height: 44px; }

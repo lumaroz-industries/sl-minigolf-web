@@ -503,3 +503,19 @@
     display: none;
   }
 }
+
+/* Profile information is easier to scan below the existing portrait. */
+.name {
+  font-size: clamp(2.45rem, 1.35rem + 4.3vw, 5.7rem);
+  line-height: 1.02;
+  font-stretch: 108%;
+  overflow-wrap: anywhere;
+}
+.portrait { border-radius: 8px; }
+.board {
+  border-radius: 6px;
+  overflow: hidden;
+  background: #101a17;
+}
+.h2 { line-height: 1.1; }
+.resultList { border-radius: 5px; }

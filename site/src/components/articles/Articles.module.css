@@ -536,3 +536,7 @@
     animation: none;
   }
 }
+
+.card { border-radius: 6px; clip-path: none; }
+.cardTitle { line-height: 1.16; }
+.filter { min-height: 44px; border-radius: 4px; }

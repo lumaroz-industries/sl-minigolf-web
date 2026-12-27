@@ -228,3 +228,9 @@
     order: -1;
   }
 }
+
+/* The feature retains its real editorial cover and article metadata. */
+.feature { border-radius: 8px; overflow: hidden; }
+.featureTitle, .rowTitle { font-weight: 800; line-height: 1.12; }
+.featureExcerpt, .rowExcerpt { line-height: 1.65; }
+.rowCover { border-radius: 5px; overflow: hidden; }
