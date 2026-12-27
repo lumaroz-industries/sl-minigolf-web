@@ -1,0 +1,104 @@
+/* The editorial interlude after the original cinematic fall. */
+.section {
+  background: #f4f1eb;
+  color: #162a22;
+  padding-block: clamp(64px, 7vw, 114px);
+  border-block: 1px solid #d8ddd4;
+  color-scheme: light;
+}
+.header {
+  max-width: 790px;
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+.header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 3vw, 4.55rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  color: #06372b;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  margin: 0;
+  list-style: none;
+  background: #d0d9d1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.grid > li {
+  min-width: 0;
+}
+.card {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 38px);
+  min-height: 164px;
+  background: #fdfbf6;
+  color: #162a22;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+.card:hover,
+.card:focus-visible {
+  background: #06372b;
+  color: #f4f1eb;
+}
+.card:focus-visible {
+  outline: 3px solid #00a86b;
+  outline-offset: -4px;
+}
+.copy {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + .65vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.copy p {
+  margin: 0;
+  font-size: .94rem;
+  line-height: 1.55;
+  color: #50675a;
+  max-width: 32ch;
+}
+.card:hover p,
+.card:focus-visible p {
+  color: #d2e5d9;
+}
+.arrow {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: #216348;
+}
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  color: #65d5a6;
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { min-height: 116px; padding: 20px; gap: 14px; }
+}

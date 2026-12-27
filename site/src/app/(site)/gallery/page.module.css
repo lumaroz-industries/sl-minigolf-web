@@ -127,3 +127,50 @@
   font-size: 1.15em;
   font-weight: 900;
 }
+
+/* A neutral editorial introduction gives the real event photos the emphasis. */
+.header {
+  --fg: #162a22;
+  --fg-muted: #50675a;
+  --fg-subtle: #596e61;
+  --accent: #216348;
+  --accent-ink: #f4f1eb;
+  --line: #dce3da;
+  --line-strong: #c7d3c9;
+  color: #162a22;
+  background: #f4f1eb;
+  color-scheme: light;
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 54px);
+
+  align-self: stretch;
+  align-content: center;
+  gap: 16px;
+}
+
+.title {
+  font-size: clamp(2rem, 1.25rem + 3.3vw, 4.7rem);
+  font-weight: 800;
+  font-stretch: 105%;
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: inherit;
+}
+.intro {
+  line-height: 1.65;
+}
+
+.title em { color: #216348; }
+.mosaic {
+  clip-path: none;
+  border-radius: 8px;
+  align-self: stretch;
+}
+.mosaicLabel {
+  background: #06372b;
+  color: #f4f1eb;
+  letter-spacing: .06em;
+}
+.stats { border-radius: 4px; }

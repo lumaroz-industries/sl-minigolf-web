@@ -265,3 +265,109 @@
     aspect-ratio: 4 / 5.2;
   }
 }
+
+/* MARK II: the two creators have exactly the same visual weight. */
+.section {
+  background: #09090d;
+  border-top: 1px solid #26382f;
+}
+.title {
+  font-size: clamp(2rem, 1.4rem + 3vw, 4.35rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.grid {
+  gap: clamp(16px, 2.4vw, 30px);
+  align-items: start;
+}
+.item:nth-child(2) {
+  margin-top: 0;
+}
+.card {
+  clip-path: none;
+  border-radius: 8px;
+  border-color: #39463f;
+  background: linear-gradient(160deg, #1c2821, #09090d 70%);
+}
+.card[data-finish="gold"] {
+  --hi: #f3dda7;
+  --mid: #e3c27a;
+  --lo: #c1a264;
+  --glow: 227 194 122;
+  border-color: #6a5a3b;
+  background: linear-gradient(160deg, #2a261d, #09090d 72%);
+}
+.card[data-finish="diamond"] {
+  --hi: #f4f1eb;
+  --mid: #dce0e3;
+  --lo: #a0a4ab;
+  --glow: 204 208 213;
+  border-color: #404048;
+  background: linear-gradient(160deg, #24242c, #09090d 72%);
+}
+.ghost {
+  -webkit-text-stroke: 1px rgb(var(--glow) / .18);
+}
+.top {
+  justify-content: flex-end;
+}
+.emblem {
+  border-radius: 3px;
+  background: rgb(9 9 13 / .82);
+  border: 1px solid rgb(var(--glow) / .55);
+  color: var(--hi);
+  letter-spacing: .12em;
+}
+.fade {
+  height: 62%;
+  background: linear-gradient(180deg, transparent, rgb(9 9 13 / .86) 65%, #09090d 100%);
+}
+.plate {
+  gap: 10px;
+}
+.name {
+  font-size: clamp(1.85rem, 9.3cqw, 3.8rem);
+  line-height: .95;
+}
+.chip {
+  font-weight: 650;
+  letter-spacing: .055em;
+  border-radius: 3px;
+}
+.signature {
+  letter-spacing: .09em;
+  font-weight: 650;
+  color: #cbd0cc;
+}
+.studio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-inline-start: 2px solid #c8103f;
+  padding: 5px 9px;
+  color: #f4f1eb;
+  background: rgb(255 255 255 / .045);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.studio img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.studio small {
+  font-size: .88em;
+  color: #cbd0cc;
+  font-weight: 500;
+  letter-spacing: .015em;
+}
+@media (max-width: 440px) {
+  .card { aspect-ratio: 4 / 5.7; }
+  .plate { gap: 8px; }
+  .studio { font-size: 10px; padding: 4px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .photoWrap { transform: none; }
+}

@@ -107,3 +107,12 @@
 .pagerNext {
   text-align: right;
 }
+
+/* Keep the timeline and announcements in the dark sports-editorial context. */
+.pager {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.pagerLink {
+  min-height: 82px;
+}

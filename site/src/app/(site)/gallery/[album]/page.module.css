@@ -169,3 +169,14 @@
     transform: scale(1.05);
   }
 }
+
+/* Album identity remains over its real photography; improve scan and fit. */
+.title {
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.albumCard {
+  border-radius: 6px;
+  overflow: hidden;
+}

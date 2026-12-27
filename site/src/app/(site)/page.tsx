@@ -4,6 +4,7 @@ import { Journey } from "@/sections/home/journey/Journey";
 import { PeopleSection } from "@/sections/home/PeopleSection";
 import { BallHero } from "@/sections/home/ball/BallHero";
 import { Atlas } from "@/sections/home/Atlas";
+import { Explore } from "@/sections/home/Explore";
 
 /**
  * Which homepage experience runs:
@@ -33,6 +34,7 @@ export default async function HomePage() {
         <BallHero hero={home.hero} intro={home.intro} visionMission={home.visionMission} community={home.community} />
         {/* The "At a glance" numbers are about the players: hidden while the Players section is. */}
         {isLive("/players") && <Atlas />}
+        <Explore />
         {peopleSection}
       </>
     );

@@ -407,3 +407,40 @@
 .body.body :global(blockquote) {
   padding: 0.55em 0.9em 0.55em 1.6em;
 }
+
+/* Long-form reading on porcelain. Scope every token to the article body, not
+   the navigation, cover image, related cards, or administrative preview. */
+.body {
+  --fg: #162a22;
+  --fg-muted: #50675a;
+  --fg-subtle: #596e61;
+  --accent: #216348;
+  --accent-ink: #f4f1eb;
+  --ink-1: #e9eee6;
+  --line: #dce3da;
+  --line-strong: #c7d3c9;
+  color: #26392e;
+  background: #f4f1eb;
+  color-scheme: light;
+  border: 1px solid #d3ddd2;
+  border-radius: 8px;
+  padding: clamp(20px, 3vw, 40px);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.body :global(pre) {
+  background: #e4eae1;
+  color: #162a22;
+}
+.body :global(blockquote) {
+  background: #e9eee6;
+  border-color: #c7d3c9;
+  border-left-color: #216348;
+}
+.body :global(a) {
+  color: #216348;
+}
+.title {
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}

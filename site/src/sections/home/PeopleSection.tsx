@@ -75,7 +75,6 @@ export function PeopleSection({ content, people, instagram = {}, style = {}, cre
                   <span className={styles.fade} aria-hidden="true" />
 
                   <div className={styles.top} aria-hidden="true">
-                    <span className={styles.number}>{String(i + 1).padStart(2, "0")}</span>
                     <span className={styles.emblem}>
                       <i>◆</i>
                       {emblem}
@@ -97,6 +96,13 @@ export function PeopleSection({ content, people, instagram = {}, style = {}, cre
                     <span className={styles.foot}>
                       {instagram[person.id] && <InstagramHandle {...instagram[person.id]} name={person.name} />}
                       {signature && <span className={styles.signature}>{signature}</span>}
+                      {isDev && (
+                        <span className={styles.studio}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src="/brand/lumaroz-concept75-white.svg" alt="" width={24} height={24} />
+                          <span>LUMAROZ <small>· Design studio</small></span>
+                        </span>
+                      )}
                     </span>
                   </figcaption>
                 </figure>
