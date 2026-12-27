@@ -1,8 +1,8 @@
 name: Export players data
 
-# Started by hand only. Copies the players' content out of the content store
-# (every player's record, the Top 7 line-up, the sections and districts, and
-# the players' photos) as one archive on a temporary, private release of this
+# Started by hand only. Copies the website's content out of the content store
+# (every record: players, officials, articles, updates, gallery, pages; and
+# all their photos) as one archive on a temporary, private release of this
 # (private) repository, to be downloaded and then deleted.
 # Read-only: nothing on the website or in the store changes.
 on:
@@ -52,7 +52,8 @@ jobs:
         run: node scripts/pull-content.mjs
       - if: ${{ inputs.action != 'clean' }}
         name: Package
-        run: tar -czf players-data.tgz site/src/content/sources/local site/public/players
+        # Every content file: the records, and the photos of players, officials, gallery, articles and updates.
+        run: tar -czf players-data.tgz site/src/content/sources/local $(ls -d site/public/players site/public/officials site/public/gallery site/public/articles site/public/updates site/public/build.json 2>/dev/null)
       - if: ${{ inputs.action != 'clean' }}
         name: Hand over (temporary private release; delete it after downloading)
         env:
