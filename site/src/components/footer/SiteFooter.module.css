@@ -357,3 +357,34 @@
     align-items: flex-start;
   }
 }
+
+/* Mark II: equal founder and developer recognition; separate studio provenance. */
+.credit[data-finish="gold"],
+.credit[data-finish="diamond"] {
+  background: var(--surface-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  clip-path: none;
+}
+.credit[data-finish="gold"] .creditRole,
+.credit[data-finish="diamond"] .creditRole { color: var(--fg-muted); }
+.credit[data-finish="gold"] .creditName,
+.credit[data-finish="diamond"] .creditName {
+  background: none;
+  color: var(--fg);
+}
+.studioCredit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-subtle);
+}
+.studioCredit img {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.studioCredit strong {
+  color: var(--fg);
+  font-weight: 750;
+}

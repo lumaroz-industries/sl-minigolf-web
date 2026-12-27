@@ -79,12 +79,14 @@
 .title {
   max-width: 100%;
   min-width: 0;
-  overflow-wrap: break-word;
-  font-size: clamp(1.9rem, 0.2rem + 8.2vw, 9.5rem);
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  font-size: clamp(1.55rem, 5.6vw, 6.25rem);
   font-weight: 900;
   font-stretch: var(--wide);
   text-transform: uppercase;
-  line-height: 0.84;
+  line-height: 0.98;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }

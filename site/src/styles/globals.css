@@ -381,3 +381,37 @@ main:focus {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Public Mark II typography and interaction foundation. Admin stays unchanged. */
+body:has(#main-content)::before {
+  background: none;
+  border-inline-color: var(--pitch-line);
+}
+body:has(#main-content) :is(h1, h2, h3, h4) {
+  letter-spacing: -0.035em;
+}
+body:has(#main-content) .btn {
+  clip-path: none;
+  border-radius: var(--radius);
+  min-height: 48px;
+  font-stretch: 100%;
+  letter-spacing: 0.045em;
+}
+body:has(#main-content) .btn-ball {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+body:has(#main-content) .btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#main-content) .btn::before,
+  body:has(#main-content) .btn-ball {
+    transition: none;
+  }
+  body:has(#main-content) .page-enter {
+    animation: none;
+  }
+}

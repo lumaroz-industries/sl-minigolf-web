@@ -285,3 +285,25 @@
     display: none;
   }
 }
+
+/* Mark II shell: legible, steady navigation instead of a transparent broadcast strip. */
+.header::before { opacity: 0; }
+.header::after { opacity: 1; }
+.header[data-menu-open]::after { opacity: 0; }
+.quick {
+  padding-inline: clamp(7px, 0.8vw, 13px);
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+.quick[aria-current="page"]::after {
+  height: 2px;
+  transform: none;
+}
+.toggle {
+  min-height: 44px;
+  clip-path: none;
+  border-radius: var(--radius);
+  letter-spacing: 0.065em;
+  font-stretch: 100%;
+}
