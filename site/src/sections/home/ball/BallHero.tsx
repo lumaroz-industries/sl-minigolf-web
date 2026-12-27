@@ -72,6 +72,12 @@ function afterIntro(fn: () => void) {
   const mo = new MutationObserver(() => !introOn() && run());
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-intro"] });
   window.addEventListener("sl-intro-done", run, { once: true });
+  if (!introOn()) run();
+  return () => {
+    fired = true;
+    window.removeEventListener("sl-intro-done", run);
+    mo.disconnect();
+  };
 }
 
 export function BallHero({
@@ -89,6 +95,7 @@ export function BallHero({
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const cancelSkip = useRef<() => void>(() => {});
   const [mode, setMode] = useState<"static" | "live">("live");
 
   useEffect(() => {
@@ -116,6 +123,47 @@ export function BallHero({
     let onScreen = true;
     let cancelled = false;
     let raf = 0;
+    let readyTimeout = 0;
+    let removeUnlock = () => {};
+    let stopIntroWait = () => {};
+    const stopRuntime = () => {
+      cancelled = true;
+      window.clearTimeout(readyTimeout);
+      stopIntroWait();
+      cancelAnimationFrame(raf);
+      removeUnlock();
+      cancelSkip.current();
+      audio?.dispose();
+      audio = undefined;
+      scene?.dispose();
+      scene = undefined;
+    };
+    const fallback = () => {
+      if (cancelled) return;
+      stopRuntime();
+      el.removeAttribute("data-ready");
+      // Discard the last scroll-driven visibility before showing the stacked story.
+      st.querySelectorAll<HTMLElement>("[data-note]").forEach((note) => {
+        note.style.removeProperty("visibility");
+        note.style.removeProperty("--o");
+      });
+      st.removeAttribute("data-formed");
+      st.removeAttribute("data-started");
+      setMode("static");
+    };
+    const onContextLost = () => fallback();
+    cv.addEventListener("webglcontextlost", onContextLost);
+    // The loading watchdog begins only after the opening has released the stage.
+    const introReady = new Promise<void>((resolve) => {
+      const ready = () => {
+        if (!cancelled) readyTimeout = window.setTimeout(fallback, 12000);
+        resolve();
+      };
+      if (introOn()) {
+        const stop = afterIntro(ready);
+        stopIntroWait = () => { stop(); resolve(); };
+      } else ready();
+    });
     const light = Math.min(window.innerWidth, window.innerHeight) < 600 || (navigator.hardwareConcurrency ?? 8) <= 4;
 
     const progress = () => {
@@ -133,6 +181,7 @@ export function BallHero({
 
     // Page-side effects that follow the scene: vignette strength and the logo/tagline reveal.
     const sync = () => {
+      if (cancelled) return;
       if (scene) {
         scene.setProgress(progress());
         st.style.setProperty("--speed", scene.intensity.toFixed(3));
@@ -157,6 +206,10 @@ export function BallHero({
           segEls.forEach((el, i) => el.toggleAttribute("data-on", i === active));
         }
         audio?.update(scene.audio, onScreen);
+        if (!el.hasAttribute("data-ready")) {
+          window.clearTimeout(readyTimeout);
+          el.setAttribute("data-ready", "");
+        }
       }
       raf = requestAnimationFrame(sync);
     };
@@ -164,20 +217,16 @@ export function BallHero({
     (async () => {
       try {
         const [{ BallScene }, { FallAudio }] = await Promise.all([import("./ballScene"), import("./fallSound")]);
+        // The modules can download behind the gate; rendering waits for the intro.
+        await introReady;
         if (cancelled) return;
-        // Build between frames, and not at all while the opening intro plays (it gets every frame).
         const pause = () =>
-          new Promise<void>((resolve) => {
-            const next = () => setTimeout(resolve, 0);
-            if (introOn()) afterIntro(next);
-            else requestAnimationFrame(next);
-          });
+          new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
         scene = new BallScene({ canvas: cv, light, onEvent: (e) => audio?.event(e), pause });
         if (location.search.includes("debug-ball")) (window as unknown as { __slBall: unknown }).__slBall = scene;
         await scene.prepare();
         if (cancelled) return;
         place();
-        el.setAttribute("data-ready", "");
         const go = () => {
           if (cancelled || !scene) return;
           scene.start();
@@ -205,12 +254,11 @@ export function BallHero({
         // Wait for the Enter screen and the intro to finish: otherwise (where the
         // browser allows sound without a tap, as in the app) the wind plays
         // behind the Enter screen and mixes with the intro.
-        if (introOn()) afterIntro(go);
-        else go();
+        go();
       } catch (err) {
+        if (cancelled) return;
         console.error("Hero animation unavailable:", err);
-        setMode("static");
-        el.setAttribute("data-ready", "");
+        fallback();
       }
     })();
 
@@ -221,7 +269,6 @@ export function BallHero({
     window.addEventListener("resize", onResize);
     const noteEls = Array.from(st.querySelectorAll<HTMLElement>("[data-note]"));
     const segEls = Array.from(st.querySelectorAll<HTMLElement>("[data-seg]"));
-    let removeUnlock = () => {};
     // The Sound on/off choice (from either button on the page), remembered for next time.
     const offSound = onSoundChange((on) => {
       if (!audio) return;
@@ -234,14 +281,11 @@ export function BallHero({
     });
     io.observe(el);
     return () => {
-      cancelled = true;
-      cancelAnimationFrame(raf);
+      stopRuntime();
+      cv.removeEventListener("webglcontextlost", onContextLost);
       window.removeEventListener("resize", onResize);
       io.disconnect();
-      removeUnlock();
       offSound();
-      audio?.dispose();
-      scene?.dispose();
     };
   }, []);
 
@@ -306,10 +350,15 @@ export function BallHero({
               if (to <= from) return;
               const duration = 1800;
               const start = performance.now();
+              cancelSkip.current();
               let stop = false;
+              let frame = 0;
               const cancel = () => {
                 stop = true;
+                cancelAnimationFrame(frame);
+                for (const ev of ["wheel", "touchstart", "keydown"]) window.removeEventListener(ev, cancel);
               };
+              cancelSkip.current = cancel;
               // Scrolling yourself takes over again.
               for (const ev of ["wheel", "touchstart", "keydown"]) window.addEventListener(ev, cancel, { once: true, passive: true });
               const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
@@ -317,10 +366,10 @@ export function BallHero({
                 if (stop) return;
                 const k = Math.min(1, (now - start) / duration);
                 window.scrollTo({ top: from + (to - from) * ease(k), behavior: "instant" });
-                if (k < 1) requestAnimationFrame(step);
-                else for (const ev of ["wheel", "touchstart", "keydown"]) window.removeEventListener(ev, cancel);
+                if (k < 1) frame = requestAnimationFrame(step);
+                else cancel();
               };
-              requestAnimationFrame(step);
+              frame = requestAnimationFrame(step);
             }}
           >
             Skip

@@ -172,6 +172,19 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
     };
   }, [home, gone, run, entered]);
 
+  // Escape always dismisses the intro, including the initial Enter screen.
+  useEffect(() => {
+    if (!home || gone || leaving) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      if (entered) setLeaving(true);
+      else setGone(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [home, gone, leaving, entered]);
+
   // Leaving: the sound fades with the picture; the homepage may now use the graphics card.
   useEffect(() => {
     if (!leaving) return;
@@ -179,6 +192,9 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
     window.dispatchEvent(new Event("sl-intro-done"));
     audio.current?.fadeOut(1.2);
     audio.current = null;
+    // A cancelled CSS animation (or an interrupted transition) must never trap the visitor.
+    const fallback = window.setTimeout(() => setGone(true), 1100);
+    return () => window.clearTimeout(fallback);
   }, [leaving]);
 
   // Unmounting mid-intro (navigating away): release the 3D hero.
@@ -316,7 +332,13 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
                     ))}
                   </span>
                   {p.handle && <span className={s.handle}>{p.handle}</span>}
-                  {diamond && <span className={s.entering}>Entering Super Legends Mini Golf Association</span>}
+                  {diamond && (
+                    <span className={s.entering}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/brand/lumaroz-concept75-white.svg" alt="" width={26} height={26} />
+                      <span>LUMAROZ <small>· Design studio</small></span>
+                    </span>
+                  )}
                 </div>
               </section>
             );
