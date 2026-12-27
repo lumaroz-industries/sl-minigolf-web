@@ -1779,3 +1779,59 @@ a.tile:hover::after {
   border-color: var(--volt);
   box-shadow: inset 0 -2px 0 var(--volt);
 }
+
+/* Mark II workspace: keep the admin operationally distinct from the public
+   experience and make the header fit small phones without hiding credits. */
+.shell {
+  --gold-grad: linear-gradient(135deg, #d0f5e4, #65d5a6 52%, #369b72);
+  --line-accent: rgb(101 213 166 / 0.38);
+}
+.shell .title {
+  font-stretch: 108%;
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+}
+.shell .btn:focus-visible,
+.shell .menuBtn:focus-visible,
+.shell .nav a:focus-visible,
+.shell .menu a:focus-visible {
+  outline: 2px solid var(--volt-hi);
+  outline-offset: 3px;
+}
+.bar > span { min-width: 0; }
+@media (max-width: 520px) {
+  .bar { gap: 8px; padding-inline: 12px; }
+  .bar > span { flex: 1 1 auto; }
+  .bar > span > a:not(.brand) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+  }
+  .menuBtn {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 50%;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 11px !important;
+    letter-spacing: 0.06em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .menuIcon { flex: 0 0 14px; }
+  .menuIcon i { background: currentColor; }
+  .menu[data-open] {
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .menuEnd { flex-wrap: wrap; }
+  .menuEnd > * {
+    flex: 1 1 110px;
+    min-height: 44px;
+    height: auto;
+    white-space: normal;
+    text-align: center;
+  }
+}

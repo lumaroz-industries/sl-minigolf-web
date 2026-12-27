@@ -48,7 +48,9 @@
 .featureCover {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  min-width: 0;
+  width: 100%;
+  min-height: clamp(260px, 32vw, 510px);
   overflow: hidden;
   background: #000;
 }
@@ -57,10 +59,12 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 1.1s var(--ease-out);
 }
 .featureText {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -69,6 +73,7 @@
   border-left: 1px solid var(--line-strong);
 }
 @media (max-width: 900px) {
+  .featureCover { aspect-ratio: 16 / 10; min-height: 0; }
   .featureText {
     border-left: 0;
     border-top: 1px solid var(--line-strong);

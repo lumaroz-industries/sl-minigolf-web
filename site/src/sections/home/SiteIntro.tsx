@@ -172,6 +172,51 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
     };
   }, [home, gone, run, entered]);
 
+  // The opening behaves like a modal: background controls cannot be reached
+  // by keyboard or assistive technology until the experience is dismissed.
+  useLayoutEffect(() => {
+    if (!home || gone) return;
+    const dialog = root.current;
+    if (!dialog || !dialog.parentElement) return;
+    const siblings = Array.from(dialog.parentElement.children).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el !== dialog &&
+        !el.inert && !["SCRIPT", "STYLE", "LINK", "META", "TEMPLATE"].includes(el.tagName),
+    );
+    siblings.forEach((el) => { el.inert = true; });
+    const focusable = () => Array.from(dialog.querySelectorAll<HTMLElement>(
+      'button:not([disabled]):not([tabindex="-1"]), a[href]:not([tabindex="-1"])',
+    )).filter((el) => !el.closest('[aria-hidden="true"]') && el.getClientRects().length > 0);
+    const trap = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const controls = focusable();
+      if (!controls.length) {
+        event.preventDefault();
+        dialog.focus({ preventScroll: true });
+        return;
+      }
+      const index = controls.indexOf(document.activeElement as HTMLElement);
+      if (index === -1 || (event.shiftKey ? index === 0 : index === controls.length - 1)) {
+        event.preventDefault();
+        controls[event.shiftKey ? controls.length - 1 : 0].focus({ preventScroll: true });
+      }
+    };
+    dialog.addEventListener("keydown", trap);
+    return () => {
+      dialog.removeEventListener("keydown", trap);
+      siblings.forEach((el) => { el.inert = false; });
+      if (dialog.contains(document.activeElement) || document.activeElement === document.body) {
+        document.getElementById("main-content")?.focus({ preventScroll: true });
+      }
+    };
+  }, [home, gone, run]);
+
+  // Keep focus on the visible gate/skip control when the acts begin.
+  useLayoutEffect(() => {
+    if (!home || gone) return;
+    root.current?.querySelector<HTMLElement>(entered ? "[data-intro-skip]" : "[data-enter]")
+      ?.focus({ preventScroll: true });
+  }, [home, gone, entered, run]);
+
   // Escape always dismisses the intro, including the initial Enter screen.
   useEffect(() => {
     if (!home || gone || leaving) return;
@@ -217,6 +262,10 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
         key={run}
         ref={root}
         className={s.intro}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Opening introduction"
+        tabIndex={-1}
         data-entered={entered || undefined}
         data-leave={leaving || undefined}
         onClick={() => {
@@ -245,7 +294,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
             </div>
             <p className={s.legend}>Super Legends · Mini Golf Association</p>
             <div className={s.slot}>
-              <button type="button" data-enter="" className={s.enterBtn} autoFocus={!entered} tabIndex={entered ? -1 : 0} onClick={(e) => (e.stopPropagation(), enter())}>
+              <button type="button" data-enter="" className={s.enterBtn} tabIndex={entered ? -1 : 0} onClick={(e) => (e.stopPropagation(), enter())}>
                 <span>Enter</span>
                 <span className={s.enterIcon}>
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -352,6 +401,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
         <button
           type="button"
           className={s.skipBtn}
+          data-intro-skip=""
           onClick={(e) => {
             e.stopPropagation();
             if (entered) setLeaving(true);
