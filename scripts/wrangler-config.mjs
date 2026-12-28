@@ -19,7 +19,7 @@ if (!sub.result?.subdomain) {
 // nothing else, while the admin, its API, the app download and the files the
 // admin uses keep working (worker/src/coming-soon.ts). Nothing is removed.
 // Set to false to open the website again.
-const COMING_SOON = false;
+const COMING_SOON = true;
 // Keep the separate player launch decision in sync with the public nav.
 // Hidden roster photos must not be placed in public static assets.
 const navigation = readFileSync(new URL("../site/src/config/navigation.ts", import.meta.url), "utf8");
