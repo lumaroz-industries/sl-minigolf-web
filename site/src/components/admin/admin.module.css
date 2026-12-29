@@ -1874,3 +1874,43 @@ a.tile:hover::after {
  .panelFrame .barEnd > * {width:100%;height:auto;min-height:40px;padding:10px;white-space:normal}
  .panelFrame .main {max-width:1400px;padding:35px clamp(25px,4vw,65px) 70px;margin:auto}
 }
+
+
+/* District rows include a native select with potentially very long official
+   names. Constrain both tracks and keep the actions on-screen at any width. */
+.districtEditor,
+.districtEditor .list {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.districtEditor .field { min-width: 0; }
+.districtRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 14px;
+  min-width: 0;
+  align-items: start;
+}
+.districtInfo, .districtActions { min-width: 0; }
+.districtInfo .help { overflow-wrap: anywhere; }
+.districtActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.districtActions .districtSelect {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.districtActions > :is(a, button) {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .districtRow { grid-template-columns: minmax(0, 1fr); }
+}

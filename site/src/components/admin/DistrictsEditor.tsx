@@ -44,22 +44,21 @@ export function DistrictsEditor({ initial, officials }: { initial: Row[]; offici
   };
 
   return (
-    <div className={s.form} style={{ gap: 18 }}>
+    <div className={`${s.form} ${s.districtEditor}`}>
       {rows.length === 0 && <div className={s.empty}>No districts yet. Add the first one below.</div>}
       <ul className={s.list}>
         {rows.map((r, i) => (
-          <li key={r.slug} className={s.row} style={{ alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-            <div style={{ flex: "1 1 260px", minWidth: 0 }}>
+          <li key={r.slug} className={`${s.row} ${s.districtRow}`}>
+            <div className={s.districtInfo}>
               <input className={s.input} value={r.name} aria-label="District name" onChange={(e) => setRows(rows.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)))} />
               <p className={s.help} style={{ marginTop: 6 }}>
                 Page: /players/districts/{r.slug} · {r.players} player{r.players === 1 ? "" : "s"}
                 {initial.some((x) => x.slug === r.slug) ? "" : " · new, publish to create its page"}
               </p>
             </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+            <div className={s.districtActions}>
               <select
-                className={s.input}
-                style={{ width: "auto", minWidth: 220 }}
+                className={`${s.input} ${s.districtSelect}`}
                 aria-label={`Main official of ${r.name}`}
                 value={r.official}
                 onChange={(e) => setRows(rows.map((x, k) => (k === i ? { ...x, official: e.target.value } : x)))}
