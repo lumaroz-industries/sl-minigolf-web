@@ -1,5 +1,6 @@
 "use client";
 
+import { IntentLink } from "@/components/ui/IntentLink";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -80,11 +81,11 @@ export function SiteHeader({ siteName, tagline, email, social }: SiteHeaderProps
           <nav className={styles.links} aria-label="Quick links">
             {visibleNavigation
               .map((n) => (
-                <Link key={n.href} href={n.href} className={styles.quick} aria-current={isActive(pathname, n.href) ? "page" : undefined}>
+                <IntentLink key={n.href} href={n.href} className={styles.quick} aria-current={isActive(pathname, n.href) ? "page" : undefined}>
                   <span className={styles.quickText}>
                     <span data-text={n.label}>{n.label}</span>
                   </span>
-                </Link>
+                </IntentLink>
               ))}
           </nav>
 

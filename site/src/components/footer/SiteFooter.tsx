@@ -1,3 +1,4 @@
+import { IntentLink } from "@/components/ui/IntentLink";
 import Link from "next/link";
 import { visibleNavigation } from "@/config/navigation";
 import { getActiveSocialLinks, getPeopleByIds, getPeopleInstagram, getSiteSettings } from "@/content/repository";
@@ -55,12 +56,12 @@ export async function SiteFooter() {
           <ol className={styles.links}>
             {visibleNavigation.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={styles.link}>
+                <IntentLink href={item.href} className={styles.link}>
                   <span className={styles.linkLabel}>{item.label}</span>
                   <span className={styles.linkArrow} aria-hidden="true">
                     →
                   </span>
-                </Link>
+                </IntentLink>
               </li>
             ))}
           </ol>

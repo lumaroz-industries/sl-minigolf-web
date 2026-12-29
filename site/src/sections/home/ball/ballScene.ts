@@ -688,29 +688,43 @@ export class BallScene {
     return { width: (W / viewW) * w, cy: h / 2 - (0.15 / viewH) * h };
   }
 
-  /** Starts the render loop (it pauses itself while the hero is off-screen). */
+  private renderFrame = (now: number) => {
+    this.raf = 0;
+    if (this.disposed || !this.running || !this.visible) return;
+    const dt = Math.min(0.05, (now - this.last) / 1000);
+    this.last = now;
+    this.step(dt);
+    this.raf = requestAnimationFrame(this.renderFrame);
+  };
+
+  private wakeFrame() {
+    if (!this.running || !this.visible || this.disposed || this.raf) return;
+    this.last = performance.now();
+    this.raf = requestAnimationFrame(this.renderFrame);
+  }
+
+  /** Render at full quality when visible; no animation frames while off-screen. */
   start() {
     if (this.running) return;
     this.running = true;
-    this.last = performance.now();
-    const loop = (now: number) => {
-      if (this.disposed || !this.running) return;
-      const dt = Math.min(0.05, (now - this.last) / 1000);
-      this.last = now;
-      if (this.visible) this.step(dt);
-      this.raf = requestAnimationFrame(loop);
-    };
-    this.raf = requestAnimationFrame(loop);
+    this.wakeFrame();
   }
 
   setVisible(v: boolean) {
+    if (this.visible === v) return;
     this.visible = v;
+    if (v) this.wakeFrame();
+    else {
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+    }
   }
 
   /** Testing aid: draw one exact scroll position, with a given fall distance. */
   freeze(p: number, fallen = 30, clock = 3) {
     this.running = false;
     cancelAnimationFrame(this.raf);
+    this.raf = 0;
     this.target = this.p = p;
     this.fallen = fallen;
     this.clock = clock;

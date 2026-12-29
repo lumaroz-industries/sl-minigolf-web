@@ -48,6 +48,11 @@ function buildNotes(intro: HomeContent["intro"], vm: HomeContent["visionMission"
   return list.map((n, i) => ({ ...n, side: i % 2 ? "right" : "left", from: start + i * span, to: start + (i + 1) * span }));
 }
 
+// Keep unchanged values out of style invalidation (especially inactive chapters).
+const setStyle = (el: HTMLElement, property: string, value: string) => {
+  if (el.style.getPropertyValue(property) !== value) el.style.setProperty(property, value);
+};
+
 const fade = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
@@ -121,6 +126,7 @@ export function BallHero({
     let scene: import("./ballScene").BallScene | undefined;
     let audio: import("./fallSound").FallAudio | undefined;
     let onScreen = true;
+    let started = false;
     let cancelled = false;
     let raf = 0;
     let readyTimeout = 0;
@@ -181,10 +187,11 @@ export function BallHero({
 
     // Page-side effects that follow the scene: vignette strength and the logo/tagline reveal.
     const sync = () => {
+      raf = 0;
       if (cancelled) return;
       if (scene) {
         scene.setProgress(progress());
-        st.style.setProperty("--speed", scene.intensity.toFixed(3));
+        setStyle(st, "--speed", scene.intensity.toFixed(3));
         st.toggleAttribute("data-formed", scene.progress > P.formEnd - 0.02);
         st.toggleAttribute("data-started", scene.progress > 0.015);
         // The story notes beside the ball fade in and out with the scroll.
@@ -194,12 +201,13 @@ export function BallHero({
           const { from, to } = notes[i];
           const w = Math.min(0.02, (to - from) / 4);
           const o = fade(from, from + w, p) * (1 - fade(to - w, to, p));
-          n.style.setProperty("--o", o.toFixed(3));
-          n.style.visibility = o > 0.001 ? "visible" : "hidden";
+          setStyle(n, "--o", o.toFixed(3));
+          const visibility = o > 0.001 ? "visible" : "hidden";
+          if (n.style.visibility !== visibility) n.style.visibility = visibility;
           if (p >= from && p < to) active = i;
           // The chapter rail: each segment fills while its chapter is on screen.
           const seg = segEls[i];
-          if (seg) seg.style.setProperty("--f", Math.min(1, Math.max(0, (p - from) / (to - from))).toFixed(3));
+          if (seg) setStyle(seg, "--f", Math.min(1, Math.max(0, (p - from) / (to - from))).toFixed(3));
         });
         if (String(active) !== st.dataset.chapter) {
           st.dataset.chapter = String(active);
@@ -211,7 +219,7 @@ export function BallHero({
           el.setAttribute("data-ready", "");
         }
       }
-      raf = requestAnimationFrame(sync);
+      if (onScreen) raf = requestAnimationFrame(sync);
     };
 
     (async () => {
@@ -229,6 +237,8 @@ export function BallHero({
         place();
         const go = () => {
           if (cancelled || !scene) return;
+          started = true;
+          scene.setVisible(onScreen);
           scene.start();
           raf = requestAnimationFrame(sync);
           // Sound: plays by itself if the browser allows; otherwise from the first tap, click or key.
@@ -277,7 +287,20 @@ export function BallHero({
     });
     const io = new IntersectionObserver(([e]) => {
       onScreen = e.isIntersecting;
-      scene?.setVisible(e.isIntersecting);
+      scene?.setVisible(onScreen);
+      if (!started || !scene) return;
+      if (onScreen) {
+        if (!raf) raf = requestAnimationFrame(sync);
+      } else {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        audio?.update(scene.audio, false);
+        // Initial ready marker is still settled even if the reader skipped the scene.
+        if (!el.hasAttribute("data-ready")) {
+          window.clearTimeout(readyTimeout);
+          el.setAttribute("data-ready", "");
+        }
+      }
     });
     io.observe(el);
     return () => {

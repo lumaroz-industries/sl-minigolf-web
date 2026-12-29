@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink } from "@/components/ui/IntentLink";
 import { useEffect, useRef } from "react";
 import { isActive, visibleNavigation } from "@/config/navigation";
 import type { SocialLink } from "@/content/schema";
@@ -51,7 +51,7 @@ export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, so
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href} className={styles.item} style={{ "--i": i + 1 } as React.CSSProperties}>
-                  <Link
+                  <IntentLink
                     ref={i === 0 ? firstLinkRef : undefined}
                     href={item.href}
                     className={styles.link}
@@ -72,7 +72,7 @@ export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, so
                         <path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" />
                       </svg>
                     </span>
-                  </Link>
+                  </IntentLink>
                 </li>
               );
             })}

@@ -1,5 +1,5 @@
+import { IntentLink } from "@/components/ui/IntentLink";
 import Image from "next/image";
-import Link from "next/link";
 import s from "./LegendCard.module.css";
 
 export type Level = "international" | "national" | "state";
@@ -72,9 +72,9 @@ export function LegendCard({ p, variant = "normal", sizes = "(max-width: 640px) 
 
 function Wrap({ link, href, children, ...rest }: { link: boolean; href: string; children: React.ReactNode; className: string; "data-level": string; "data-variant": string }) {
   return link ? (
-    <Link href={href} {...rest}>
+    <IntentLink href={href} {...rest}>
       {children}
-    </Link>
+    </IntentLink>
   ) : (
     <div {...rest}>{children}</div>
   );
