@@ -30,26 +30,26 @@ export interface ProfileCardProps {
 export function ProfileCard({ platform, url, name, handle, tags, detail, portrait, brand, wide, spotlight, wholePhoto, full }: ProfileCardProps) {
   const info = PLATFORMS[platform];
   return (
-    <a className={styles.profile} data-wide={wide || undefined} data-full={full || undefined} data-photo={(full && portrait) || undefined} data-spotlight={spotlight} href={url} target="_blank" rel="noopener noreferrer">
+    <a className={styles.profile} data-wide={wide || undefined} data-full={full || undefined} data-photo={(full && portrait && !wholePhoto) || undefined} data-spotlight={spotlight} href={url} target="_blank" rel="noopener noreferrer">
       {spotlight && <span className={styles.texture} data-kind={spotlight} aria-hidden="true" />}
       <span className={styles.spot} aria-hidden="true" />
       {spotlight === "diamond" && <span className={styles.sparkles} aria-hidden="true" />}
       {spotlight === "diamond" && <span className={styles.sheen} aria-hidden="true" />}
       {spotlight === "tricolor" && <span className={styles.tricolor} aria-hidden="true" />}
-      {full && portrait && (
+      {full && portrait && !wholePhoto && (
         // A person's photo: large, borderless, fading softly into the card.
         <span className={styles.fullPhoto} aria-hidden="true">
           <Image src={portrait.src} alt="" width={portrait.width} height={portrait.height} sizes="(max-width: 760px) 100vw, 45vw" />
         </span>
       )}
-      {full && !portrait && (
+      {full && (!portrait || wholePhoto) && (
         <span className={styles.fullSide}>
           <span className={styles.halo} aria-hidden="true" />
-          <Avatar name={name} brand={brand} size="xl" />
+          <Avatar name={name} portrait={portrait} whole={wholePhoto} brand={brand} size="xl" placeholderPlatform={platform} />
         </span>
       )}
       <span className={styles.profileTop}>
-        {!full && <Avatar name={name} portrait={portrait} brand={brand} size="lg" whole={wholePhoto} />}
+        {!full && <Avatar name={name} portrait={portrait} brand={brand} size="lg" whole={wholePhoto} placeholderPlatform={platform} />}
         <span className={styles.platformBadge} title={info.label}>
           <SocialIcon platform={platform} size={18} />
         </span>

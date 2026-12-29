@@ -3,6 +3,7 @@ import type { ImageAsset } from "@/content/schema";
 import type { Metadata } from "next";
 import { findNavItem, isLive } from "@/config/navigation";
 import { PLATFORMS, deriveHandle } from "@/config/social-platforms";
+import { verifiedSocialAvatar } from "@/config/social-avatars";
 import { getActiveSocialLinks, getDistrictsContent, getPeople, getSiteSettings, getSocialPageContent, sameDistrict } from "@/content/repository";
 import { AssociationCard } from "@/components/social/AssociationCard";
 import assoc from "@/components/social/AssociationCard.module.css";
@@ -36,6 +37,7 @@ type Card = { group: "official" | "organisation" | "person" | "channel" } & (
       brand?: boolean;
       spotlight?: "gold" | "diamond" | "silver" | "tricolor" | "maroon" | "orange" | "emerald";
       portrait?: ImageAsset;
+      avatar?: ImageAsset;
       wholePhoto?: boolean;
       /** City or district (organisations). */
       place?: string;
@@ -48,6 +50,7 @@ type Card = { group: "official" | "organisation" | "person" | "channel" } & (
       name: string;
       handle?: string;
       owner?: { name: string };
+      portrait?: ImageAsset;
       description?: string;
     }
 );
@@ -77,8 +80,8 @@ export default async function SocialMediaPage() {
     return p;
   };
 
-  // Cards use initials rather than photos (a deliberate, uniform look) — except
-  // spotlight people (designer: diamond, founder: gold), who show their photo.
+  // Use each account’s verified picture when available; preserve the full-row
+  // spotlight portraits and use neutral platform icons when a picture is missing.
   // The association's own accounts have their own group (before the videos),
   // as full-width cards with the association's profile picture.
   const cards: Card[] = [
@@ -95,15 +98,17 @@ export default async function SocialMediaPage() {
       detail: link.description,
       spotlight: "emerald",
       portrait: OFFICIAL_PICTURE,
+      avatar: OFFICIAL_PICTURE,
       wholePhoto: true,
     })),
     ...content.accounts.map<Card>((a) => {
       const p = person(a.personId);
       const name = a.name ?? p!.name;
       const handle = a.handle ?? deriveHandle(a.platform, a.url);
+      const avatar = a.avatar ?? verifiedSocialAvatar(a.platform, a.url);
       if (a.type === "channel" && a.platform === "youtube") {
         // Videos sit with our official page ("Our channels"), side by side.
-        return { kind: "channel", group: "official", id: a.id, span: "half", url: a.url, name, handle, owner: p && { name: p.name }, description: a.description };
+        return { kind: "channel", group: "official", id: a.id, span: "half", url: a.url, name, handle, owner: p && { name: p.name }, portrait: avatar, description: a.description };
       }
       return {
         kind: "profile",
@@ -111,8 +116,9 @@ export default async function SocialMediaPage() {
         id: a.id,
         span: a.span ?? (a.featured ? "wide" : "normal"),
         spotlight: a.spotlight,
-        portrait: a.cutout ?? a.avatar ?? (a.spotlight && a.spotlight !== "tricolor" ? p?.portrait : undefined),
-        wholePhoto: Boolean(a.avatar),
+        avatar,
+        portrait: a.cutout ?? avatar ?? (a.spotlight && a.spotlight !== "tricolor" ? p?.portrait : undefined),
+        wholePhoto: Boolean(avatar && !a.cutout),
         platform: a.platform,
         url: a.url,
         name,
@@ -127,8 +133,8 @@ export default async function SocialMediaPage() {
   const platforms = [...new Set(cards.map((c) => (c.kind === "channel" ? "youtube" : c.platform)))].map((p) => PLATFORMS[p].label);
   const planets = cards.map((c) =>
     c.kind === "channel"
-      ? { id: c.id, name: c.name, handle: c.handle, platform: "youtube" as const, channel: true }
-      : { id: c.id, name: c.name, handle: c.handle, platform: c.platform, finish: c.spotlight, portrait: c.portrait, whole: c.wholePhoto },
+      ? { id: c.id, name: c.name, handle: c.handle, platform: "youtube" as const, channel: true, portrait: c.portrait, whole: true }
+      : { id: c.id, name: c.name, handle: c.handle, platform: c.platform, finish: c.spotlight, portrait: c.avatar ?? c.portrait, whole: Boolean(c.avatar) || c.wholePhoto },
   );
 
   return (
@@ -189,7 +195,7 @@ export default async function SocialMediaPage() {
                   {list.map((c, i) => (
                     <li key={c.id} className={social.cell} data-span={c.span} style={{ "--i": i } as React.CSSProperties}>
                       {c.kind === "channel" ? (
-                        <ChannelFeature url={c.url} name={c.name} handle={c.handle} owner={c.owner} description={c.description} />
+                        <ChannelFeature url={c.url} name={c.name} handle={c.handle} owner={c.owner} portrait={c.portrait} description={c.description} />
                       ) : (
                         <ProfileCard {...c} wide={c.span !== "normal"} full={c.span === "full"} />
                       )}
@@ -202,7 +208,7 @@ export default async function SocialMediaPage() {
                     {associations.map((c) =>
                       c.kind === "profile" ? (
                         <li key={c.id}>
-                          <AssociationCard name={c.name} place={c.place} url={c.url} handle={c.handle} districtHref={districtHref(c.place)} />
+                          <AssociationCard name={c.name} place={c.place} url={c.url} handle={c.handle} portrait={c.avatar ?? c.portrait} districtHref={districtHref(c.place)} />
                         </li>
                       ) : null,
                     )}

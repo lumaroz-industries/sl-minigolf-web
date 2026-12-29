@@ -69,7 +69,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ distr
         )}
         {association && (
           <div className={assoc.single}>
-            <AssociationCard name={association.name ?? `${district.name} Association`} place={district.name} url={association.url} handle={association.handle ?? deriveHandle(association.platform, association.url)} />
+            <AssociationCard name={association.name ?? `${district.name} Association`} place={district.name} url={association.url} portrait={association.avatar} handle={association.handle ?? deriveHandle(association.platform, association.url)} />
           </div>
         )}
       </div>

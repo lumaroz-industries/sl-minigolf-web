@@ -55,6 +55,17 @@
   object-fit: contain;
   object-position: center;
 }
+.avatarPlaceholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--fg-muted);
+}
+.avatarPlaceholder svg {
+  width: 42%;
+  height: 42%;
+}
 .brandMark {
   width: 70%;
   height: auto;
@@ -634,6 +645,19 @@
 }
 .cell[data-span="half"] .channelName {
   font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem);
+}
+.channelIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+.channelIdentityText {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .channelOwner {
   display: inline-flex;

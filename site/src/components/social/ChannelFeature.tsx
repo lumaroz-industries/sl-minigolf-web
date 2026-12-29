@@ -7,12 +7,13 @@ interface ChannelFeatureProps {
   url: string;
   name: string;
   handle?: string;
-  owner?: { name: string; portrait?: ImageAsset };
+  owner?: { name: string };
+  portrait?: ImageAsset;
   description?: string;
 }
 
 /** Cinematic feature panel for a YouTube channel. */
-export function ChannelFeature({ url, name, handle, owner, description }: ChannelFeatureProps) {
+export function ChannelFeature({ url, name, handle, owner, description, portrait }: ChannelFeatureProps) {
   return (
     <a className={styles.channel} href={url} target="_blank" rel="noopener noreferrer">
       <span className={styles.spot} aria-hidden="true" />
@@ -32,13 +33,13 @@ export function ChannelFeature({ url, name, handle, owner, description }: Channe
         <span className={styles.ytKicker}>
           <SocialIcon platform="youtube" size={18} /> YouTube channel
         </span>
-        <span className={styles.channelName}>{name}</span>
-        {owner && (
-          <span className={styles.channelOwner}>
-            <Avatar name={owner.name} portrait={owner.portrait} size="sm" ring={false} />
-            <span>by {owner.name}</span>
+        <span className={styles.channelIdentity}>
+          <Avatar name={name} portrait={portrait} whole placeholderPlatform="youtube" size="md" ring={false} />
+          <span className={styles.channelIdentityText}>
+            <span className={styles.channelName}>{name}</span>
+            {owner && <span className={styles.channelOwner}>by {owner.name}</span>}
           </span>
-        )}
+        </span>
         {handle && <span className={styles.profileHandle}>{handle}</span>}
         {description && <span className={styles.profileDetail}>{description}</span>}
         <span className={styles.channelCta}>

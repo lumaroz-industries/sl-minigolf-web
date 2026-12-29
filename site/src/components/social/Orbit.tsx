@@ -27,7 +27,7 @@ const RINGS = [
 
 /**
  * The hero picture of the Social Media page: a little solar system. The SL
- * mark is the sun; every account is a planet (photo, logo or initials) with
+ * mark is the sun; every account is a planet (photo, logo or platform icon) with
  * its @handle. Our own accounts, the founder and the designer circle close
  * in; the federation, the associations and the channel further out, the two
  * orbits turning slowly in opposite directions, a dashed belt between them.
@@ -54,14 +54,14 @@ export function Orbit({ items }: { items: OrbitItem[] }) {
                 <span className={s.upright}>
                   <span className={s.body}>
                     <span className={s.planet} data-finish={it.channel ? "youtube" : it.finish}>
-                      {it.channel ? (
+                      {it.channel && !it.portrait ? (
                         <span className={s.play}>
                           <svg viewBox="0 0 24 24" width="22" height="22">
                             <path d="M9 7.5v9l7.5-4.5z" fill="currentColor" />
                           </svg>
                         </span>
                       ) : (
-                        <Avatar name={it.name} portrait={it.portrait} whole={it.whole} ring={false} size="lg" />
+                        <Avatar name={it.name} portrait={it.portrait} whole={it.whole} placeholderPlatform={it.platform} ring={false} size="lg" />
                       )}
                     </span>
                     <span className={s.tag}>{it.handle ? `@${it.handle.replace(/^@/, "")}` : it.name}</span>
