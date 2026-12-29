@@ -17,39 +17,16 @@ export default async function OfficialsPage() {
   const content = await getOfficialsPageContent();
   const levels = content.levels.map((lv) => {
     const list = content.officials.filter((o) => o.level === lv.id);
-    return { ...lv, list, count: list.length };
+    return { ...lv, list };
   });
 
   return (
     <div className={s.page}>
       <div className={s.glow} aria-hidden="true" />
 
-      <div className={`container ${s.hero}`}>
-        <header className={s.header}>
-          <span className="kicker">{content.kicker}</span>
-          <OutlinedTitle text={content.heading} className={s.title} />
-          <p className={s.intro}>{content.intro}</p>
-        </header>
-        {/* The levels at a glance: one panel per level, jumping to its section. */}
-        <nav className={s.levelsPanel} aria-label="Officials by level">
-          {levels.map((lv, li) => (
-            <a key={lv.id} href={`#level-${lv.id}`} className={s.levelLink} data-accent={lv.accent}>
-              <span className={s.levelLinkNo}>{String(li + 1).padStart(2, "0")}</span>
-              <span className={s.levelLinkText}>
-                <span className={s.levelLinkSub}>{lv.subtitle}</span>
-                <span className={s.levelLinkTitle}>
-                  <i aria-hidden="true" />
-                  {lv.title}
-                </span>
-              </span>
-              <span className={s.levelLinkCount}>
-                <b>{lv.count}</b>
-                {lv.count === 1 ? "official" : "officials"}
-              </span>
-            </a>
-          ))}
-        </nav>
-      </div>
+      <header className={`container ${s.heading}`}>
+        <OutlinedTitle text={content.heading} className={s.title} />
+      </header>
 
       {levels.map((lv, li) => (
         <section key={lv.id} id={`level-${lv.id}`} className={s.level} data-accent={lv.accent} aria-labelledby={`level-title-${lv.id}`}>

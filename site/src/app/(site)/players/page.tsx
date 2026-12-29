@@ -121,7 +121,6 @@ export default async function PlayersPage() {
         )}
       </section>
       <MedalDefs />
-      <PlayerDirectory players={directory} {...content.directory} />
       {SHOWN.map((section, i) => (
         <LevelSection
           key={section}
@@ -136,6 +135,7 @@ export default async function PlayersPage() {
         />
       ))}
       <DistrictSection {...districts} hole={holeOf("districts")} districts={districts.districts.map((x) => ({ slug: x.slug, name: x.name, players: players.filter((p) => sameDistrict(p.district, x.name)).length }))} />
+      <PlayerDirectory players={directory} {...content.directory} />
     </div>
   );
 }
