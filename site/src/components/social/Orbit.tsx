@@ -16,8 +16,8 @@ export interface OrbitItem {
   channel?: boolean;
 }
 
-/** Closest to the sun: our own accounts, the founder and the designer. */
-const FAMILY = new Set(["emerald", "gold", "diamond"]);
+/** Closest to the sun: our own accounts, the founder, designer and design studio. */
+const FAMILY = new Set(["emerald", "gold", "diamond", "studio"]);
 
 /** The two orbits: radius (share of the system's width), seconds per turn, direction, where the first planet starts. */
 const RINGS = [
@@ -29,7 +29,7 @@ const RINGS = [
  * The hero picture of the Social Media page: a little solar system. The SL
  * mark is the sun; every account is a planet (photo, logo or platform icon) with
  * its @handle. Our own accounts, the founder and the designer circle close
- * in; the federation, the associations and the channel further out, the two
+ * in, along with the design studio; the federation, associations and video channel further out, the two
  * orbits turning slowly in opposite directions, a dashed belt between them.
  * Planets stay upright (each one turns back as its orbit turns). Only
  * `transform` moves, so it never costs layout or painting; it pauses on

@@ -2,14 +2,15 @@ import Link from "next/link";
 import type { ImageAsset } from "@/content/schema";
 import type { Metadata } from "next";
 import { findNavItem, isLive } from "@/config/navigation";
-import { PLATFORMS, deriveHandle } from "@/config/social-platforms";
+import { deriveHandle } from "@/config/social-platforms";
 import { verifiedSocialAvatar } from "@/config/social-avatars";
 import { getActiveSocialLinks, getDistrictsContent, getPeople, getSiteSettings, getSocialPageContent, sameDistrict } from "@/content/repository";
 import { AssociationCard } from "@/components/social/AssociationCard";
 import assoc from "@/components/social/AssociationCard.module.css";
 import type { SocialPlatform } from "@/content/schema";
 import { ChannelFeature } from "@/components/social/ChannelFeature";
-import { Orbit } from "@/components/social/Orbit";
+import { Orbit, type OrbitItem } from "@/components/social/Orbit";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ProfileCard } from "@/components/social/ProfileCard";
 import { Spotlight } from "@/components/social/Spotlight";
 import styles from "./page.module.css";
@@ -57,6 +58,14 @@ type Card = { group: "official" | "organisation" | "person" | "channel" } & (
 
 /** The association's profile picture (the same one as on its Instagram). */
 const OFFICIAL_PICTURE: ImageAsset = { src: "/social/slmga-profile-v2.webp", alt: "SL Mini Golf Association", width: 640, height: 640 };
+
+/** The independent studio's credit, not an official SL channel. */
+const STUDIO = {
+  name: "LUMAROZ",
+  handle: "@lumaroz.official",
+  url: "https://www.instagram.com/lumaroz.official/",
+  mark: { src: "/brand/lumaroz-concept75-white.svg", alt: "LUMAROZ", width: 400, height: 400 } satisfies ImageAsset,
+} as const;
 
 const TYPE_TAG = { organisation: "Organisation", person: "Person", channel: "Channel" } as const;
 
@@ -130,42 +139,38 @@ export default async function SocialMediaPage() {
     }),
   ];
 
-  const platforms = [...new Set(cards.map((c) => (c.kind === "channel" ? "youtube" : c.platform)))].map((p) => PLATFORMS[p].label);
-  const planets = cards.map((c) =>
+  const planets: OrbitItem[] = cards.map((c) =>
     c.kind === "channel"
       ? { id: c.id, name: c.name, handle: c.handle, platform: "youtube" as const, channel: true, portrait: c.portrait, whole: true }
       : { id: c.id, name: c.name, handle: c.handle, platform: c.platform, finish: c.spotlight, portrait: c.avatar ?? c.portrait, whole: Boolean(c.avatar) || c.wholePhoto },
   );
+  // Share the same orbit as the creator and founder without listing the design
+  // studio as an association-owned account or creating a duplicate section.
+  planets.push({ id: "lumaroz-studio", name: STUDIO.name, handle: STUDIO.handle, platform: "instagram", finish: "studio", portrait: STUDIO.mark, whole: true });
 
   return (
     <div className={styles.page}>
       <div className={styles.glow} aria-hidden="true" />
 
       <section className={`container ${styles.hero}`} aria-labelledby="social-title">
-        <div className={styles.heroText}>
-          <span className="kicker">{content.kicker}</span>
-          <h1 id="social-title" className={styles.title}>
-            {(() => {
-              const words = content.heading.trim().split(/\s+/);
-              const last = words.pop();
-              return (
-                <>
-                  {words.join(" ")} <span className={styles.titleOutline}>{last}</span>
-                </>
-              );
-            })()}
-          </h1>
-          <p className={styles.intro}>{content.intro}</p>
-          {cards.length > 0 && (
-            <p className={styles.stats}>
-              <span className={styles.stat}>
-                <b>{cards.length}</b> {cards.length === 1 ? "account" : "accounts"}
+        <h1 id="social-title" className={styles.title}>{content.heading}</h1>
+        <div className={styles.heroStage}>
+          <a className={styles.studioLink} href={STUDIO.url} target="_blank" rel="noopener noreferrer" aria-label="Website design and engineering by LUMAROZ — follow @lumaroz.official on Instagram (opens in a new tab)">
+            <span className={styles.studioMark}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={STUDIO.mark.src} alt="" width={STUDIO.mark.width} height={STUDIO.mark.height} />
+            </span>
+            <span className={styles.studioText}>
+              <span className={styles.studioCaption}>Website design &amp; engineering by</span>
+              <strong className={styles.studioName}>{STUDIO.name}</strong>
+              <span className={styles.studioHandle}>
+                <SocialIcon platform="instagram" size={18} /> {STUDIO.handle}
+                <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12 12 4M5 4h7v7" /></svg>
               </span>
-              <span className={styles.stat}>{platforms.join(" · ")}</span>
-            </p>
-          )}
+            </span>
+          </a>
+          <div className={styles.orbitWrap}><Orbit items={planets} /></div>
         </div>
-        <Orbit items={planets} />
       </section>
 
       <div className={`container ${styles.cards}`}>

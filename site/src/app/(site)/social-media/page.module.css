@@ -1,4 +1,4 @@
-/* Social Media — giant title beside the handle wall, then the groups. */
+/* Social Media — compact title and a studio-credit constellation, then the groups. */
 .page {
   position: relative;
   padding-block: calc(var(--nav-h) + clamp(28px, 5vw, 72px)) var(--section-y);
@@ -17,68 +17,108 @@
 }
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: end;
-  gap: clamp(28px, 4vw, 64px);
-  padding-bottom: clamp(36px, 5vw, 64px);
+  gap: 16px;
   margin-bottom: clamp(36px, 5vw, 64px);
-  border-bottom: 1px solid var(--line-strong);
-}
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.heroText {
-  display: grid;
-  justify-items: start;
-  gap: 20px;
 }
 .title {
-  font-size: var(--fs-title);
+  font-size: clamp(1.1rem, 0.85rem + 1.5vw, 1.85rem);
   font-weight: 900;
-  font-stretch: var(--wide);
-  line-height: 0.84;
-  letter-spacing: -0.045em;
+  font-stretch: 112%;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
+  color: var(--fg);
 }
-.titleOutline {
-  font-style: italic;
-  color: var(--accent);
-}
-.intro {
-  max-width: 48ch;
-  font-size: var(--fs-md);
-  line-height: 1.5;
-  color: var(--fg-muted);
-}
-.stats {
-  display: flex;
-  flex-wrap: wrap;
+.heroStage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 44px);
+  padding: clamp(16px, 3vw, 42px);
   border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(ellipse at 15% 50%, rgb(175 14 46 / 0.16), transparent 55%),
+    radial-gradient(ellipse at 85% 50%, rgb(25 240 138 / 0.06), transparent 65%),
+    #030504;
 }
-.stat {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 10px 16px;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 800;
-  font-stretch: 75%;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.studioLink {
+  display: grid;
+  justify-items: start;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(10px, 2.4vw, 30px);
+  min-width: 0;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
+  transition: color var(--dur-fast), background-color var(--dur-fast);
+}
+.studioLink:hover, .studioLink:focus-visible { background-color: rgb(255 54 92 / 0.06); }
+.studioLink:focus-visible { outline: 2px solid #ff365c; outline-offset: 4px; }
+.studioMark {
+  width: clamp(72px, 9vw, 122px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 54 92 / 0.6);
+  border-radius: 50%;
+  background: radial-gradient(circle, #290912, #080305 76%);
+  box-shadow: 0 0 32px rgb(255 54 92 / 0.16);
+}
+.studioMark img { width: 76%; height: auto; }
+.studioText { display: grid; gap: 9px; min-width: 0; }
+.studioCaption {
   color: var(--fg-muted);
+  font-size: clamp(0.72rem, 0.65rem + 0.3vw, 0.9rem);
+  font-weight: 600;
+  line-height: 1.35;
 }
-.stat + .stat {
-  border-left: 1px solid var(--line-strong);
-}
-.stat b {
-  font-size: 1.9em;
+.studioName {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.8vw, 3.6rem);
   font-weight: 900;
-  font-stretch: var(--wide);
-  letter-spacing: -0.02em;
-  color: var(--accent);
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.studioHandle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  color: #ff7a91;
+  font-size: clamp(0.82rem, 0.7rem + 0.5vw, 1rem);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.orbitWrap {
+  display: grid;
+  min-width: 0;
+  padding-inline: clamp(12px, 2.4vw, 32px);
+}
+.orbitWrap > div { justify-self: center; }
+@media (max-width: 850px) {
+  .heroStage { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .orbitWrap { padding-inline: 0; }
+  .studioLink {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(12px, 3vw, 20px);
+    justify-self: center;
+    width: min(100%, 480px);
+  }
+  .studioMark { width: clamp(48px, 13vw, 80px); }
+  .studioText { gap: 5px; }
+  .studioName { font-size: clamp(1.35rem, 5vw, 2.5rem); }
+}
+@media (max-width: 360px) {
+  .heroStage { padding: 8px; }
+  .studioLink { padding: 8px; gap: 10px; }
+  .studioMark { width: 44px; }
+  .studioHandle { font-size: 0.75rem; gap: 4px; }
 }
 .cards {
   display: grid;
@@ -197,16 +237,9 @@
 
 
 .page {background:#020403}
-.hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:24px}
-.heroText {position:relative;isolation:isolate;display:grid;align-content:center;gap:23px;padding:clamp(25px,4.2vw,62px);min-height:390px;border:1px solid #285b3a;border-bottom:4px solid #20ff83;background:radial-gradient(circle at 95% 10%,#0b552b,#06170c 48%,#020403 80%);}
-.title {font-size:clamp(3.1rem,6.8vw,7.3rem);text-transform:uppercase;letter-spacing:-.07em;line-height:.85;color:#fff}
-.titleOutline {color:#20ff83;-webkit-text-stroke:0}
-.intro {color:#e0f3e6;line-height:1.6;font-size:1.06rem}
-.stats {border:1px solid #2b6040;background:#050a06;border-radius:0}
-.stat b {color:#20ff83}
 .groupHead {display:flex;justify-content:space-between;gap:20px;align-items:end;border-top:2px solid #20ff83;padding:18px 0}
 .groupNo {display:none}
 .groupTitle {font-size:clamp(2rem,3.5vw,4rem);letter-spacing:-.045em;line-height:1.04}
 .groupNote {color:#b9cbbe;max-width:38ch}
 .invite {background:#06341a;border:1px solid #20ff83;clip-path:none}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.heroText{min-height:260px}.title{font-size:clamp(3rem,10vw,5rem)}.groupHead{display:grid}}
+@media(max-width:850px){.groupHead{display:grid}}
