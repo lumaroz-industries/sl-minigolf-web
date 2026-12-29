@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SocialLink } from "@/content/schema";
 import { AppDownload } from "@/components/ui/AppDownload";
+import { StudioCredit } from "@/components/ui/StudioCredit";
 import { MenuOverlay } from "./MenuOverlay";
 import { isActive, visibleNavigation } from "@/config/navigation";
 import styles from "./SiteHeader.module.css";
@@ -76,6 +77,10 @@ export function SiteHeader({ siteName, tagline, email, social }: SiteHeaderProps
               <span>Mini Golf Association</span>
             </span>
           </Link>
+
+          <a href="https://www.instagram.com/lumaroz.official/" className={styles.studioLink} target="_blank" rel="noopener noreferrer" aria-label="Website built by LUMAROZ — Instagram (opens in a new tab)">
+            <StudioCredit caption="Built by" compact className={styles.studioCredit} />
+          </a>
 
           {/* Quick links on wide screens; the full menu stays one tap away. */}
           <nav className={styles.links} aria-label="Quick links">

@@ -327,3 +327,57 @@
 @media (max-width:1350px){.links{display:none}}
 @media (min-width:1351px){.links{display:flex}}
 @media(max-width:550px){.brandText b{font-size:11px}.brandText span{font-size:9px;letter-spacing:.02em}.brand{gap:6px}.brandText{padding-left:8px}.bar{gap:8px}.mark{height:24px}.toggle{padding:0 11px;gap:8px}.app{display:none}}
+
+/* A site-wide author credit: next to the association identity on desktop,
+   centered in the existing logo/menu gap on phones. It is not an SL account. */
+.brand { margin-right: 0; flex: none; }
+.studioLink {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  min-width: 0;
+  margin-right: auto;
+  padding-inline-start: 10px;
+  border-left: 1px solid var(--line-strong);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.studioLink:hover { background: rgb(255 255 255 / 0.04); }
+.studioLink:focus-visible { outline: 2px solid #ff7087; outline-offset: 3px; }
+.studioCredit[data-compact] > img { width: 28px; height: 28px; }
+
+/* Keep the full row of quick links available at existing desktop widths. */
+@media (min-width: 1351px) {
+  .links, .quick { flex: none; }
+  .quick { white-space: nowrap; }
+}
+@media (min-width: 1351px) and (max-width: 1535px) {
+  .bar { gap: 8px; }
+  .quick { padding-inline: 6px; }
+  .bar > .app { padding-inline: 10px; }
+  .studioLink { padding-inline-start: 8px; }
+}
+@media (min-width: 1351px) and (max-width: 1430px) {
+  .brandText { display: none; }
+}
+@media (max-width: 760px) {
+  .brandText { display: none; }
+  .bar { gap: 8px; }
+  .studioLink { margin-inline: auto; padding-inline-start: 0; border-left: 0; }
+  .studioCredit[data-compact] > img { width: 24px; height: 24px; }
+}
+@media (max-width: 700px) {
+  .app { display: none; }
+}
+@media (max-width: 360px) {
+  .mark { height: 21px; }
+  .studioCredit[data-compact] { gap: 4px; }
+  .studioCredit[data-compact] > img { width: 21px; height: 21px; }
+  .studioCredit[data-compact] strong { font-size: 11px; }
+  .toggle { padding-inline: 9px; gap: 6px; }
+}
+@media (max-width: 300px) {
+  .bar { padding-inline: 8px; gap: 5px; }
+  .mark { height: 18px; }
+}
