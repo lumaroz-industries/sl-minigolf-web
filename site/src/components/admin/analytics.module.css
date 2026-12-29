@@ -251,3 +251,121 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Traffic overview, exact daily counts and responsive chart. */
+.board, .board > *, .card { min-width: 0; }
+.card { padding: clamp(14px, 2vw, 24px); overflow-wrap: anywhere; }
+.overview { grid-column: 1 / -1; min-width: 0; }
+.overviewHeading, .trendHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+}
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.calendar { font-size: 11px; color: var(--fg-muted); }
+.periodGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.periodCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: linear-gradient(160deg, #0b1e10, #040805) padding-box,
+              linear-gradient(140deg, #39794c, #13281b) border-box;
+}
+.periodCard[data-period="day"] { border: 1px solid #20ff83; background: linear-gradient(150deg,#0b361a,#061109); }
+.periodCard[data-period="total"] { border-color: #b79d69; }
+.periodCard[data-period="total"] .label { color: #f0d796; }
+.periodDate { font-size: 11px; color: var(--fg-muted); }
+.periodMetrics { display: grid; gap: 10px; margin: auto 0 0; padding-top: 10px; }
+.periodMetrics > div { padding-top: 8px; border-top: 1px solid rgb(255 255 255 / 0.1); }
+.periodMetrics dt { font-size: .72rem; color: var(--fg-muted); }
+.periodMetrics dd {
+  margin: 3px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+  color: #fff;
+}
+.periodMetrics > div + div dd { font-size: clamp(1.2rem, 2vw, 1.7rem); color: #b8ffce; }
+.trendHead { align-items: center; }
+.tabs { margin: 0; }
+.tab[aria-pressed="true"] { color: #001408; background: #20ff83; border-color: #20ff83; }
+.tab:focus-visible { outline: 2px solid #91ffb9; outline-offset: 3px; }
+.chart {
+  height: 156px;
+  gap: 5px;
+  padding-bottom: 22px;
+  margin: 20px 0 18px;
+}
+.chart[data-range="month"] { gap: 3px; }
+.barWrap { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.barCount {
+  display: block;
+  flex: none;
+  min-height: 17px;
+  text-align: center;
+  color: #e7f9ed;
+  font-size: clamp(.59rem, 1vw, .76rem);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  line-height: 1;
+}
+.barTrack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: end;
+  background: rgb(255 255 255 / 0.025);
+  border-bottom: 1px solid #2f6540;
+}
+.bar[data-zero] { min-height: 0; }
+.bar { display: block; border-radius: 2px 2px 0 0; }
+.barLabel { white-space: nowrap; font-size: .65rem; }
+.chart[data-range="month"] .barLabel { left: 50%; right: auto; transform: translateX(-50%); }
+.chart[data-range="month"] .barWrap:first-child .barLabel { left: 0; transform: none; }
+.chart[data-range="month"] .barWrap:last-child .barLabel { left: auto; right: 0; transform: none; }
+.tableWrap { min-width: 0; }
+.dailyTable { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .85rem; }
+.dailyTable caption { text-align: left; margin-bottom: 10px; color: var(--fg-muted); font-size: 12px; font-weight: 750; }
+.dailyTable th, .dailyTable td { text-align: right; padding: 12px 10px; border-bottom: 1px solid #28402e; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.dailyTable th:first-child { text-align: left; width: 44%; }
+.dailyTable thead { color: #acbeb2; background: #0a1a0e; font-size: .72rem; }
+.dailyTable tbody th { font-weight: 560; }
+.dailyTable tbody td { font-weight: 800; color: #e0fae9; }
+.dailyTable tr[data-today] { background: #0c2715; }
+.todayTag { display: inline-block; color: #20ff83; font-size: .67rem; margin-left: 8px; font-weight: 700; }
+.split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.split > div, .bioGrid > div { min-width: 0; }
+@media (max-width: 1180px) {
+  .periodGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  .periodGrid { gap: 7px; }
+  .periodCard { padding: 12px; }
+  .periodCard .label { letter-spacing: .09em; line-height: 1.4; }
+  .dailyTable th, .dailyTable td { padding: 10px 5px; font-size: .77rem; }
+  .dailyTable thead th { font-size: .67rem; }
+  .todayTag { display: block; margin: 2px 0 0; }
+  .chart[data-range="month"] { gap: 2px; }
+  .chart { gap: 3px; }
+  .bioGrid { gap: 7px; }
+  .bioGrid div { padding: 10px; }
+  .bioGrid b { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+.overview .note { color: #a9bfb0; }

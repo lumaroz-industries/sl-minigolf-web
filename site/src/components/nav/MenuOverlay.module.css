@@ -83,6 +83,9 @@
 }
 .navHead {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   justify-content: space-between;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line-strong);
@@ -94,7 +97,7 @@
   text-transform: uppercase;
   color: var(--fg-muted);
 }
-.navHead span:first-child {
+.navHead > span:first-child {
   color: var(--accent);
 }
 

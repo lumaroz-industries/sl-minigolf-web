@@ -1,3 +1,4 @@
+import { StudioCredit } from "@/components/ui/StudioCredit";
 import { LoginForm } from "@/components/admin/LoginForm";
 import s from "@/components/admin/admin.module.css";
 import c from "@/components/admin/credits.module.css";
@@ -20,6 +21,7 @@ export default function LoginPage() {
         <p className={c.secure}>
           <span aria-hidden="true">🔒</span> Secure access · personal accounts
         </p>
+        <StudioCredit className={s.loginStudio} />
       </div>
     </div>
   );

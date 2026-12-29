@@ -1,3 +1,4 @@
+import { StudioCredit } from "@/components/ui/StudioCredit";
 import { InstagramHandle } from "@/components/ui/InstagramHandle";
 import { ADMIN_VERSION, type TeamMember } from "@/lib/admin/team-shared";
 import c from "./credits.module.css";
@@ -24,11 +25,12 @@ export function AdminFooter({ owner, dev }: { owner: TeamMember; dev: TeamMember
           <span>
             Designed &amp; engineered by <b>{dev.name}</b>
           </span>
+          <StudioCredit caption="Design studio" />
         </div>
       </div>
       {/* Only in the installed app. */}
-      <a className={c.badge} href={dev.instagram?.url ?? "#"} target="_blank" rel="noopener noreferrer" aria-label={`SL Admin, built by ${dev.name}`}>
-        <i aria-hidden="true">◆</i> by {dev.name.split(" ")[0]}
+      <a className={c.badge} href={dev.instagram?.url ?? "#"} target="_blank" rel="noopener noreferrer" aria-label={`SL Admin, built by LUMAROZ · ${dev.name}`}>
+        <img src="/brand/lumaroz-concept75-white.svg" alt="" width={18} height={18} /> LUMAROZ
       </a>
     </footer>
   );

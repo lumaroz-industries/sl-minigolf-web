@@ -1914,3 +1914,28 @@ a.tile:hover::after {
 @media (max-width: 850px) {
   .districtRow { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* LUMAROZ studio authorship throughout the workspace; SL remains the owner brand. */
+.adminIdentity { display: grid; gap: 4px; min-width: 0; }
+.adminStudio { justify-self: start; }
+.menuStudio {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  margin: 0 0 6px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.menuStudio a { white-space: normal; color: #d2e9da; overflow-wrap: anywhere; }
+.loginStudio {
+  padding-top: 13px;
+  border-top: 1px solid var(--line-strong);
+}
+@media (max-width: 999px) {
+  .adminIdentity .personalSignature { display: none; }
+  .menu[data-open] { max-height: calc(100dvh - 84px); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (min-width: 1000px) {
+  .panelFrame .adminIdentity { gap: 10px; }
+  .panelFrame .adminStudio { padding-top: 8px; }
+}

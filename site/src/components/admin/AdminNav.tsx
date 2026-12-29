@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { StudioCredit } from "@/components/ui/StudioCredit";
 import { ADMIN_DOWNLOAD_PATH } from "@/config/app";
 import { api } from "./client";
 import { can, useUser } from "./data";
@@ -49,15 +50,16 @@ export function AdminNav({ signature }: { signature?: { name: string; url?: stri
 
   return (
     <header className={s.bar}>
-      <span>
+      <span className={s.adminIdentity}>
         <Link href="/admin" className={s.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/slmga-icon-dark.svg" alt="SL" />
           <span>Admin</span>
         </Link>
+        <StudioCredit caption="Built by" compact className={s.adminStudio} />
         {signature && (
-          <a className={c.signature} href={signature.url ?? "#"} target="_blank" rel="noopener noreferrer">
-            Crafted by {signature.name} ◆
+          <a className={`${c.signature} ${s.personalSignature}`} href={signature.url ?? "#"} target="_blank" rel="noopener noreferrer">
+            Crafted by {signature.name}
           </a>
         )}
       </span>
@@ -77,6 +79,14 @@ export function AdminNav({ signature }: { signature?: { name: string; url?: stri
         {current?.label ?? "Menu"}
       </button>
       <nav id="admin-menu" className={s.menu} data-admin-menu data-open={open || undefined} aria-label="Admin menu" hidden={!open}>
+        <div className={s.menuStudio}>
+          <StudioCredit />
+          {signature && (
+            <a className={c.signature} href={signature.url ?? "#"} target="_blank" rel="noopener noreferrer">
+              Crafted by {signature.name}
+            </a>
+          )}
+        </div>
         {LINKS.map((l) => (
           <Link key={l.href} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined} onClick={() => setOpen(false)}>
             {l.label}

@@ -80,11 +80,11 @@ async function stats(env: Env) {
   const [live, visitors, views, perDay, viewsPerDay, pages, app, downloads, linkPeople, linkOpens] = await env.DB.batch([
     one("select count(*) as n, coalesce(sum(app), 0) as app from live where seen_at > ?", now - LIVE_MS),
     one(
-      `select count(distinct case when day >= ?1 then vid end) as day, count(distinct case when day >= ?2 then vid end) as week, count(distinct vid) as month
-       from visits where day >= ?3`,
+      `select count(distinct case when day >= ?1 then vid end) as day, count(distinct case when day >= ?2 then vid end) as week, count(distinct case when day >= ?3 then vid end) as month, count(distinct vid) as total
+       from visits`,
       since.day, since.week, since.month,
     ),
-    one("select coalesce(sum(case when day >= ?1 then views end), 0) as day, coalesce(sum(case when day >= ?2 then views end), 0) as week, coalesce(sum(views), 0) as month from page_views where day >= ?3", since.day, since.week, since.month),
+    one("select coalesce(sum(case when day >= ?1 then views end), 0) as day, coalesce(sum(case when day >= ?2 then views end), 0) as week, coalesce(sum(case when day >= ?3 then views end), 0) as month, coalesce(sum(views), 0) as total from page_views", since.day, since.week, since.month),
     one("select day, count(*) as visitors from visits where day >= ? group by day", since.month),
     one("select day, sum(views) as views from page_views where day >= ? group by day", since.month),
     one("select path, sum(views) as views from page_views where day >= ? group by path order by views desc limit 12", since.week),
@@ -109,8 +109,8 @@ async function stats(env: Env) {
   return {
     live: l.n,
     liveApp: l.app,
-    visitors: visitors.results[0] as { day: number; week: number; month: number },
-    views: views.results[0] as { day: number; week: number; month: number },
+    visitors: visitors.results[0] as Period,
+    views: views.results[0] as Period,
     app: { users: (app.results[0] as { users: number }).users, downloads: Math.max(OLD_GITHUB_DOWNLOADS + (await downloadsSince(env, SERVED_HERE_FROM)), button), button },
     links: { people: linkPeople.results[0] as Period, opens: linkOpens.results[0] as Period },
     daily,

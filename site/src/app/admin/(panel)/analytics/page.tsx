@@ -14,7 +14,7 @@ export default function AnalyticsPage() {
   return (
     <>
       <title>Analytics — Admin</title>
-      <PageHead kicker="Website" title="Analytics" lede="Who's on the website right now, visits over the last day, week and month, and the Android app. Updates by itself every 15 seconds." />
+      <PageHead kicker="Website" title="Analytics" lede="Website visitors, page views, exact daily counts, lifetime totals and Android app activity. Automatically refreshes every 15 seconds." />
       {r.error && <SetupNotice>{r.error}</SetupNotice>}
       {r.loading && !r.data && <Loading />}
       {r.data && <AnalyticsBoard initial={r.data} />}

@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { isActive, visibleNavigation } from "@/config/navigation";
 import type { SocialLink } from "@/content/schema";
 import { AppDownload } from "@/components/ui/AppDownload";
+import { StudioCredit } from "@/components/ui/StudioCredit";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import styles from "./MenuOverlay.module.css";
 
@@ -44,7 +45,7 @@ export function MenuOverlay({ id, open, pathname, onNavigate, tagline, email, so
         <nav aria-label="Main" className={styles.nav}>
           <p className={styles.navHead} style={{ "--i": 0 } as React.CSSProperties}>
             <span>Menu</span>
-            <span>{visibleNavigation.length} pages</span>
+            <StudioCredit compact />
           </p>
           <ol className={styles.list}>
             {visibleNavigation.map((item, i) => {

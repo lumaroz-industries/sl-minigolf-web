@@ -1,5 +1,6 @@
 "use client";
 
+import { StudioCredit } from "@/components/ui/StudioCredit";
 import { useEffect, useRef, useState } from "react";
 import { IntroAudio } from "@/sections/home/introSound";
 import { isSoundOn, setSoundOn } from "@/components/sound/soundPref";
@@ -170,6 +171,7 @@ export function AdminIntro({ people }: { people: IntroPerson[] }) {
                 </span>
                 <span className={s.name}>{p.name}</span>
                 <span className={s.role}>{p.role}</span>
+                {p.finish === "diamond" && <StudioCredit caption="Design studio" compact />}
               </div>
             </div>
           ) : null,
