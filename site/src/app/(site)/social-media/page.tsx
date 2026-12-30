@@ -64,7 +64,7 @@ const STUDIO = {
   name: "LUMAROZ",
   handle: "@lumaroz.official",
   url: "https://www.instagram.com/lumaroz.official/",
-  mark: { src: "/brand/lumaroz-concept75-white.svg", alt: "LUMAROZ", width: 400, height: 400 } satisfies ImageAsset,
+  mark: { src: "/social/lumaroz-profile.webp", alt: "LUMAROZ profile picture", width: 512, height: 512 } satisfies ImageAsset,
 } as const;
 
 const TYPE_TAG = { organisation: "Organisation", person: "Person", channel: "Channel" } as const;

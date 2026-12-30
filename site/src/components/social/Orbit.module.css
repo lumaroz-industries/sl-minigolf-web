@@ -173,9 +173,6 @@
 .planet[data-finish="studio"] > span > span {
   background: #18060d;
 }
-.planet[data-finish="studio"] img {
-  padding: 15%;
-}
 .play {
   display: grid;
   place-items: center;
