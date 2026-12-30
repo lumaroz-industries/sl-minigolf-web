@@ -102,9 +102,9 @@ export async function SiteFooter() {
           © {year} {site.copyrightHolder}. All rights reserved.
         </p>
         <p className={styles.studioCredit}>
-          {/* Approved LUMAROZ Concept 75 mark, provided by the designer. */}
+          {/* Approved LUMAROZ profile artwork, provided by the designer. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/lumaroz-concept75-white.svg" alt="" width={28} height={28} />
+          <img src="/social/lumaroz-profile.webp" alt="" width={28} height={28} />
           <span>Design &amp; engineering by <strong>LUMAROZ</strong></span>
         </p>
         <p className={styles.independent}>An independent mini-golf community platform.</p>

@@ -99,7 +99,7 @@ export function PeopleSection({ content, people, instagram = {}, style = {}, cre
                       {isDev && (
                         <span className={styles.studio}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src="/brand/lumaroz-concept75-white.svg" alt="" width={24} height={24} />
+                          <img src="/social/lumaroz-profile.webp" alt="" width={24} height={24} />
                           <span>LUMAROZ <small>· Design studio</small></span>
                         </span>
                       )}

@@ -30,7 +30,7 @@ export function AdminFooter({ owner, dev }: { owner: TeamMember; dev: TeamMember
       </div>
       {/* Only in the installed app. */}
       <a className={c.badge} href={dev.instagram?.url ?? "#"} target="_blank" rel="noopener noreferrer" aria-label={`SL Admin, built by LUMAROZ · ${dev.name}`}>
-        <img src="/brand/lumaroz-concept75-white.svg" alt="" width={18} height={18} /> LUMAROZ
+        <img src="/social/lumaroz-profile.webp" alt="" width={18} height={18} /> LUMAROZ
       </a>
     </footer>
   );

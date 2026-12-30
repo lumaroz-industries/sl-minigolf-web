@@ -384,7 +384,7 @@ export function SiteIntro({ tagline, people }: { tagline: string[]; people: Intr
                   {diamond && (
                     <span className={s.entering}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/brand/lumaroz-concept75-white.svg" alt="" width={26} height={26} />
+                      <img src="/social/lumaroz-profile.webp" alt="" width={26} height={26} />
                       <span>LUMAROZ <small>· Design studio</small></span>
                     </span>
                   )}
